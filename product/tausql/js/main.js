@@ -12,7 +12,19 @@ const POLAR_CHECKOUT = {
 
 initProductChrome({ applyLanguage, getLang, translate });
 
+function syncDocsLinks() {
+  const target = getLang() === "ja" ? "docs/ja/" : "docs/";
+  document.querySelectorAll("a[data-docs-link]").forEach((link) => {
+    link.setAttribute("href", target);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  syncDocsLinks();
+  document.getElementById("langToggle")?.addEventListener("click", () => {
+    queueMicrotask(syncDocsLinks);
+  });
+
   document.querySelectorAll(".buy-btn").forEach((button) => {
     button.addEventListener("click", () => {
       const plan = button.dataset.plan;

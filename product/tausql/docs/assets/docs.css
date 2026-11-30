@@ -47,6 +47,17 @@
   --code-cmt: #7c7e8d;
   --code-fn: #6d28d9;
 
+  --arch-canvas-bg: #fcfcfd;
+  --arch-local-bg: #f6f8fb;
+  --arch-local-border: #cbd5e1;
+  --arch-app-bg: #ffffff;
+  --arch-app-border: rgba(37, 99, 235, 0.36);
+  --arch-card-bg: #ffffff;
+  --arch-group-bg: #f8f8fa;
+  --arch-pill-bg: #f6f6f9;
+  --arch-arrow: #64748b;
+  --arch-dot-live: #10b981;
+
   --header-bg: rgba(255, 255, 255, 0.86);
   --shadow-sm: 0 1px 2px rgba(17, 17, 20, 0.04);
   --shadow-md: 0 8px 28px rgba(17, 17, 20, 0.08);
@@ -108,6 +119,17 @@ html[data-theme="dark"] {
   --code-num: #fcd34d;
   --code-cmt: #737689;
   --code-fn: #c4b5fd;
+
+  --arch-canvas-bg: #0f1015;
+  --arch-local-bg: #131620;
+  --arch-local-border: rgba(148, 163, 184, 0.28);
+  --arch-app-bg: #171b27;
+  --arch-app-border: rgba(96, 165, 250, 0.44);
+  --arch-card-bg: #191c26;
+  --arch-group-bg: #13141b;
+  --arch-pill-bg: #1e212e;
+  --arch-arrow: #94a3b8;
+  --arch-dot-live: #34d399;
 
   --header-bg: rgba(11, 11, 14, 0.84);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -1074,6 +1096,256 @@ kbd {
   line-height: 1.55;
   color: var(--text-secondary);
 }
+
+/* Architecture Diagram */
+.arch-diagram-card {
+  margin: 16px 0 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--arch-canvas-bg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.arch-diagram-canvas {
+  padding: 16px 14px 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.arch-diagram-svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.arch-diagram-svg text {
+  user-select: none;
+}
+
+.arch-diagram-caption {
+  padding: 11px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.arch-group-box {
+  fill: var(--arch-group-bg);
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+
+.arch-local-box {
+  fill: var(--arch-local-bg);
+  stroke: var(--arch-local-border);
+  stroke-width: 1.5;
+  stroke-dasharray: 7 4;
+}
+
+.arch-app-box {
+  fill: var(--arch-app-bg);
+  stroke: var(--arch-app-border);
+  stroke-width: 1.75;
+}
+
+.arch-card {
+  fill: var(--arch-card-bg);
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+}
+
+.arch-card-query {
+  fill: var(--note-bg);
+  stroke: var(--note-border);
+  stroke-width: 1.25;
+}
+
+.arch-card-duckdb {
+  fill: var(--warn-bg);
+  stroke: var(--warn-border);
+  stroke-width: 1.25;
+}
+
+.arch-card-quack-local {
+  fill: var(--tip-bg);
+  stroke: var(--tip-border);
+  stroke-width: 1.25;
+}
+
+.arch-card-quack-remote {
+  fill: var(--upcoming-bg);
+  stroke: var(--upcoming-border);
+  stroke-width: 1.4;
+}
+
+.arch-card-client {
+  fill: var(--arch-card-bg);
+  stroke: var(--core-border);
+  stroke-width: 1.3;
+}
+
+.arch-card-export {
+  fill: var(--arch-group-bg);
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+}
+
+.arch-pill {
+  fill: var(--arch-card-bg);
+  stroke: var(--border);
+  stroke-width: 1.1;
+}
+
+.arch-divider {
+  stroke: var(--border-strong);
+  stroke-width: 1.1;
+}
+
+.arch-label-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  fill: var(--text-muted);
+}
+
+.arch-label-container {
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.arch-label-app {
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  fill: var(--accent);
+}
+
+.arch-label-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.arch-label-title-remote {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--upcoming-text);
+}
+
+.arch-label-title-duck {
+  font-size: 14.5px;
+  font-weight: 750;
+  fill: var(--pro-text);
+}
+
+.arch-label-title-local {
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: var(--core-text);
+}
+
+.arch-label-pill-title {
+  font-size: 12.2px;
+  font-weight: 680;
+  fill: var(--text);
+}
+
+.arch-label-sub {
+  font-size: 10.8px;
+  font-weight: 500;
+  fill: var(--text-secondary);
+}
+
+.arch-label-mono {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--text-muted);
+}
+
+.arch-badge-text {
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--text-muted);
+}
+
+.arch-badge-bg {
+  fill: var(--arch-pill-bg);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.arch-icon-muted {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-icon-remote {
+  fill: none;
+  stroke: var(--upcoming-text);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-icon-accent {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-dot-live {
+  fill: var(--arch-dot-live);
+}
+
+.arch-arrow-flow {
+  fill: none;
+  stroke: var(--arch-arrow);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-arrow-accent {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-arrow-local {
+  fill: none;
+  stroke: var(--core-text);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-arrow-remote {
+  fill: none;
+  stroke: var(--upcoming-text);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arch-head-flow { fill: var(--arch-arrow); }
+.arch-head-accent { fill: var(--accent); }
+.arch-head-local { fill: var(--core-text); }
+.arch-head-remote { fill: var(--upcoming-text); }
 
 /* FAQ Accordion */
 .faq-stack {

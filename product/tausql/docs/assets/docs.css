@@ -155,9 +155,13 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+html[lang="ja"] body {
+  line-height: 1.85;
 }
 
 a {
@@ -614,8 +618,12 @@ html[data-theme="dark"] .icon-btn .icon-moon {
 .docs-lead {
   margin: 0 0 28px;
   font-size: 16.5px;
-  line-height: 1.65;
+  line-height: 1.75;
   color: var(--text-secondary);
+}
+
+html[lang="ja"] .docs-lead {
+  line-height: 1.85;
 }
 
 /* Quick-start Cards */
@@ -748,19 +756,19 @@ h3:hover .heading-anchor,
 }
 
 .doc-section p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   color: var(--text-secondary);
 }
 
 .doc-section ul,
 .doc-section ol {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   padding-left: 20px;
   color: var(--text-secondary);
 }
 
 .doc-section li {
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .doc-section li strong {
@@ -889,6 +897,10 @@ kbd {
   font-size: 14px;
 }
 
+.steps > li p + p {
+  margin-top: 8px;
+}
+
 /* Callouts */
 .callout {
   margin: 18px 0;
@@ -897,7 +909,7 @@ kbd {
   border: 1px solid var(--note-border);
   background: var(--note-bg);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .callout-tip {
@@ -932,7 +944,7 @@ kbd {
 }
 
 .callout p + p {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 /* Code Blocks */
@@ -1045,6 +1057,7 @@ kbd {
   border-bottom: 1px solid var(--border);
   color: var(--text-secondary);
   vertical-align: top;
+  line-height: 1.68;
 }
 
 .doc-table tbody tr:last-child td {
@@ -1130,7 +1143,7 @@ kbd {
   border-top: 1px solid var(--border);
   background: var(--bg-subtle);
   font-size: 12.5px;
-  line-height: 1.55;
+  line-height: 1.68;
   color: var(--text-secondary);
 }
 
@@ -1395,6 +1408,7 @@ kbd {
 .faq-item-body {
   padding: 0 16px 14px;
   font-size: 14px;
+  line-height: 1.75;
   color: var(--text-secondary);
   border-top: 1px solid var(--border);
   padding-top: 12px;
@@ -1402,6 +1416,10 @@ kbd {
 
 .faq-item-body p {
   margin: 0;
+}
+
+.faq-item-body p + p {
+  margin-top: 8px;
 }
 
 /* Pricing Mini Strip */

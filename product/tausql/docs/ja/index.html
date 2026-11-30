@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ</title>
-  <meta name="description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON（.gz 対応）のローカル取り込み、DuckDB 2.0 による SQL 分析、Excel/Parquet/JSON 書き出し、Quack・DuckLake 接続、Core と Pro の違いを網羅解説します。">
+  <meta name="description" content="TauSQL 公式ドキュメント。CSV（Shift_JIS 自動変換対応）・TSV・Parquet・JSON・Excel（.xlsx）のオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter 接続）、S3/GCS、Core と Pro の違いを網羅解説します。">
   <link rel="canonical" href="https://tauleap.com/product/tausql/docs/ja/">
   <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/">
   <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/">
@@ -14,11 +14,11 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://tauleap.com/product/tausql/docs/ja/">
   <meta property="og:title" content="TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ">
-  <meta property="og:description" content="CSV / TSV / Parquet / JSON の取り込み、SQL エディタとショートカット、Excel・Parquet・JSON エクスポート、Quack / DuckLake 接続、WAL 自動復旧、Core と Pro の料金・ライセンス仕様まで完全ガイド。">
+  <meta property="og:description" content="CSV / TSV（Shift_JIS 自動 UTF-8 変換）・Parquet・JSON・オフライン Excel（.xlsx）取り込み、SQL エディタ・簡易チャート・SUMMARIZE タブ、ローカル＆リモート Quack、S3 / GCS、CLI、Core と Pro の料金・仕様まで完全ガイド。">
   <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TauSQL 公式ドキュメント">
-  <meta name="twitter:description" content="ローカル完結の DuckDB 2.0 SQL デスクトップアプリ TauSQL の公式リファレンス。">
+  <meta name="twitter:description" content="ローカル完結の DuckDB 2.0 SQL デスクトップアプリ TauSQL の公式リファレンス（CSV / TSV / Parquet / JSON / Excel 対応）。">
   <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/icon.png">
@@ -43,8 +43,9 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "TauSQL 公式ドキュメント",
-    "description": "ローカル完結の DuckDB 2.0 SQL デスクトップアプリ TauSQL の公式ユーザードキュメント。",
+    "description": "ローカル完結の DuckDB 2.0 SQL デスクトップアプリ TauSQL の公式ユーザードキュメント。CSV（Shift_JIS 自動変換対応）・TSV・Parquet・JSON・オフライン Excel（.xlsx）取り込み、ローカル Quack サーバー、リモート Quack / DuckLake、S3 / GCS 連携に対応。",
     "inLanguage": "ja",
+    "dateModified": "2026-11-30",
     "url": "https://tauleap.com/product/tausql/docs/ja/",
     "author": {
       "@type": "Organization",
@@ -147,8 +148,8 @@
             <li><a class="nav-link" href="#formats">対応ファイル形式</a></li>
             <li><a class="nav-link" href="#import-preview">プレビュー・列型・追記</a></li>
             <li><a class="nav-link" href="#bulk-merge">大量・マージ取り込み <span class="nav-mini-pill is-pro">Pro</span></a></li>
-            <li><a class="nav-link" href="#url-import">HTTP(S) URL 取り込み <span class="nav-mini-pill is-upcoming">次期版</span></a></li>
-            <li><a class="nav-link" href="#cli-import">CLI インポート <span class="nav-mini-pill is-upcoming">次期版</span></a></li>
+            <li><a class="nav-link" href="#url-import">HTTP(S) URL 取り込み</a></li>
+            <li><a class="nav-link" href="#cli-import">CLI インポート・起動</a></li>
           </ul>
         </div>
 
@@ -156,9 +157,9 @@
           <p class="nav-group-title">SQL・分析</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="#sql-editor">SQL エディタ・実行</a></li>
-            <li><a class="nav-link" href="#sql-files">SQL 整形・.sql ファイル <span class="nav-mini-pill is-upcoming">次期版</span></a></li>
+            <li><a class="nav-link" href="#sql-files">SQL 整形・.sql ファイル</a></li>
             <li><a class="nav-link" href="#sql-history">SQL 履歴・お気に入り</a></li>
-            <li><a class="nav-link" href="#explain-profile">EXPLAIN・プロフィール</a></li>
+            <li><a class="nav-link" href="#explain-profile">EXPLAIN・SUMMARIZE</a></li>
           </ul>
         </div>
 
@@ -166,7 +167,7 @@
           <p class="nav-group-title">結果閲覧・エクスポート</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="#results-grid">結果グリッド・コピー</a></li>
-            <li><a class="nav-link" href="#filter-charts">フィルタ・ソート・グラフ <span class="nav-mini-pill is-upcoming">次期版</span></a></li>
+            <li><a class="nav-link" href="#filter-charts">フィルタ・ソート・グラフ</a></li>
             <li><a class="nav-link" href="#export-file">ファイルへエクスポート</a></li>
             <li><a class="nav-link" href="#export-table">別テーブルへ保存 <span class="nav-mini-pill is-pro">Pro</span></a></li>
           </ul>
@@ -177,8 +178,9 @@
           <ul class="nav-list">
             <li><a class="nav-link" href="#table-management">テーブル管理・型変更</a></li>
             <li><a class="nav-link" href="#duckdb-files">外部 .duckdb ファイル</a></li>
-            <li><a class="nav-link" href="#quack-remote">Quack / DuckLake 接続</a></li>
-            <li><a class="nav-link" href="#cloud-storage">S3 / GCS 連携 <span class="nav-mini-pill is-upcoming">次期版</span></a></li>
+            <li><a class="nav-link" href="#quack-local">ローカル Quack サーバー</a></li>
+            <li><a class="nav-link" href="#quack-remote">リモート Quack / DuckLake</a></li>
+            <li><a class="nav-link" href="#cloud-storage">S3 / GCS 連携 <span class="nav-mini-pill is-pro">Pro</span></a></li>
           </ul>
         </div>
 
@@ -202,12 +204,12 @@
           <a href="../../">TauSQL</a>
           <span aria-hidden="true">/</span>
           <span>ドキュメント</span>
-          <span class="version-pill">v0.9.6 + develop</span>
+          <span class="version-pill">v0.9.6 · 更新 2026-11-30</span>
         </div>
 
         <h1 class="docs-hero-title">TauSQL ドキュメント</h1>
         <p class="docs-lead">
-          TauSQL は <strong>DuckDB 2.0</strong> を内蔵したローカル完結型の SQL デスクトップアプリ（Tauri 2 + React + TypeScript）です。手元の CSV / TSV / Parquet / JSON（<code>.gz</code> 含む）を永続化された DuckDB に取り込み、オフラインのまま高速に SQL 分析・結果書き出し・外部 <code>.duckdb</code> やリモート Quack / DuckLake 接続まで行えます。
+          TauSQL は <strong>DuckDB 2.0</strong> を内蔵したローカル完結型の SQL デスクトップアプリ（Tauri 2 + React + TypeScript）です。手元の CSV（Shift_JIS 自動 UTF-8 変換対応）・TSV・Parquet・JSON・オフライン Excel（<code>.xlsx</code>）（<code>.gz</code> 含む）を永続化された DuckDB に取り込み、オフラインのまま SQL 分析・簡易チャート・<code>SUMMARIZE</code> タブ表示・ローカル Quack サーバーによる Python / Jupyter 接続、さらに外部 <code>.duckdb</code>・リモート Quack / DuckLake・S3 / GCS 連携まで行えます。
         </p>
 
         <div class="quick-cards">
@@ -219,7 +221,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>クイックスタート</h3>
-            <p>インストールから最初の CSV / Parquet 取り込み、SQL 実行・書き出しまでの流れ。</p>
+            <p>インストールから最初の CSV / Excel / Parquet 取り込み、SQL 実行・書き出しまでの流れ。</p>
           </a>
           <a class="quick-card" href="#formats">
             <div class="quick-card-head">
@@ -229,7 +231,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>データインポート</h3>
-            <p>CSV / TSV / Parquet / JSON（.gz 可）、プレビュー・列型上書き、大量マージ取り込み。</p>
+            <p>CSV（Shift_JIS 自動変換）・TSV・Parquet・JSON・Excel（.xlsx）、URL・Finder / Dock・CLI 取り込み。</p>
           </a>
           <a class="quick-card" href="#sql-editor">
             <div class="quick-card-head">
@@ -238,25 +240,25 @@
               </span>
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
-            <h3>SQL エディタ・分析</h3>
-            <p>テーブル・カラム補完、複数文タブ実行、クエリキャンセル、EXPLAIN・SUMMARIZE。</p>
+            <h3>SQL エディタ・グラフ・SUMMARIZE</h3>
+            <p>入力補完・SQL 整形・複数文タブ・列フィルタ＆ソート・SVG グラフ・EXPLAIN・SUMMARIZE タブ。</p>
           </a>
-          <a class="quick-card" href="#quack-remote">
+          <a class="quick-card" href="#quack-local">
             <div class="quick-card-head">
               <span class="quick-card-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
               </span>
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
-            <h3>外部 DB・Quack・クラウド</h3>
-            <p>外部 <code>.duckdb</code> 接続、DuckDB 2.0 Quack / DuckLake、S3 / GCS 連携の使い方。</p>
+            <h3>ローカル＆リモート Quack・S3 / GCS</h3>
+            <p>Python / Jupyter 向けローカル Quack サーバー、外部 <code>.duckdb</code> 接続、S3 / GCS 連携の使い方。</p>
           </a>
         </div>
 
-        <div class="callout callout-upcoming">
+        <div class="callout">
           <div class="callout-title">ドキュメント内のバッジについて</div>
           <p>
-            <span class="badge badge-upcoming">次期版</span> バッジが付いている機能は、現在 <code>develop</code> 向けオープン PR として実装・レビュー中の次期リリース予定機能です。それ以外の機能は現行 <code>develop</code>（v0.9.6+）に収録されています。<span class="badge badge-pro">Pro</span> バッジの機能は 10 日間の無料トライアル中および Pro プランで利用できます。
+            本ドキュメントは最新 <code>develop</code>（<code>v0.9.6+</code>）の実装に基づいています。<span class="badge badge-core">Core</span> バッジの機能はずっと無料、<span class="badge badge-pro">Pro</span> バッジの機能は 10 日間の無料トライアル中および Pro プランで利用できます。現在も整備中の項目のみ <span class="badge badge-upcoming">次期版</span> として明記しています。
           </p>
         </div>
 
@@ -302,7 +304,7 @@
                 <tr>
                   <td><strong>macOS</strong></td>
                   <td>Apple Silicon（<code>aarch64-apple-darwin</code>）、署名・公証済み <code>TauSQL-v{version}.dmg</code></td>
-                  <td>Developer ID 署名・Apple 公証済みで Gatekeeper を通過。<code>latest.json</code> によるアプリ内自動更新に対応。</td>
+                  <td>Developer ID 署名・Apple 公証済みで Gatekeeper を通過。<code>latest.json</code> によるアプリ内自動更新および Finder / Dock ファイル関連付けに対応。</td>
                 </tr>
                 <tr>
                   <td><strong>Windows</strong> <span class="badge badge-upcoming">次期版</span></td>
@@ -342,25 +344,25 @@
         </section>
 
         <!-- ==================== クイックスタート ==================== -->
-        <section class="doc-section" id="quickstart" data-keywords="クイックスタート 使い方 チュートリアル ドロップ csv sql 実行">
+        <section class="doc-section" id="quickstart" data-keywords="クイックスタート 使い方 チュートリアル ドロップ csv excel parquet sql 実行">
           <h2>クイックスタート <a class="heading-anchor" href="#quickstart" aria-label="クイックスタートへのリンク">#</a></h2>
-          <p>ファイルの取り込みから SQL 集計・書き出しまで、4 ステップですぐに始められます。</p>
+          <p>ファイルの取り込みから SQL 集計・グラフ確認・書き出しまで、4 ステップですぐに始められます。</p>
           <ol class="steps">
             <li>
               <h4>ファイルをドロップして取り込む</h4>
-              <p>左サイドバー下部のドロップ領域に CSV / TSV / Parquet / JSON（<code>.gz</code> 可）をドラッグ＆ドロップするか、クリックして Finder / エクスプローラーから複数ファイルを選択します。</p>
+              <p>左サイドバー下部のドロップ領域に CSV / TSV / Parquet / JSON / Excel（<code>.xlsx</code>）（<code>.gz</code> 可）をドラッグ＆ドロップするか、Dock アイコンへドロップ、クリックでファイル選択、または <strong>URL から取り込む</strong> を利用します。</p>
             </li>
             <li>
               <h4>プレビュー・ヘッダ・列型を確認</h4>
-              <p>インポート確認ダイアログでヘッダ有無・列数・DuckDB の推論型を確認し、<strong>新規テーブルを作成</strong> または <strong>既存テーブルに追記</strong> を選んで <strong>インポート</strong> を押します。</p>
+              <p>インポート確認ダイアログでヘッダ有無・列数・DuckDB の推論型を確認します（Shift_JIS の CSV/TSV は自動で UTF-8 変換されます）。<strong>新規テーブルを作成</strong> または <strong>既存テーブルに追記</strong> を選んで <strong>インポート</strong> を押します。</p>
             </li>
             <li>
               <h4>SQL を入力して <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> で実行</h4>
-              <p>左一覧からテーブルを選ぶか、エディタに補完付きで SQL を記述します。セミコロン（<code>;</code>）区切りで複数文をまとめて実行すると、結果ごとにタブが分かれます。</p>
+              <p>左一覧からテーブルを選ぶか、エディタに補完・整形（<kbd>⇧⌥F</kbd>）付きで SQL を記述します。セミコロン（<code>;</code>）区切りで複数文を実行すると結果ごとにタブが分かれ、<strong>グラフ</strong>（<code>GRAPH</code>）表示や <strong><code>SUMMARIZE</code></strong> タブもすぐ開けます。</p>
             </li>
             <li>
               <h4>結果をコピーまたはエクスポート</h4>
-              <p>結果表で行を選んで <kbd>⌘C</kbd> で TSV コピー、<kbd>⌘⇧C</kbd> で Markdown 表コピー、または <strong>ファイルにエクスポート</strong> から CSV / TSV / Excel（<code>.xlsx</code>）/ Parquet / JSON に全行書き出せます。</p>
+              <p>結果表で行を選んで <kbd>⌘C</kbd> で TSV コピー、<kbd>⌘⇧C</kbd> で Markdown 表コピー、または <strong>ファイルにエクスポート</strong> から全行／選択行を CSV / TSV / Excel（<code>.xlsx</code>）/ Parquet / JSON に書き出せます。</p>
             </li>
           </ol>
 
@@ -381,7 +383,7 @@
         </section>
 
         <!-- ==================== 設定 ==================== -->
-        <section class="doc-section" id="settings" data-keywords="設定 言語 テーマ ダーク ライト limit 表示行数">
+        <section class="doc-section" id="settings" data-keywords="設定 言語 ロケール 自動判定 テーマ ダーク ライト limit 表示行数">
           <h2>設定・外観・表示上限 <a class="heading-anchor" href="#settings" aria-label="設定・外観・表示上限へのリンク">#</a></h2>
           <p>
             設定は歯車アイコン、アプリメニュー、または <kbd>⌘,</kbd>（macOS）/ <kbd>Ctrl+,</kbd>（Windows）から開けます。設定内容はアプリのデータディレクトリ内 <code>settings.json</code> に保存されます。
@@ -398,8 +400,8 @@
               <tbody>
                 <tr>
                   <td><strong>言語</strong></td>
-                  <td><code>日本語</code>（既定）/ <code>English</code></td>
-                  <td>UI 文言とネイティブアプリメニューを即時切り替え。常に無料。</td>
+                  <td><code>日本語</code> / <code>English</code>（初回起動時は OS ロケールから自動判定）</td>
+                  <td><code>settings.json</code> 未作成の初回起動時は OS のシステムロケールから初期言語を自動判定します（<code>ja</code> 系は日本語、それ以外は英語）。設定からいつでも UI 文言とネイティブメニューを即時切替でき、常に無料です。</td>
                 </tr>
                 <tr>
                   <td><strong>テーマ</strong></td>
@@ -422,10 +424,10 @@
         </section>
 
         <!-- ==================== 対応ファイル形式 ==================== -->
-        <section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson gz gzip インポート 対応形式">
+        <section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 文字コード gz gzip finder dock ファイル関連付け インポート 対応形式">
           <h2>対応ファイル形式 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#formats" aria-label="対応ファイル形式へのリンク">#</a></h2>
           <p>
-            ドラッグ＆ドロップまたはファイル選択ダイアログから、以下のローカル形式（gzip 圧縮を含む）を取り込めます。
+            ドラッグ＆ドロップ、ファイル選択ダイアログ、Finder / Dock、CLI から、以下のローカル形式（gzip 圧縮を含む）を完全オフラインで取り込めます。
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -442,13 +444,19 @@
                   <td><strong>CSV</strong></td>
                   <td><code>.csv</code></td>
                   <td><code>.csv.gz</code></td>
-                  <td>ヘッダ自動判定・ファイル単位のあり／なし切替・取り込み前の列型上書きに対応。</td>
+                  <td>ヘッダ自動判定・ファイル単位のあり／なし切替・列型上書きに対応。非圧縮ファイルは <strong>Shift_JIS（CP932）自動 UTF-8 変換</strong> に対応。</td>
                 </tr>
                 <tr>
                   <td><strong>TSV</strong></td>
                   <td><code>.tsv</code></td>
                   <td><code>.tsv.gz</code></td>
-                  <td>タブ区切りテキスト。ヘッダ切替・列型上書きに対応。</td>
+                  <td>タブ区切りテキスト。ヘッダ切替・列型上書きおよび非圧縮ファイルの <strong>Shift_JIS（CP932）自動 UTF-8 変換</strong> に対応。</td>
+                </tr>
+                <tr>
+                  <td><strong>Excel</strong></td>
+                  <td><code>.xlsx</code></td>
+                  <td>ZIP 内蔵圧縮</td>
+                  <td>Rust（<code>calamine</code>）で完全オフライン読み込み（DuckDB 拡張のダウンロード不要）。<strong>先頭シート</strong> を通常のプレビュー・ヘッダ切替・列型上書き付きで取り込みます。<strong>Core（無料）</strong>で利用可能。</td>
                 </tr>
                 <tr>
                   <td><strong>Parquet</strong></td>
@@ -465,10 +473,25 @@
               </tbody>
             </table>
           </div>
+
+          <h3 id="shift-jis-auto">Shift_JIS（CP932）CSV / TSV の自動 UTF-8 変換 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#shift-jis-auto" aria-label="Shift_JIS 自動 UTF-8 変換へのリンク">#</a></h3>
+          <p>
+            業務システムや日本の Excel から出力された <strong>Shift_JIS（CP932）</strong> の CSV / TSV を、事前の文字コード変換なしでそのまま取り込めます。非圧縮の <code>.csv</code> / <code>.tsv</code> に対してまず UTF-8（BOM 付き可）をストリーミング検証し、UTF-8 でない場合は 64 KiB チャンク単位で Shift_JIS 往復一致と制御文字チェックを行ったうえで一時 UTF-8 ファイルへ安全に変換します。元ファイルは一切書き換えられず、GUI ドロップ・Finder / Dock・CLI（<code>tausql import</code>）のいずれの経路でも同様に動作します。
+          </p>
+
+          <h3 id="finder-dock-open">Finder / Dock ドロップ・OS ファイル関連付け <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Finder / Dock ドロップへのリンク">#</a></h3>
+          <p>
+            <code>.csv</code>・<code>.tsv</code>・<code>.parquet</code>・<code>.pq</code>・<code>.json</code>・<code>.jsonl</code>・<code>.ndjson</code>・<code>.xlsx</code>・<code>.duckdb</code>・<code>.sql</code> の OS ファイル関連付けに対応しています。Finder からのダブルクリック、「このアプリケーションで開く」、Dock アイコンへのドロップ、または <code>open -a TauSQL &lt;file&gt;</code> で開くと、種類ごとに自動で振り分けられます（起動中なら既存ウィンドウを再利用）：
+          </p>
+          <ul>
+            <li><strong>データファイル</strong>（<code>.csv</code> / <code>.tsv</code> / <code>.parquet</code> / <code>.pq</code> / <code>.json</code> / <code>.jsonl</code> / <code>.ndjson</code> / <code>.xlsx</code> および <code>.gz</code>）→ <strong>インポートプレビュー</strong> を開きます。</li>
+            <li><strong><code>.duckdb</code> ファイル</strong> → <em>端末内の DuckDB</em> 接続として追加します。</li>
+            <li><strong><code>.sql</code> ファイル</strong> → SQL エディタに直接読み込みます（未保存の変更がある場合は確認ダイアログを表示）。</li>
+          </ul>
         </section>
 
         <!-- ==================== プレビュー・列型・追記 ==================== -->
-        <section class="doc-section" id="import-preview" data-keywords="プレビュー ヘッダ 列型 推論 追記 新規カラム バックグラウンド">
+        <section class="doc-section" id="import-preview" data-keywords="プレビュー ヘッダ 列型 推論 追記 新規カラム バックグラウンド xlsx">
           <h2>インポートプレビュー・列型・追記 <a class="heading-anchor" href="#import-preview" aria-label="インポートプレビュー・列型・追記へのリンク">#</a></h2>
           <p>
             ファイルを選択・ドロップすると、先頭ファイルを基準に全ファイルを解析し、<strong>インポート内容の確認</strong>ダイアログが表示されます。
@@ -481,7 +504,7 @@
 
           <h3 id="column-type-override">列型の自動推論と事前変更 <a class="heading-anchor" href="#column-type-override" aria-label="列型の自動推論と事前変更へのリンク">#</a></h3>
           <p>
-            先頭ファイルから DuckDB が推論した列型を一覧表示し、CSV / TSV / JSON では取り込み前に任意の型へ変更できます（<strong>推論型に戻す</strong>でリセット可能）。選択できる主な DuckDB 型:
+            先頭ファイルから DuckDB が推論した列型を一覧表示し、CSV / TSV / Excel（<code>.xlsx</code>）/ JSON では取り込み前に任意の型へ変更できます（<strong>推論型に戻す</strong>でリセット可能）。選択できる主な DuckDB 型:
           </p>
           <p>
             <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>, <code>FLOAT</code>, <code>DECIMAL</code>, <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>, <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, <code>BLOB</code>
@@ -510,32 +533,33 @@
         </section>
 
         <!-- ==================== URL 取り込み ==================== -->
-        <section class="doc-section" id="url-import" data-keywords="http https url 取り込み ダウンロード csv parquet json">
-          <h2>HTTP(S) URL からの取り込み <span class="badge badge-core">Core</span> <span class="badge badge-upcoming">次期版 · PR #18</span> <a class="heading-anchor" href="#url-import" aria-label="HTTP(S) URL からの取り込みへのリンク">#</a></h2>
+        <section class="doc-section" id="url-import" data-keywords="http https url 取り込み ダウンロード csv tsv parquet json xlsx">
+          <h2>HTTP(S) URL からの取り込み <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#url-import" aria-label="HTTP(S) URL からの取り込みへのリンク">#</a></h2>
           <p>
-            公開されている <code>http://</code> / <code>https://</code> のデータ URL を指定し、手動ダウンロードなしで直接テーブルへ取り込めます。
+            サイドバーのドロップ領域下にある <strong>URL から取り込む</strong> から、公開されている <code>http://</code> / <code>https://</code> のデータ URL を指定し、手動ダウンロードなしで直接テーブルへ取り込めます。
           </p>
           <ul>
-            <li>CSV / TSV / Parquet / JSON / NDJSON および <code>.gz</code> 圧縮ファイル（<code>.csv.gz</code>・<code>.json.gz</code> 等）に対応。</li>
-            <li>Rust 側で一時ファイルへダウンロード（複合拡張子を保持）したうえで通常の <strong>インポートプレビュー</strong> へ渡すため、ヘッダ確認や列型変更も同じ操作感で行えます。</li>
-            <li>安全のため最大 <strong>512 MiB</strong>、接続タイムアウト 30 秒・リクエストタイムアウト 120 秒、ダウンロード途中のキャンセルに対応しています。</li>
+            <li>CSV / TSV / Parquet / JSON / NDJSON / Excel（<code>.xlsx</code>）および <code>.gz</code> 圧縮ファイル（<code>.csv.gz</code>・<code>.tsv.gz</code>・<code>.json.gz</code>・<code>.jsonl.gz</code>・<code>.ndjson.gz</code>）に対応。URL に拡張子がない場合は形式（CSV / TSV / Parquet / JSON）を明示指定できます。</li>
+            <li>Rust 側でチャンクストリーミングにより安全な一時ファイルへ取得（パストラバーサル防止・複合拡張子を保持）したうえで通常の <strong>インポートプレビュー</strong> へ渡すため、ヘッダ確認や列型変更も同じ操作感で行えます。取り込み後・キャンセル後に一時ファイルは自動削除されます。</li>
+            <li>安全のため最大 <strong>512 MiB</strong>、接続タイムアウト 30 秒・リクエストタイムアウト 120 秒、ダウンロード途中の即時キャンセルに対応しています。</li>
           </ul>
         </section>
 
         <!-- ==================== CLI インポート ==================== -->
-        <section class="doc-section" id="cli-import" data-keywords="cli コマンドライン tausql import ワイルドカード glob 終了コード import-history.jsonl">
-          <h2>CLI インポート（<code>tausql import</code>） <span class="badge badge-upcoming">次期版 · PR #25</span> <a class="heading-anchor" href="#cli-import" aria-label="CLI インポートへのリンク">#</a></h2>
+        <section class="doc-section" id="cli-import" data-keywords="cli コマンドライン tausql import ワイルドカード glob sql 起動 終了コード import-history.jsonl xlsx">
+          <h2>CLI インポート＆<code>.sql</code> 起動（<code>tausql import</code>） <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#cli-import" aria-label="CLI インポート＆.sql 起動へのリンク">#</a></h2>
           <p>
-            バッチ処理やシェルスクリプトからローカルファイルを直接取り込むための <code>tausql import</code> サブコマンドです。GUI と同じ Rust パイプラインを単独プロセスで実行して終了します。
+            バッチ処理やシェルスクリプトからのローカルファイル取り込み、および <code>.sql</code> ファイルの GUI エディタ起動を行う <code>tausql import</code> サブコマンドです。データ取り込みは GUI と同じ Rust パイプライン（Shift_JIS 自動変換・Excel <code>.xlsx</code>・<code>.gz</code> 含む）を単独プロセスで実行して終了します。
           </p>
 
           <div class="code-block">
             <div class="code-header">
-              <span class="code-lang">bash — CLI インポートの使用例</span>
+              <span class="code-lang">bash — CLI インポート・.sql 起動の使用例</span>
               <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
             </div>
             <pre><code><span class="tok-cmt"># テーブル名はファイル名から自動決定（GUI プレビュー初期値と同じ規則）</span>
 tausql import ./sales.csv
+tausql import ./report.xlsx
 
 <span class="tok-cmt"># テーブル名を明示して取り込む</span>
 tausql import ./sales.csv --table monthly_sales
@@ -549,10 +573,13 @@ tausql import ./raw.csv -t raw_logs --no-header
 tausql import ./more.csv -t monthly_sales --append --allow-add-columns
 
 <span class="tok-cmt"># ワイルドカードは必ず引用符で囲む（名前順で 1 テーブルへ取り込み）</span>
-tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code></pre>
+tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts
+
+<span class="tok-cmt"># .sql を渡すと取り込まず GUI エディタで開く（起動中なら既存ウィンドウを再利用・即終了 0）</span>
+tausql import ./query.sql</code></pre>
           </div>
 
-          <h3 id="cli-flags">オプションと終了コード <a class="heading-anchor" href="#cli-flags" aria-label="オプションと終了コードへのリンク">#</a></h3>
+          <h3 id="cli-flags">オプション・<code>.sql</code> 委譲・終了コード <a class="heading-anchor" href="#cli-flags" aria-label="オプション・.sql 委譲・終了コードへのリンク">#</a></h3>
           <div class="table-wrap">
             <table class="doc-table">
               <thead>
@@ -564,11 +591,11 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
               <tbody>
                 <tr>
                   <td><code>&lt;file&gt;</code></td>
-                  <td>ローカルファイルパスまたは引用符付きワイルドカード（<code>*</code> / <code>?</code> / <code>[...]</code>）1 つ。シェル展開で複数引数になると終了コード <code>2</code>。</td>
+                  <td>ローカルファイルパス、引用符付きワイルドカード（<code>*</code> / <code>?</code> / <code>[...]</code>）1 つ、または開く <code>.sql</code> パス。シェル展開で複数引数になると終了コード <code>2</code>。</td>
                 </tr>
                 <tr>
                   <td><code>-t, --table &lt;name&gt;</code></td>
-                  <td>取り込み先テーブル名。既定（Create）で同名テーブルがある場合は上書きせずエラー。</td>
+                  <td>取り込み先テーブル名。既定（Create）で同名テーブルがある場合は上書きせずエラー（<code>.sql</code> 起動時は無視）。</td>
                 </tr>
                 <tr>
                   <td><code>-a, --append</code></td>
@@ -583,8 +610,12 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td>追記時にファイル側の新規カラムを自動で <code>ADD COLUMN</code> します。</td>
                 </tr>
                 <tr>
+                  <td>単独の <code>.sql</code> パス</td>
+                  <td>テーブルへは取り込まず、GUI の SQL エディタへ渡して（起動中なら single-instance 経由で既存ウィンドウを前面化）即座に終了コード <code>0</code> で終了します。glob に <code>.sql</code> が混ざった場合は終了コード <code>2</code> で安全に中断します。</td>
+                </tr>
+                <tr>
                   <td>終了コード <code>0</code> / <code>1</code> / <code>2</code> / <code>3</code></td>
-                  <td><code>0</code>: 全件成功 · <code>1</code>: エラー（一致なし・DB ロック・全失敗） · <code>2</code>: 引数エラー · <code>3</code>: 一部失敗（一部失敗、または Core の 10 ファイル上限で残りをスキップ）。</td>
+                  <td><code>0</code>: 全件成功（または <code>.sql</code> 起動成功） · <code>1</code>: エラー（一致なし・DB ロック・全失敗） · <code>2</code>: 引数エラー · <code>3</code>: 一部失敗（一部失敗、または Core の 10 ファイル上限で残りをスキップ）。</td>
                 </tr>
               </tbody>
             </table>
@@ -593,7 +624,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
           <div class="callout callout-tip">
             <div class="callout-title">ヒント: JSONL 形式の実行履歴を DuckDB で集計する</div>
             <p>
-              DuckDB の同時ロックを避けるため、<code>tausql import</code> 実行時は GUI を閉じてください。CLI と GUI の取り込み履歴はデータディレクトリ内の <code>import-history.jsonl</code> に追記され、TauSQL の SQL エディタからそのまま検索できます。
+              データ取り込み時に DuckDB の同時ロックを避けるため、データファイルへの <code>tausql import</code> 実行時は GUI を閉じてください（<code>.sql</code> 起動時は起動中ウィンドウへそのまま渡せます）。CLI と GUI の取り込み履歴はデータディレクトリ内の <code>import-history.jsonl</code> に追記され、TauSQL の SQL エディタからそのまま検索できます。
             </p>
           </div>
           <div class="code-block">
@@ -626,10 +657,10 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
 
         <!-- ==================== SQL 整形・.sql ファイル ==================== -->
         <section class="doc-section" id="sql-files" data-keywords="sql 整形 format shift alt f sqlファイル 開く 保存 utf-8">
-          <h2>SQL 整形＆<code>.sql</code> ファイルの読み書き <span class="badge badge-core">Core</span> <span class="badge badge-upcoming">次期版 · PR #14 &amp; #24</span> <a class="heading-anchor" href="#sql-files" aria-label="SQL 整形＆.sql ファイルの読み書きへのリンク">#</a></h2>
+          <h2>SQL 整形＆<code>.sql</code> ファイルの読み書き <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-files" aria-label="SQL 整形＆.sql ファイルの読み書きへのリンク">#</a></h2>
           <ul>
-            <li><strong>SQL 整形（PR #14）</strong>: <strong>整形</strong> ボタンまたは <kbd>⇧⌥F</kbd>（macOS）/ <kbd>Shift+Alt+F</kbd>（Windows）で <code>sql-formatter</code>（<code>duckdb</code> 方言・キーワード大文字）により自動整形します。範囲選択中は選択部分のみ、未選択時は全体を整形し、アンドゥ（元に戻す）にも対応します。</li>
-            <li><strong><code>.sql</code> ファイルを開く・編集・保存（PR #24）</strong>: <code>ファイル → SQL ファイルを開く…</code>（<kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd>）またはウィンドウへの <code>.sql</code> ドロップでエディタへ読み込み、<strong>保存</strong>（<kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd>）・<strong>名前を付けて保存</strong>（<kbd>⌘⇧S</kbd> / <kbd>Ctrl+Shift+S</kbd>）ができます（CSV 等と混在ドロップ時はデータ取り込みを優先）。UTF-8（BOM 付き可）、1 MiB 超で警告・16 MiB 超は拒否、未保存変更がある場合は上書き確認を表示します。</li>
+            <li><strong>SQL 整形</strong>: <strong>整形</strong> ボタンまたは <kbd>⇧⌥F</kbd>（macOS）/ <kbd>Shift+Alt+F</kbd>（Windows）で <code>sql-formatter</code>（<code>duckdb</code> 方言・キーワード大文字）により自動整形します。範囲選択中は選択部分のみ、未選択時は全体を整形し、アンドゥ（元に戻す）にも対応します。</li>
+            <li><strong><code>.sql</code> ファイルを開く・編集・保存</strong>: <code>ファイル → SQL ファイルを開く…</code>（<kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd>）、ウィンドウや Dock アイコンへの <code>.sql</code> ドロップ（データファイルと混在ドロップ時はデータ取り込みを優先）、または CLI（<code>tausql import ./query.sql</code>）でエディタへ読み込み、<strong>保存</strong>（<kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd>）・<strong>名前を付けて保存</strong>（<kbd>⌘⇧S</kbd> / <kbd>Ctrl+Shift+S</kbd>）ができます。UTF-8（BOM 付き可）、1 MiB 超で警告・16 MiB 超は拒否、未保存変更がある場合は上書き確認を表示します。</li>
           </ul>
         </section>
 
@@ -647,24 +678,28 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
         </section>
 
         <!-- ==================== EXPLAIN・プロフィール ==================== -->
-        <section class="doc-section" id="explain-profile" data-keywords="explain 実行計画 summarize カラムプロフィール 統計 null率 distinct min max avg std q25 q50 q75">
+        <section class="doc-section" id="explain-profile" data-keywords="explain 実行計画 summarize カラムプロフィール タブ 統計 null率 distinct min max avg std q25 q50 q75 行コピー tsv">
           <h2>実行計画（<code>EXPLAIN</code>）＆カラムプロフィール（<code>SUMMARIZE</code>） <a class="heading-anchor" href="#explain-profile" aria-label="実行計画＆カラムプロフィールへのリンク">#</a></h2>
           <p>
-            クエリ実行後、結果エリア右下のフッターから 2 つの分析ダイアログを開けます。
+            クエリが行を返すと、結果エリア右下のフッターに <strong><code>GRAPH</code></strong>（グラフ切替）・<strong><code>SUMMARIZE</code></strong>・<strong><code>EXPLAIN</code></strong> の 3 つの固定ラベルボタンが表示されます。
           </p>
           <div class="info-grid">
             <div class="info-card">
               <h4><code>EXPLAIN</code> — 実行計画 <span class="badge badge-core">Core</span></h4>
-              <p>DuckDB の実行計画を表示し、フィルタ・結合・スキャンの最適化状況を確認できます。ワンクリックコピー対応。</p>
+              <p>DuckDB の実行計画ダイアログを表示し、フィルタ・結合・スキャンの最適化状況を確認できます。ワンクリックコピー対応。</p>
             </div>
             <div class="info-card">
-              <h4><code>SUMMARIZE</code> — カラムプロフィール <span class="badge badge-pro">Pro</span></h4>
-              <p>列ごとに <strong>型・件数・null率・distinct（概算）・min・max・avg・std・q25・q50・q75</strong> を一括集計。集計中のキャンセルにも対応。</p>
+              <h4><code>SUMMARIZE</code> — カラムプロフィールタブ <span class="badge badge-pro">Pro</span></h4>
+              <p>SQL 結果タブ領域に <strong><code>SUMMARIZE</code> タブ</strong> を開き、列ごとの <strong>型・件数・null率・distinct（概算）・min・max・avg・std・q25・q50・q75</strong> を一括集計します。</p>
             </div>
           </div>
+          <ul>
+            <li><strong>タブでの快適な行き来</strong>: 通常の結果タブと <code>SUMMARIZE</code> タブを状態を保ったまま往復でき、不要になったタブは <code>✕</code> で閉じられます。複数文の結果では <code>SUMMARIZE (結果1)</code> や <code>SUMMARIZE (&lt;テーブル名&gt;)</code> のように区別され、同一対象を再実行すると既存タブを再利用して再集計します。</li>
+            <li><strong>行単位 TSV コピー＆中断・再実行</strong>: 各行のコピーボタンまたは行選択＋<kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> で列統計を TSV コピーできます。集計中の <strong>キャンセル</strong> と <strong>再実行</strong> にも対応しています。</li>
+          </ul>
           <div class="callout">
             <div class="callout-title">1,000 万行超テーブルの自動キャッシュ</div>
-            <p><strong>10,000,000 行</strong> を超えるテーブルのプロフィール結果はローカル（<code>_pw_profile_cache</code>）に取得日時付きでキャッシュされ、再表示時に高速に確認できます。</p>
+            <p><strong>10,000,000 行</strong> を超えるテーブルではローカルのキャッシュ（<code>_pw_profile_cache</code>）を取得日時付きで先行表示しつつ、バックグラウンドで最新値へ更新します。</p>
           </div>
         </section>
 
@@ -683,11 +718,11 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
         </section>
 
         <!-- ==================== 列フィルタ・ソート・グラフ ==================== -->
-        <section class="doc-section" id="filter-charts" data-keywords="列フィルタ ソート 複数列ソート グラフ 棒グラフ 折れ線グラフ svg">
-          <h2>列フィルタ・ソート＆グラフ <span class="badge badge-core">Core</span> <span class="badge badge-upcoming">次期版 · PR #16 &amp; #1</span> <a class="heading-anchor" href="#filter-charts" aria-label="列フィルタ・ソート＆グラフへのリンク">#</a></h2>
+        <section class="doc-section" id="filter-charts" data-keywords="列フィルタ ソート 複数列ソート グラフ graph チャート 棒グラフ 折れ線グラフ svg サンプリング">
+          <h2>列フィルタ・ソート＆簡易チャート <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#filter-charts" aria-label="列フィルタ・ソート＆簡易チャートへのリンク">#</a></h2>
           <ul>
-            <li><strong>DuckDB 実行型の列フィルタ・ソート（PR #16）</strong>: 列ヘッダークリックで <code>昇順 → 降順 → 解除</code>、<kbd>Shift</kbd>+クリックで優先順位番号付きの複数列ソートができます。各列のフィルタアイコンからは文字列の部分一致（<code>ILIKE</code>）、数値・日付の比較や範囲指定、<code>NULL のみ / NULL 以外</code> を指定可能。元クエリをサブクエリ化して DuckDB 側で <code>WHERE</code> / <code>ORDER BY</code> を再実行するため、表示上限を超える<strong>全件に効き</strong>、そのままファイル／テーブルエクスポートにも反映されます。</li>
-            <li><strong>簡易チャート表示（PR #1）</strong>: 結果タブ右上の切替で <strong>表</strong> と <strong>グラフ</strong> を往復でき、X 軸列と数値型の Y 軸列を選んで軽量なネイティブ SVG の <strong>棒グラフ</strong>・<strong>折れ線グラフ</strong> を即座に描画できます。</li>
+            <li><strong>DuckDB 実行型の列フィルタ・ソート</strong>: 列ヘッダークリックで <code>昇順 → 降順 → 解除</code>、<kbd>Shift</kbd>+クリックで優先順位番号付きの複数列ソートができます。各列のフィルタアイコンからは文字列の部分一致（<code>ILIKE</code>）、数値・日付の比較や範囲指定、<code>NULL のみ / NULL 以外</code> を指定可能。元クエリをサブクエリ化して DuckDB 側で <code>WHERE</code> / <code>ORDER BY</code> を再実行するため、表示上限を超える<strong>全件に効き</strong>、グラフ表示やファイル／テーブルエクスポートにもそのまま反映されます。</li>
+            <li><strong>簡易チャート表示（<code>GRAPH</code>）</strong>: 結果タブ右上の <strong>表 / グラフ</strong> 切替、または結果フッター右下の <strong><code>GRAPH</code></strong> ボタン（言語非依存の固定ラベル）から、軽量なネイティブ SVG の <strong>棒グラフ</strong>・<strong>折れ線グラフ</strong> を即座に描画できます。任意の X 軸列と数値型の Y 軸列を選べ、現在のフィルタ・ソート状態が自動反映されます。負の値のゼロ基準線表示や、500 件超時の自動サンプリング（最大 <strong>500 点</strong>＋件数注記）にも対応しています。</li>
           </ul>
         </section>
 
@@ -695,7 +730,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
         <section class="doc-section" id="export-file" data-keywords="エクスポート csv tsv excel xlsx parquet json ndjson shift_jis utf8 bom crlf lf 囲み文字 セパレータ">
           <h2>ファイルへエクスポート <a class="heading-anchor" href="#export-file" aria-label="ファイルへエクスポートへのリンク">#</a></h2>
           <p>
-            結果ツールバーの <strong>ファイルにエクスポート</strong> から設定モーダルを開けます。バックグラウンドで実行され、前回使った形式やオプションを記憶し、既存ファイルがある場合は上書き確認を表示します。出力範囲は <strong>全件</strong>（現在の SQL を再実行し表示上限なしで全行出力）と <strong>選択した行</strong> から選べます。
+            結果ツールバーの <strong>ファイルにエクスポート</strong> から設定モーダルを開けます。バックグラウンドで実行され、前回使った保存先や形式・オプションを記憶し、既存ファイルがある場合は上書き確認を表示します。出力範囲は <strong>全件</strong>（現在の SQL を再実行し表示上限なしで全行出力）と <strong>選択した行</strong> から選べます。
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -711,7 +746,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><strong>CSV / TSV</strong>（<code>.csv</code>, <code>.tsv</code>）</td>
                   <td><span class="badge badge-core">Core</span></td>
                   <td>
-                    <strong>文字コード</strong>: UTF-8 / UTF-8（BOM 付き）/ Shift_JIS（非対応文字は <code>?</code> に置換）<br>
+                    <strong>文字コード</strong>: UTF-8 / UTF-8（BOM 付き、Excel 向け推奨）/ Shift_JIS（非対応文字は <code>?</code> に置換）<br>
                     <strong>セパレータ</strong>: カンマ / タブ / セミコロン / パイプ / 任意の 1 文字<br>
                     <strong>ヘッダ行</strong>: 含める・含めない · <strong>改行コード</strong>: LF / CRLF<br>
                     <strong>囲み文字</strong>: <code>"</code> / <code>'</code> · <strong>囲み頻度</strong>: 最小 / すべて / なし
@@ -769,10 +804,52 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
             既定の <strong>アプリ内の DuckDB</strong>（<code>main.duckdb</code>・常に利用可能）に加えて、Python や CLI など外部で作成した <code>.duckdb</code> ファイルを <strong>端末内の DuckDB</strong> セクションからそのまま開けます。
           </p>
           <ul>
-            <li>左サイドバーの <strong>端末内の DuckDB → + 追加</strong> から <code>.duckdb</code> ファイルを選択します。</li>
+            <li>左サイドバーの <strong>端末内の DuckDB → + 追加</strong>（または Finder / Dock からの <code>.duckdb</code> オープン）でファイルを選択します。</li>
             <li>Core（無料）では <strong>1 つ</strong>、Pro では <strong>複数</strong> の外部 <code>.duckdb</code> ファイルを登録・切り替えできます（<code>pro.multi_db_files</code>）。</li>
             <li>接続の切り替え・再接続・削除がいつでも可能で、<strong>接続を削除してもディスク上の <code>.duckdb</code> ファイル自体は削除されません。</strong></li>
           </ul>
+        </section>
+
+        <!-- ==================== ローカル Quack サーバー ==================== -->
+        <section class="doc-section" id="quack-local" data-keywords="ローカル quack サーバー localhost jupyter python duckdb cli トークン 再発行 稼働中 インジケーター">
+          <h2>ローカル Quack サーバー（Jupyter / Python / CLI 接続） <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-local" aria-label="ローカル Quack サーバーへのリンク">#</a></h2>
+          <p>
+            アプリ起動中、内蔵 DuckDB（<code>main.duckdb</code>）を <strong>localhost 固定</strong> の DuckDB 2.0 Quack サーバー（<code>quack:localhost</code>）として公開できます。Jupyter Notebook・Python スクリプト・DuckDB CLI から、ファイルロック競合を起こさずに TauSQL 上のテーブルをそのまま参照できます。
+          </p>
+          <ul>
+            <li><strong>サイドバーから管理モーダルを開く</strong>: 左サイドバーの <strong>アプリ内の DuckDB</strong> セクションヘッダーにある <strong><code>Quack</code></strong> ボタンをクリックすると、<strong>ローカル Quack サーバー</strong>管理モーダルが開きます。</li>
+            <li><strong>稼働中インジケーターの常時表示</strong>: サーバー稼働中はサイドバーの <code>Quack</code> ボタンに緑色の点滅ドットと <strong>稼働中</strong> バッジが常時表示され、公開状態を一目で確認できます。</li>
+            <li><strong>開始・停止・トークン再発行</strong>: 開始すると <code>quack:localhost</code> で待ち受け、ランダムな認証トークンと発行日時を生成します。ワンクリックでのトークンコピーや、確認ダイアログ付きの <strong>トークン再発行</strong>（旧トークンを無効化し既存接続を切断）に対応しています。</li>
+            <li><strong>ログ / 接続状況</strong>: モーダル内のログ領域で開始・停止・再発行イベントを確認でき、<strong>更新</strong>・<strong>ログをクリア</strong> 操作を行えます。</li>
+          </ul>
+
+          <h3 id="local-quack-connect">Python（Jupyter）・DuckDB CLI からの接続例 <a class="heading-anchor" href="#local-quack-connect" aria-label="Python・DuckDB CLI からの接続例へのリンク">#</a></h3>
+          <p>
+            管理モーダル内の <strong>接続コード</strong> タブでは、現在発行中のトークンが埋め込まれた <strong>Python</strong>（Jupyter / スクリプト）用コードおよび <strong>DuckDB CLI</strong>（ワンライナー／対話シェル用 SQL）をワンクリックでコピーできます。
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">python — Jupyter / Python からの接続コード</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-kw">import</span> duckdb
+
+conn = duckdb.<span class="tok-fn">connect</span>()
+conn.<span class="tok-fn">execute</span>(<span class="tok-str">"CREATE SECRET tausql_quack (TYPE quack, TOKEN '&lt;TOKEN&gt;', SCOPE 'quack:localhost')"</span>)
+conn.<span class="tok-fn">execute</span>(<span class="tok-str">"ATTACH 'quack:localhost' AS tausql"</span>)
+conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql.main.&lt;table_name&gt; LIMIT 20"</span>).<span class="tok-fn">show</span>()</code></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — DuckDB CLI からのワンライナー接続</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code>duckdb -c <span class="tok-str">"CREATE SECRET tausql_quack (TYPE quack, TOKEN '&lt;TOKEN&gt;', SCOPE 'quack:localhost'); ATTACH 'quack:localhost' AS tausql; SHOW ALL TABLES;"</span></code></pre>
+          </div>
+          <div class="callout callout-tip">
+            <div class="callout-title">安全な localhost 固定設計</div>
+            <p>ローカル Quack サーバーは <code>quack:localhost</code> のみに待ち受けを固定しており、外部ネットワークへ公開されることはありません。接続には発行済みトークンが必須です。</p>
+          </div>
         </section>
 
         <!-- ==================== Quack / DuckLake ==================== -->
@@ -802,13 +879,14 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
         </section>
 
         <!-- ==================== S3 / GCS 連携 ==================== -->
-        <section class="doc-section" id="cloud-storage" data-keywords="s3 gcs クラウドストレージ r2 minio httpfs aws credential_chain hmac pro">
-          <h2>S3 / GCS クラウドストレージ連携 <span class="badge badge-pro">Pro</span> <span class="badge badge-upcoming">次期版 · PR #20</span> <a class="heading-anchor" href="#cloud-storage" aria-label="S3 / GCS クラウドストレージ連携へのリンク">#</a></h2>
+        <section class="doc-section" id="cloud-storage" data-keywords="s3 gcs クラウドストレージ r2 minio httpfs aws credential_chain hmac キーチェーン pro">
+          <h2>S3 / GCS クラウドストレージ連携 <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#cloud-storage" aria-label="S3 / GCS クラウドストレージ連携へのリンク">#</a></h2>
           <p>
-            Amazon S3（MinIO・Cloudflare R2 などの S3 互換ストレージ含む）および Google Cloud Storage 上のファイルを、SQL エディタから直接クエリしたりテーブルへ取り込んだりできる Pro 機能（<code>pro.cloud_storage</code>）です。
+            Amazon S3（MinIO・Cloudflare R2 などの S3 互換ストレージ含む）および Google Cloud Storage 上のファイルを、SQL エディタから直接クエリしたりローカルテーブルへ取り込んだりできる Pro 機能（<code>pro.cloud_storage</code>）です。
           </p>
           <ul>
             <li><strong>認証設定</strong>: <code>設定 → クラウドストレージ</code> で S3 アクセスキー／シークレット（任意のセッショントークン・リージョン・カスタムエンドポイント・URL スタイル）または AWS <code>credential_chain</code>（プロファイル指定可）、GCS HMAC キーを設定します。</li>
+            <li><strong>直接クエリ＆クラウド URL 取り込み</strong>: SQL エディタから <code>s3://</code> / <code>gs://</code> パスを直接クエリできるほか、<strong>クラウド URL から取り込む</strong>ダイアログで新規テーブル作成・既存テーブル追記（形式自動判定・ヘッダ有無指定）を行えます。</li>
             <li><strong>セキュリティ</strong>: 秘密鍵・シークレットはすべて OS キーチェーンにのみ保存（リージョン等の非秘密メタのみ <code>cloud_storage.json</code> へ保存）し、エラーメッセージからもシークレット値をマスクします。</li>
             <li><strong>ランタイム拡張</strong>: 初回実行時に DuckDB の <code>httpfs</code> 拡張（<code>credential_chain</code> 利用時は <code>aws</code> 拡張も）をランタイムで <code>INSTALL / LOAD</code> し、以降はローカルキャッシュを利用します。</li>
           </ul>
@@ -850,12 +928,17 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><code>%APPDATA%\com.tauleap.tausql\settings.json</code></td>
                 </tr>
                 <tr>
-                  <td><strong>CLI / GUI インポート履歴</strong> <span class="badge badge-upcoming">PR #25</span></td>
+                  <td><strong>CLI / GUI インポート履歴</strong></td>
                   <td><code>~/Library/Application Support/com.tauleap.tausql/import-history.jsonl</code></td>
                   <td><code>%APPDATA%\com.tauleap.tausql\import-history.jsonl</code></td>
                 </tr>
                 <tr>
-                  <td><strong>トークン・ライセンスキー</strong></td>
+                  <td><strong>クラウドストレージ非秘密設定</strong></td>
+                  <td><code>~/Library/Application Support/com.tauleap.tausql/cloud_storage.json</code></td>
+                  <td><code>%APPDATA%\com.tauleap.tausql\cloud_storage.json</code></td>
+                </tr>
+                <tr>
+                  <td><strong>トークン・S3/GCS 秘密鍵・ライセンスキー</strong></td>
                   <td>macOS キーチェーン（<code>com.tauleap.tausql</code>）</td>
                   <td>Windows 資格情報マネージャー（<code>com.tauleap.tausql</code>）</td>
                 </tr>
@@ -905,7 +988,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
           </div>
 
           <p>
-            どの有料プランでも利用可能な Pro 機能は同一で、1 ライセンスあたり <strong>最大 2 台</strong> まで有効化できます。ライセンスキーは <a href="../../#pricing">製品ページの Pricing</a> から <strong>Polar.sh</strong> 経由で購入後に届きます。アプリの <code>設定 → ライセンス管理</code>（または <code>TauSQL → ライセンス管理…</code> / Windows は <code>Help → ライセンス管理…</code>）でキーを入力して有効化できます。機種変更時は <strong>この端末のライセンスを解除</strong> で枠を解放できます。ネットワーク障害などの通信不能時は、最終検証成功から <strong>7 日間のオフライン猶予</strong> があります。
+            どの有料プランでも利用可能な Pro 機能は同一で、1 ライセンスあたり <strong>最大 2 台</strong> まで有効化できます。ライセンスキーは <a href="../../#pricing">製品ページの Pricing</a> から <strong>Polar.sh</strong> 経由で購入後に届きます。アプリの <code>設定 → ライセンス管理</code>（または <code>TauSQL → ライセンス管理…</code> / Windows は <code>Help → ライセンス管理…</code>）でキーを入力して有効化できます。機種変更時は <strong>この端末のライセンスを解除</strong> で枠を解放できます。ネットワーク障害などの通信不能時は、最終検証成功から <strong>7 日間のオフライン猶予</strong> があります（一時的なオフラインで保存済みキーが消去されることはありません）。
           </p>
 
           <div class="table-wrap">
@@ -919,7 +1002,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
               </thead>
               <tbody>
                 <tr>
-                  <td>CSV / TSV / Parquet / JSON（<code>.gz</code> 可）の取り込み（プレビュー・列型・新規＆追記）</td>
+                  <td>CSV（Shift_JIS 自動変換含む）/ TSV / Parquet / JSON / Excel（<code>.xlsx</code>）＆<code>.gz</code> 取り込み（プレビュー・列型・新規＆追記）</td>
                   <td>1 回 <strong>10 ファイル</strong>まで</td>
                   <td><strong>11 ファイル以上</strong>も可</td>
                 </tr>
@@ -929,17 +1012,17 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
                 <tr>
-                  <td>HTTP(S) URL からの取り込み <span class="badge badge-upcoming">PR #18</span></td>
+                  <td>HTTP(S) URL 取り込み・Finder / Dock オープン・CLI（<code>tausql import</code> / <code>.sql</code> 起動）</td>
+                  <td><span class="cmp-yes">利用可</span>（CLI も 10 件まで）</td>
+                  <td><span class="cmp-yes">利用可</span>（11 件以上可）</td>
+                </tr>
+                <tr>
+                  <td>SQL エディタ・補完・SQL 整形・<code>.sql</code> 読み書き・複数文タブ・キャンセル・<code>EXPLAIN</code></td>
                   <td><span class="cmp-yes">利用可</span></td>
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
                 <tr>
-                  <td>SQL エディタ・補完・複数文タブ・仮想スクロール・キャンセル・<code>EXPLAIN</code></td>
-                  <td><span class="cmp-yes">利用可</span></td>
-                  <td><span class="cmp-yes">利用可</span></td>
-                </tr>
-                <tr>
-                  <td>SQL 整形・<code>.sql</code> 読み書き・列フィルタ／ソート・簡易グラフ <span class="badge badge-upcoming">次期版</span></td>
+                  <td>列フィルタ／ソート＆簡易チャート（<code>GRAPH</code> — 棒／折れ線 SVG）</td>
                   <td><span class="cmp-yes">利用可</span></td>
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
@@ -949,7 +1032,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
                 <tr>
-                  <td>CSV / TSV 書き出し（文字コード・区切り・改行・囲み設定）＆ Excel（<code>.xlsx</code>）書き出し</td>
+                  <td>CSV / TSV 書き出し（文字コード・区切り・改行・囲み・全件／選択行）＆ Excel（<code>.xlsx</code>）書き出し</td>
                   <td><span class="cmp-yes">利用可</span></td>
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
@@ -964,7 +1047,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
                 <tr>
-                  <td>カラムプロフィール（<code>SUMMARIZE</code>、1,000 万行超キャッシュ対応）</td>
+                  <td>カラムプロフィール（<code>SUMMARIZE</code> タブ、行 TSV コピー、1,000 万行超キャッシュ対応）</td>
                   <td><span class="cmp-no">—</span></td>
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
@@ -979,7 +1062,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
                 <tr>
-                  <td>アプリ内蔵のローカル DuckDB（<code>main.duckdb</code>）</td>
+                  <td>アプリ内蔵ローカル DuckDB（<code>main.duckdb</code>）＆ローカル Quack サーバー（<code>quack:localhost</code>）</td>
                   <td><span class="cmp-yes">利用可</span></td>
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
@@ -994,12 +1077,12 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><strong>複数</strong></td>
                 </tr>
                 <tr>
-                  <td>S3 / GCS クラウドストレージの直接クエリ・取り込み <span class="badge badge-upcoming">PR #20</span></td>
+                  <td>S3 / GCS クラウドストレージの直接クエリ・取り込み（Keychain 認証）</td>
                   <td><span class="cmp-no">—</span></td>
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
                 <tr>
-                  <td>日本語／英語 UI・ライト／ダークテーマ・アプリ内アップデート確認</td>
+                  <td>日本語／英語 UI（OS ロケール自動判定）・ライト／ダークテーマ・アプリ内アップデート確認</td>
                   <td><span class="cmp-yes">利用可</span></td>
                   <td><span class="cmp-yes">利用可</span></td>
                 </tr>
@@ -1039,6 +1122,18 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td>クエリ実行中</td>
                 </tr>
                 <tr>
+                  <td><strong>SQL を整形</strong></td>
+                  <td><kbd>⇧</kbd> <kbd>⌥</kbd> <kbd>F</kbd></td>
+                  <td><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td>
+                  <td>SQL エディタ</td>
+                </tr>
+                <tr>
+                  <td><strong><code>.sql</code> を開く / 保存 / 別名保存</strong></td>
+                  <td><kbd>⌘O</kbd> / <kbd>⌘S</kbd> / <kbd>⌘⇧S</kbd></td>
+                  <td><kbd>Ctrl+O</kbd> / <kbd>Ctrl+S</kbd> / <kbd>Ctrl+Shift+S</kbd></td>
+                  <td>ファイルメニュー / エディタ</td>
+                </tr>
+                <tr>
                   <td><strong>設定を開く</strong></td>
                   <td><kbd>⌘</kbd> <kbd>,</kbd></td>
                   <td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
@@ -1048,7 +1143,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><strong>選択行（TSV）またはセルをコピー</strong></td>
                   <td><kbd>⌘</kbd> <kbd>C</kbd></td>
                   <td><kbd>Ctrl</kbd>+<kbd>C</kbd></td>
-                  <td>結果グリッド</td>
+                  <td>結果グリッド / <code>SUMMARIZE</code> タブ</td>
                 </tr>
                 <tr>
                   <td><strong>GFM Markdown 表としてコピー</strong></td>
@@ -1074,31 +1169,25 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><kbd>Esc</kbd></td>
                   <td>設定・履歴・各ダイアログ</td>
                 </tr>
-                <tr>
-                  <td><strong>SQL を整形</strong> <span class="badge badge-upcoming">PR #14</span></td>
-                  <td><kbd>⇧</kbd> <kbd>⌥</kbd> <kbd>F</kbd></td>
-                  <td><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td>
-                  <td>SQL エディタ</td>
-                </tr>
-                <tr>
-                  <td><strong><code>.sql</code> を開く / 保存 / 別名保存</strong> <span class="badge badge-upcoming">PR #24</span></td>
-                  <td><kbd>⌘O</kbd> / <kbd>⌘S</kbd> / <kbd>⌘⇧S</kbd></td>
-                  <td><kbd>Ctrl+O</kbd> / <kbd>Ctrl+S</kbd> / <kbd>Ctrl+Shift+S</kbd></td>
-                  <td>ファイルメニュー / エディタ</td>
-                </tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <!-- ==================== トラブルシューティング・FAQ ==================== -->
-        <section class="doc-section" id="troubleshooting" data-keywords="トラブルシューティング faq ロックエラー wal excel 上限 shift_jis 試用 問い合わせ">
+        <section class="doc-section" id="troubleshooting" data-keywords="トラブルシューティング faq ロックエラー wal excel xlsx 上限 shift_jis quack 対応範囲 試用 問い合わせ">
           <h2>トラブルシューティング・FAQ <a class="heading-anchor" href="#troubleshooting" aria-label="トラブルシューティング・FAQへのリンク">#</a></h2>
           <div class="faq-stack">
             <details class="faq-item" open>
               <summary>起動時にデータベースのロック競合エラーが出る</summary>
               <div class="faq-item-body">
-                <p>DuckDB は <code>main.duckdb</code> への書き込みロックを同時に 1 プロセスのみ許可します。別の TauSQL ウィンドウ、CLI（<code>tausql import</code>）、または外部の DuckDB CLI が <code>main.duckdb</code> を開いたままになっていないか確認し、終了してから再起動してください。</p>
+                <p>DuckDB は <code>main.duckdb</code> への書き込みロックを同時に 1 プロセスのみ許可します。別の TauSQL ウィンドウ、CLI（<code>tausql import</code>）、または外部の DuckDB CLI が <code>main.duckdb</code> を開いたままになっていないか確認し、終了してから再起動してください。TauSQL を開いたまま Python や DuckDB CLI からテーブルを参照したい場合は、直接ファイルを開かず <a href="#quack-local">ローカル Quack サーバー</a> をご利用ください。</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>複数シートがある Excel（<code>.xlsx</code>）ファイルはどのシートが取り込まれますか？</summary>
+              <div class="faq-item-body">
+                <p>TauSQL は Rust（<code>calamine</code>）による完全オフライン読み込みで、ワークブックの <strong>先頭シート</strong> を取り込みます。別シートを取り込みたい場合は、対象シートを先頭へ移動するか CSV / 別ブックとして保存してから取り込んでください。</p>
               </div>
             </details>
             <details class="faq-item">
@@ -1126,9 +1215,15 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
               </div>
             </details>
             <details class="faq-item">
+              <summary>外部 RDBMS やクラウド DWH への接続・書き戻しには対応していますか？</summary>
+              <div class="faq-item-body">
+                <p>TauSQL は手元のファイル（CSV / TSV / Parquet / JSON / Excel）・内蔵および外部 <code>.duckdb</code>・Quack / DuckLake・S3 / GCS 読み込みに特化した <strong>ローカル完結型の DuckDB 分析ワークベンチ</strong> です。汎用 RDBMS / DWH コネクタ、SSH トンネル、クラウドへの書き戻し・Push、常駐フォルダ監視、ブラウザ拡張などは対象外としています。後続システムへの受け渡しには Parquet / CSV / JSON 書き出し、またはローカル Quack サーバー経由での Python / CLI 連携をご利用ください。</p>
+              </div>
+            </details>
+            <details class="faq-item">
               <summary>10 日間の試用が終わると既存データや接続は消えますか？</summary>
               <div class="faq-item-body">
-                <p>消えません。試用中に作成したテーブル、SQL 履歴、インポート履歴、追加済みの外部 <code>.duckdb</code> や Quack 接続はそのまま残り、引き続き参照・クエリできます。新たに Pro 操作（11 ファイル以上の取り込み、Parquet/JSON 書き出し、2 つ目以降の外部 DB／Quack 追加など）を行う場合のみ Pro プランが必要です。</p>
+                <p>消えません。試用中に作成したテーブル、SQL 履歴、インポート履歴、追加済みの外部 <code>.duckdb</code> や Quack 接続はそのまま残り、引き続き参照・クエリできます。新たに Pro 操作（11 ファイル以上の取り込み、Parquet/JSON 書き出し、<code>SUMMARIZE</code> タブ実行、2 つ目以降の外部 DB／Quack 追加など）を行う場合のみ Pro プランが必要です。</p>
               </div>
             </details>
             <details class="faq-item">
@@ -1169,7 +1264,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
     <div class="search-dialog">
       <div class="search-input-row">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: Parquet, Quack, ショートカット, WAL）…" autocomplete="off" spellcheck="false">
+        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: Excel, Shift_JIS, Quack, GRAPH, ショートカット）…" autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <ul class="search-results" id="searchResults" role="listbox"></ul>

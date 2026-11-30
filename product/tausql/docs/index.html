@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TauSQL Documentation — Local-First DuckDB SQL Desktop App</title>
-  <meta name="description" content="Official documentation for TauSQL: import CSV, TSV, Parquet, and JSON into local DuckDB 2.0, query with SQL, export to CSV/TSV/Excel/Parquet/JSON, connect to Quack / DuckLake, and manage Core vs Pro licensing.">
+  <meta name="description" content="Official documentation for TauSQL: offline import of CSV (incl. Shift_JIS auto-conversion), TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.">
   <link rel="canonical" href="https://tauleap.com/product/tausql/docs/">
   <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/">
   <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/">
@@ -14,11 +14,11 @@
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:url" content="https://tauleap.com/product/tausql/docs/">
   <meta property="og:title" content="TauSQL Documentation — Local-First DuckDB SQL Desktop App">
-  <meta property="og:description" content="Complete reference for TauSQL: local CSV/TSV/Parquet/JSON import, SQL editor & shortcuts, Excel/Parquet/JSON export, Quack / DuckLake remote connections, CLI import, WAL recovery, and Core vs Pro.">
+  <meta property="og:description" content="Complete reference for TauSQL: CSV/TSV (with Shift_JIS auto UTF-8 conversion), Parquet, JSON, and offline Excel (.xlsx) import, SQL editor, charts, SUMMARIZE tabs, local &amp; remote Quack, S3/GCS, CLI, and Core vs Pro.">
   <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TauSQL Documentation">
-  <meta name="twitter:description" content="Official guide for TauSQL: local DuckDB 2.0 desktop SQL analytics for CSV, TSV, Parquet, and JSON.">
+  <meta name="twitter:description" content="Official guide for TauSQL: local DuckDB 2.0 desktop SQL analytics for CSV, TSV, Parquet, JSON, and Excel (.xlsx).">
   <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <link rel="icon" href="../assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon.png">
@@ -43,8 +43,9 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "TauSQL Documentation",
-    "description": "Official user documentation for TauSQL, a local-first DuckDB 2.0 SQL desktop application.",
+    "description": "Official user documentation for TauSQL, a local-first DuckDB 2.0 SQL desktop application supporting CSV, TSV (with Shift_JIS auto-conversion), Parquet, JSON, offline Excel (.xlsx), local Quack server, remote Quack/DuckLake, and S3/GCS.",
     "inLanguage": "en",
+    "dateModified": "2026-11-30",
     "url": "https://tauleap.com/product/tausql/docs/",
     "author": {
       "@type": "Organization",
@@ -147,8 +148,8 @@
             <li><a class="nav-link" href="#formats">Supported Formats</a></li>
             <li><a class="nav-link" href="#import-preview">Preview, Types &amp; Append</a></li>
             <li><a class="nav-link" href="#bulk-merge">Bulk &amp; Merge Import <span class="nav-mini-pill is-pro">Pro</span></a></li>
-            <li><a class="nav-link" href="#url-import">HTTP(S) URL Import <span class="nav-mini-pill is-upcoming">Next</span></a></li>
-            <li><a class="nav-link" href="#cli-import">CLI Import <span class="nav-mini-pill is-upcoming">Next</span></a></li>
+            <li><a class="nav-link" href="#url-import">HTTP(S) URL Import</a></li>
+            <li><a class="nav-link" href="#cli-import">CLI Import &amp; Launch</a></li>
           </ul>
         </div>
 
@@ -156,9 +157,9 @@
           <p class="nav-group-title">SQL &amp; Analysis</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="#sql-editor">SQL Editor &amp; Execution</a></li>
-            <li><a class="nav-link" href="#sql-files">SQL Format &amp; .sql Files <span class="nav-mini-pill is-upcoming">Next</span></a></li>
+            <li><a class="nav-link" href="#sql-files">SQL Format &amp; .sql Files</a></li>
             <li><a class="nav-link" href="#sql-history">SQL History &amp; Favorites</a></li>
-            <li><a class="nav-link" href="#explain-profile">EXPLAIN &amp; Column Profile</a></li>
+            <li><a class="nav-link" href="#explain-profile">EXPLAIN &amp; SUMMARIZE</a></li>
           </ul>
         </div>
 
@@ -166,7 +167,7 @@
           <p class="nav-group-title">Results &amp; Export</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="#results-grid">Result Grid &amp; Copy</a></li>
-            <li><a class="nav-link" href="#filter-charts">Filter, Sort &amp; Charts <span class="nav-mini-pill is-upcoming">Next</span></a></li>
+            <li><a class="nav-link" href="#filter-charts">Filter, Sort &amp; Charts</a></li>
             <li><a class="nav-link" href="#export-file">Export to File</a></li>
             <li><a class="nav-link" href="#export-table">Export to Table <span class="nav-mini-pill is-pro">Pro</span></a></li>
           </ul>
@@ -177,8 +178,9 @@
           <ul class="nav-list">
             <li><a class="nav-link" href="#table-management">Table Management</a></li>
             <li><a class="nav-link" href="#duckdb-files">External .duckdb Files</a></li>
+            <li><a class="nav-link" href="#quack-local">Local Quack Server</a></li>
             <li><a class="nav-link" href="#quack-remote">Remote Quack &amp; DuckLake</a></li>
-            <li><a class="nav-link" href="#cloud-storage">S3 &amp; GCS Storage <span class="nav-mini-pill is-upcoming">Next</span></a></li>
+            <li><a class="nav-link" href="#cloud-storage">S3 &amp; GCS Storage <span class="nav-mini-pill is-pro">Pro</span></a></li>
           </ul>
         </div>
 
@@ -202,12 +204,12 @@
           <a href="../">TauSQL</a>
           <span aria-hidden="true">/</span>
           <span>Documentation</span>
-          <span class="version-pill">v0.9.6 + develop</span>
+          <span class="version-pill">v0.9.6 · Updated 2026-11-30</span>
         </div>
 
         <h1 class="docs-hero-title">TauSQL Documentation</h1>
         <p class="docs-lead">
-          TauSQL is a local-first desktop SQL workbench powered by bundled <strong>DuckDB 2.0</strong> (Tauri 2 + React + TypeScript). Import local CSV, TSV, Parquet, and JSON files (including <code>.gz</code>) into a persistent DuckDB database, analyze them offline with SQL, export results, or connect to external <code>.duckdb</code> files and remote Quack / DuckLake endpoints.
+          TauSQL is a local-first desktop SQL workbench powered by bundled <strong>DuckDB 2.0</strong> (Tauri 2 + React + TypeScript). Import local CSV (with automatic Shift_JIS conversion), TSV, Parquet, JSON, and offline Excel (<code>.xlsx</code>) files—including <code>.gz</code>—into a persistent DuckDB database, analyze and chart them offline, expose your local DB to Python/Jupyter via a localhost Quack server, or connect to external <code>.duckdb</code> files, remote Quack / DuckLake endpoints, and S3 / GCS.
         </p>
 
         <div class="quick-cards">
@@ -219,7 +221,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>Quick Start</h3>
-            <p>Install TauSQL, drop your first CSV or Parquet file, and run your first query in under a minute.</p>
+            <p>Install TauSQL, drop your first CSV, Excel, or Parquet file, and run your first query in under a minute.</p>
           </a>
           <a class="quick-card" href="#formats">
             <div class="quick-card-head">
@@ -229,7 +231,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>Data Import &amp; Formats</h3>
-            <p>CSV, TSV, Parquet, JSON/NDJSON, gzipped files, type inference overrides, and bulk merge.</p>
+            <p>CSV (Shift_JIS auto-convert), TSV, Parquet, JSON/NDJSON, offline Excel (.xlsx), URL, Finder/Dock, and CLI.</p>
           </a>
           <a class="quick-card" href="#sql-editor">
             <div class="quick-card-head">
@@ -238,25 +240,25 @@
               </span>
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
-            <h3>SQL Editor &amp; Analysis</h3>
-            <p>Schema-aware autocomplete, multi-statement result tabs, query cancel, EXPLAIN, and SUMMARIZE.</p>
+            <h3>SQL Editor, Charts &amp; SUMMARIZE</h3>
+            <p>Autocomplete, SQL formatter, multi-statement tabs, column filter/sort, SVG charts, EXPLAIN, and SUMMARIZE tabs.</p>
           </a>
-          <a class="quick-card" href="#quack-remote">
+          <a class="quick-card" href="#quack-local">
             <div class="quick-card-head">
               <span class="quick-card-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
               </span>
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
-            <h3>DuckDB, Quack &amp; Cloud</h3>
-            <p>Attach external <code>.duckdb</code> files, remote DuckDB 2.0 Quack / DuckLake servers, and S3/GCS.</p>
+            <h3>Local &amp; Remote Quack, S3 / GCS</h3>
+            <p>Expose local DuckDB to Python/Jupyter via localhost Quack, attach <code>.duckdb</code> files, or query S3 / GCS.</p>
           </a>
         </div>
 
-        <div class="callout callout-upcoming">
-          <div class="callout-title">About release badges in this documentation</div>
+        <div class="callout">
+          <div class="callout-title">About plan badges in this documentation</div>
           <p>
-            Features marked with <span class="badge badge-upcoming">Upcoming</span> are implemented in active pull requests targeting the next TauSQL release (tracked on <code>develop</code>). All other features are available in the current <code>develop</code> build (v0.9.6+). Features marked <span class="badge badge-pro">Pro</span> are unlocked during the 10-day free trial and with any Pro plan.
+            This reference reflects the latest <code>develop</code> build (<code>v0.9.6+</code>). Features marked <span class="badge badge-core">Core</span> are free forever. Features marked <span class="badge badge-pro">Pro</span> are unlocked automatically during the 10-day free trial and with any Pro plan. Only items explicitly marked <span class="badge badge-upcoming">Upcoming</span> (such as automated Windows installer builds) are still in progress.
           </p>
         </div>
 
@@ -264,7 +266,7 @@
         <section class="doc-section" id="overview" data-keywords="duckdb tauri overview local offline analytics">
           <h2>Overview <a class="heading-anchor" href="#overview" aria-label="Link to Overview">#</a></h2>
           <p>
-            TauSQL embeds <strong>DuckDB 2.0</strong> directly inside a native desktop application built with Tauri 2, Rust, React, and TypeScript. There is no external database daemon to start, no browser upload, and no cloud sign-in required.
+            TauSQL embeds <strong>DuckDB 2.0</strong> directly inside a native desktop application built with Tauri 2, Rust, React, and TypeScript. There is no external database daemon to install, no browser upload, and no cloud sign-in required.
           </p>
           <div class="info-grid">
             <div class="info-card">
@@ -302,7 +304,7 @@
                 <tr>
                   <td><strong>macOS</strong></td>
                   <td>Apple Silicon (<code>aarch64-apple-darwin</code>), signed &amp; notarized <code>TauSQL-v{version}.dmg</code></td>
-                  <td>Developer ID signed and notarized to pass macOS Gatekeeper. Includes signed in-app updater via <code>latest.json</code>.</td>
+                  <td>Developer ID signed and notarized to pass macOS Gatekeeper. Includes signed in-app updater via <code>latest.json</code> and Finder/Dock file associations.</td>
                 </tr>
                 <tr>
                   <td><strong>Windows</strong> <span class="badge badge-upcoming">Upcoming</span></td>
@@ -342,25 +344,25 @@
         </section>
 
         <!-- ==================== QUICK START ==================== -->
-        <section class="doc-section" id="quickstart" data-keywords="quick start getting started tutorial drop csv query export">
+        <section class="doc-section" id="quickstart" data-keywords="quick start getting started tutorial drop csv excel parquet query export">
           <h2>Quick Start <a class="heading-anchor" href="#quickstart" aria-label="Link to Quick Start">#</a></h2>
-          <p>Go from local files to aggregated SQL results and exports in four steps:</p>
+          <p>Go from local files to aggregated SQL results, charts, and exports in four steps:</p>
           <ol class="steps">
             <li>
               <h4>Import your files</h4>
-              <p>Drag and drop one or more CSV, TSV, Parquet, or JSON files (including <code>.gz</code>) into the drop zone at the bottom of the left sidebar—or click the drop zone to browse from Finder / Explorer.</p>
+              <p>Drag and drop one or more CSV, TSV, Parquet, JSON, or Excel (<code>.xlsx</code>) files (including <code>.gz</code>) into the drop zone at the bottom of the left sidebar—or drop them onto the TauSQL Dock icon, click the drop zone to browse, or click <strong>Import from URL</strong>.</p>
             </li>
             <li>
               <h4>Review preview, headers, and column types</h4>
-              <p>Inspect the detected headers, column counts, and inferred DuckDB types in the Import Preview dialog. Pick <strong>Create new table</strong> or <strong>Append to existing table</strong>, then click <strong>Import</strong>.</p>
+              <p>Inspect the detected headers, column counts, and inferred DuckDB types in the Import Preview dialog (Shift_JIS CSV/TSV files are converted to UTF-8 automatically). Pick <strong>Create new table</strong> or <strong>Append to existing table</strong>, then click <strong>Import</strong>.</p>
             </li>
             <li>
               <h4>Run SQL with <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd></h4>
-              <p>Click any table in the sidebar to inspect it, or write SQL directly in the editor with schema-aware autocomplete. Separate multiple statements with <code>;</code> to view each output in its own result tab.</p>
+              <p>Click any table in the sidebar to inspect it, or write SQL directly in the editor with schema-aware autocomplete and formatting (<kbd>⇧⌥F</kbd>). Separate multiple statements with <code>;</code> to inspect each output in its own result tab, switch to <strong>Chart</strong> (or click <strong>GRAPH</strong>), or open a <strong>SUMMARIZE</strong> tab.</p>
             </li>
             <li>
               <h4>Copy or export results</h4>
-              <p>Press <kbd>⌘C</kbd> to copy selected rows as TSV, <kbd>⌘⇧C</kbd> to copy as a GFM Markdown table, or click <strong>Export to file</strong> to write all rows to CSV, TSV, Excel (<code>.xlsx</code>), Parquet, or JSON.</p>
+              <p>Press <kbd>⌘C</kbd> to copy selected rows as TSV, <kbd>⌘⇧C</kbd> to copy as a GFM Markdown table, or click <strong>Export to file</strong> to write all rows or selected rows to CSV, TSV, Excel (<code>.xlsx</code>), Parquet, or JSON.</p>
             </li>
           </ol>
 
@@ -381,7 +383,7 @@
         </section>
 
         <!-- ==================== SETTINGS ==================== -->
-        <section class="doc-section" id="settings" data-keywords="settings language theme dark light system limit display rows">
+        <section class="doc-section" id="settings" data-keywords="settings language locale auto detect theme dark light system limit display rows">
           <h2>Settings &amp; Appearance <a class="heading-anchor" href="#settings" aria-label="Link to Settings &amp; Appearance">#</a></h2>
           <p>
             Open Settings via the gear icon, the application menu, or <kbd>⌘,</kbd> (macOS) / <kbd>Ctrl+,</kbd> (Windows). Settings are saved locally to <code>settings.json</code> in the app data directory.
@@ -398,8 +400,8 @@
               <tbody>
                 <tr>
                   <td><strong>Language</strong></td>
-                  <td><code>English</code> / <code>日本語</code> (default: <code>ja</code>)</td>
-                  <td>Switches the entire UI and native application menu immediately. Always free.</td>
+                  <td><code>English</code> / <code>日本語</code> (auto-detected from OS locale on first launch)</td>
+                  <td>On first launch before <code>settings.json</code> exists, TauSQL detects your OS locale (<code>ja*</code> → Japanese; all other locales → English). Switching in Settings updates the entire UI and native application menu immediately. Always free.</td>
                 </tr>
                 <tr>
                   <td><strong>Theme</strong></td>
@@ -422,10 +424,10 @@
         </section>
 
         <!-- ==================== SUPPORTED FORMATS ==================== -->
-        <section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson gz gzip import formats">
+        <section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 encoding gz gzip finder dock open file associations import formats">
           <h2>Supported Import Formats <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#formats" aria-label="Link to Supported Import Formats">#</a></h2>
           <p>
-            TauSQL supports local tabular and semi-structured files, including gzip-compressed variants, via drag-and-drop or the file picker:
+            TauSQL imports local tabular, spreadsheet, and semi-structured files—including gzip-compressed variants—completely offline via drag-and-drop, the file picker, Finder/Dock, or CLI:
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -442,13 +444,19 @@
                   <td><strong>CSV</strong></td>
                   <td><code>.csv</code></td>
                   <td><code>.csv.gz</code></td>
-                  <td>Header auto-detection with per-file toggle and column type overrides.</td>
+                  <td>Header auto-detection with per-file toggle, column type overrides, and automatic <strong>Shift_JIS (CP932) → UTF-8</strong> conversion for uncompressed files.</td>
                 </tr>
                 <tr>
                   <td><strong>TSV</strong></td>
                   <td><code>.tsv</code></td>
                   <td><code>.tsv.gz</code></td>
-                  <td>Tab-delimited text with header toggle and column type overrides.</td>
+                  <td>Tab-delimited text with header toggle, column type overrides, and automatic <strong>Shift_JIS (CP932) → UTF-8</strong> conversion for uncompressed files.</td>
+                </tr>
+                <tr>
+                  <td><strong>Excel</strong></td>
+                  <td><code>.xlsx</code></td>
+                  <td>Built-in ZIP container</td>
+                  <td>Parsed completely offline in Rust (<code>calamine</code>)—no DuckDB extension download required. Imports the <strong>first worksheet</strong> with standard preview, header toggle, and column type overrides. Included in <strong>Core (Free)</strong>.</td>
                 </tr>
                 <tr>
                   <td><strong>Parquet</strong></td>
@@ -465,10 +473,25 @@
               </tbody>
             </table>
           </div>
+
+          <h3 id="shift-jis-auto">Automatic Shift_JIS (CP932) UTF-8 Conversion <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#shift-jis-auto" aria-label="Link to Automatic Shift_JIS UTF-8 Conversion">#</a></h3>
+          <p>
+            Japanese business CSV/TSV files encoded in <strong>Shift_JIS (CP932)</strong> can be imported directly without pre-converting them. For uncompressed <code>.csv</code> and <code>.tsv</code> files, TauSQL streams and checks UTF-8 (with optional BOM) first; if the file is not valid UTF-8, it verifies strict Shift_JIS (CP932) round-trip validity in 64 KiB chunks (rejecting control characters / binary false positives) and transparently converts to a temporary UTF-8 file during preview and import. Your original source file is never modified. This works consistently across GUI drag-and-drop, Finder/Dock open, and CLI <code>tausql import</code>.
+          </p>
+
+          <h3 id="finder-dock-open">Opening Files from Finder, Dock &amp; OS Associations <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Link to Opening Files from Finder, Dock &amp; OS Associations">#</a></h3>
+          <p>
+            TauSQL registers native OS file associations for <code>.csv</code>, <code>.tsv</code>, <code>.parquet</code>, <code>.pq</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, <code>.xlsx</code>, <code>.duckdb</code>, and <code>.sql</code>. Double-clicking a file, choosing <strong>Open With → TauSQL</strong>, dropping files onto the Dock icon, or running <code>open -a TauSQL &lt;file&gt;</code> routes each file automatically (reusing the running window when already open):
+          </p>
+          <ul>
+            <li><strong>Data files</strong> (<code>.csv</code>, <code>.tsv</code>, <code>.parquet</code>, <code>.pq</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, <code>.xlsx</code>, and <code>.gz</code> variants) → opens the <strong>Import Preview</strong> dialog.</li>
+            <li><strong><code>.duckdb</code> files</strong> → attaches the file under <em>DuckDB on this device</em>.</li>
+            <li><strong><code>.sql</code> files</strong> → opens the script directly in the SQL editor (prompting if you have unsaved edits).</li>
+          </ul>
         </section>
 
         <!-- ==================== IMPORT PREVIEW & SCHEMA ==================== -->
-        <section class="doc-section" id="import-preview" data-keywords="preview header column types append add columns schema mismatch background">
+        <section class="doc-section" id="import-preview" data-keywords="preview header column types append add columns schema mismatch background xlsx">
           <h2>Import Preview, Column Types &amp; Append <a class="heading-anchor" href="#import-preview" aria-label="Link to Import Preview, Column Types &amp; Append">#</a></h2>
           <p>
             Before loading data into DuckDB, TauSQL analyzes all selected files against the first file as a baseline and opens the <strong>Import Preview</strong> dialog.
@@ -481,7 +504,7 @@
 
           <h3 id="column-type-override">Column Type Inference &amp; Overrides <a class="heading-anchor" href="#column-type-override" aria-label="Link to Column Type Inference &amp; Overrides">#</a></h3>
           <p>
-            DuckDB infers column types from the first file. For CSV, TSV, and JSON files, you can override any column's target type before importing (or click <strong>Reset to inferred</strong>). Supported type choices include:
+            DuckDB infers column types from the first file. For CSV, TSV, Excel (<code>.xlsx</code>), and JSON files, you can override any column's target type before importing (or click <strong>Reset to inferred</strong>). Supported type choices include:
           </p>
           <p>
             <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>, <code>FLOAT</code>, <code>DECIMAL</code>, <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>, <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, <code>BLOB</code>.
@@ -510,32 +533,33 @@
         </section>
 
         <!-- ==================== URL IMPORT ==================== -->
-        <section class="doc-section" id="url-import" data-keywords="http https url import download remote csv parquet json">
-          <h2>HTTP(S) URL Import <span class="badge badge-core">Core</span> <span class="badge badge-upcoming">Upcoming · PR #18</span> <a class="heading-anchor" href="#url-import" aria-label="Link to HTTP(S) URL Import">#</a></h2>
+        <section class="doc-section" id="url-import" data-keywords="http https url import download remote csv tsv parquet json xlsx">
+          <h2>HTTP(S) URL Import <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#url-import" aria-label="Link to HTTP(S) URL Import">#</a></h2>
           <p>
-            Import public datasets directly from an <code>http://</code> or <code>https://</code> URL without manually downloading them first.
+            Click <strong>Import from URL</strong> below the sidebar drop zone to import public datasets directly from an <code>http://</code> or <code>https://</code> URL without manually downloading them first.
           </p>
           <ul>
-            <li>Supports CSV, TSV, Parquet, JSON/NDJSON, and gzipped variants (<code>.csv.gz</code>, <code>.json.gz</code>, etc.).</li>
-            <li>Downloads via Rust's HTTP client to a temporary file (preserving compound extensions for DuckDB gzip decompression) and hands off to the standard <strong>Import Preview</strong> dialog so you can review headers, column types, and table names.</li>
-            <li>Enforces a <strong>512 MiB</strong> safety cap with a 30-second connect timeout, 120-second request timeout, and mid-download cancellation.</li>
+            <li>Supports CSV, TSV, Parquet, JSON/NDJSON, Excel (<code>.xlsx</code>), and gzipped variants (<code>.csv.gz</code>, <code>.tsv.gz</code>, <code>.json.gz</code>, <code>.jsonl.gz</code>, <code>.ndjson.gz</code>). When a URL has no file extension, you can pick an explicit format override (CSV / TSV / Parquet / JSON).</li>
+            <li>Streams via Rust's HTTP client into a sandboxed temporary file (with path-traversal protection and preserved compound extensions) and hands off to the standard <strong>Import Preview</strong> dialog so you can review headers, column types, and table names. Temporary files are automatically cleaned up after import or cancellation.</li>
+            <li>Enforces a <strong>512 MiB</strong> safety cap with a 30-second connect timeout, 120-second request timeout, and immediate mid-download cancellation.</li>
           </ul>
         </section>
 
         <!-- ==================== CLI IMPORT ==================== -->
-        <section class="doc-section" id="cli-import" data-keywords="cli command line tausql import wildcard glob exit code import-history.jsonl">
-          <h2>CLI Import (<code>tausql import</code>) <span class="badge badge-upcoming">Upcoming · PR #25</span> <a class="heading-anchor" href="#cli-import" aria-label="Link to CLI Import">#</a></h2>
+        <section class="doc-section" id="cli-import" data-keywords="cli command line tausql import wildcard glob sql launch exit code import-history.jsonl xlsx">
+          <h2>CLI Import &amp; <code>.sql</code> Launch (<code>tausql import</code>) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#cli-import" aria-label="Link to CLI Import &amp; .sql Launch">#</a></h2>
           <p>
-            Automate local file ingestion from scripts or cron jobs using the <code>tausql import</code> subcommand. It executes in a standalone process using the exact same Rust import pipeline as the GUI and exits with structured stdout and standard exit codes.
+            Automate local file ingestion from scripts or cron jobs—or open a <code>.sql</code> file directly in the GUI editor—using the <code>tausql import</code> subcommand. Data imports run in a standalone process using the exact same Rust import pipeline as the GUI (supporting CSV/TSV with Shift_JIS auto-conversion, Parquet, JSON/NDJSON, Excel <code>.xlsx</code>, and <code>.gz</code>) and exit with structured stdout and standard exit codes.
           </p>
 
           <div class="code-block">
             <div class="code-header">
-              <span class="code-lang">bash — CLI import examples</span>
+              <span class="code-lang">bash — CLI import &amp; .sql launch examples</span>
               <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
             </div>
             <pre><code><span class="tok-cmt"># Auto-infer table name from the file name (same rule as GUI preview)</span>
 tausql import ./sales.csv
+tausql import ./report.xlsx
 
 <span class="tok-cmt"># Specify an explicit table name</span>
 tausql import ./sales.csv --table monthly_sales
@@ -549,10 +573,13 @@ tausql import ./raw.csv -t raw_logs --no-header
 tausql import ./more.csv -t monthly_sales --append --allow-add-columns
 
 <span class="tok-cmt"># Quoted wildcard (must be quoted so TauSQL expands it in sorted order)</span>
-tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code></pre>
+tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts
+
+<span class="tok-cmt"># Open a .sql file in the GUI editor (reuses existing window if running; exits 0)</span>
+tausql import ./query.sql</code></pre>
           </div>
 
-          <h3 id="cli-flags">Flags &amp; Exit Codes <a class="heading-anchor" href="#cli-flags" aria-label="Link to Flags &amp; Exit Codes">#</a></h3>
+          <h3 id="cli-flags">Flags, <code>.sql</code> Handoff &amp; Exit Codes <a class="heading-anchor" href="#cli-flags" aria-label="Link to Flags, .sql Handoff &amp; Exit Codes">#</a></h3>
           <div class="table-wrap">
             <table class="doc-table">
               <thead>
@@ -564,11 +591,11 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
               <tbody>
                 <tr>
                   <td><code>&lt;file&gt;</code></td>
-                  <td>Single local file path or quoted glob pattern (<code>*</code>, <code>?</code>, <code>[...]</code>). Multiple positional arguments fail with exit code <code>2</code>.</td>
+                  <td>Single local file path, quoted glob pattern (<code>*</code>, <code>?</code>, <code>[...]</code>), or a single <code>.sql</code> path. Multiple positional arguments fail with exit code <code>2</code>.</td>
                 </tr>
                 <tr>
                   <td><code>-t, --table &lt;name&gt;</code></td>
-                  <td>Target table name. Default mode errors if the table already exists (no overwrite).</td>
+                  <td>Target table name. Default mode errors if the table already exists (no overwrite). Ignored when opening a <code>.sql</code> file.</td>
                 </tr>
                 <tr>
                   <td><code>-a, --append</code></td>
@@ -583,8 +610,12 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td>Adds new columns found in appended files via <code>ADD COLUMN</code>.</td>
                 </tr>
                 <tr>
+                  <td>Single <code>.sql</code> path</td>
+                  <td>Does <em>not</em> import into a table. Hands the file to the GUI editor (focusing the running instance via single-instance, or launching GUI if closed) and exits <code>0</code> immediately. Globs matching any <code>.sql</code> file fail with exit code <code>2</code>.</td>
+                </tr>
+                <tr>
                   <td>Exit <code>0</code> / <code>1</code> / <code>2</code> / <code>3</code></td>
-                  <td><code>0</code>: all succeeded · <code>1</code>: error (no glob match, DB locked, or all failed) · <code>2</code>: invalid arguments · <code>3</code>: partial success (some files failed or skipped due to Core 10-file limit).</td>
+                  <td><code>0</code>: all succeeded (or <code>.sql</code> opened) · <code>1</code>: error (no glob match, DB locked, or all failed) · <code>2</code>: invalid arguments · <code>3</code>: partial success (some files failed or skipped due to Core 10-file limit).</td>
                 </tr>
               </tbody>
             </table>
@@ -593,7 +624,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
           <div class="callout callout-tip">
             <div class="callout-title">Tip: Querying JSONL import logs with DuckDB</div>
             <p>
-              To avoid lock contention with the GUI, close the TauSQL desktop window before running <code>tausql import</code>. Every CLI and GUI import appends a JSON record to <code>import-history.jsonl</code> inside your app data directory, which you can query directly inside TauSQL:
+              To avoid lock contention with the GUI during data imports, close the TauSQL desktop window before running <code>tausql import</code> on data files (for <code>.sql</code> files, an already-running GUI window is reused automatically). Every CLI and GUI import appends a JSON record to <code>import-history.jsonl</code> inside your app data directory, which you can query directly inside TauSQL:
             </p>
           </div>
           <div class="code-block">
@@ -626,10 +657,10 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
 
         <!-- ==================== SQL FORMAT & .SQL FILES ==================== -->
         <section class="doc-section" id="sql-files" data-keywords="format sql shift alt f open save sql file utf-8 bom">
-          <h2>SQL Format &amp; <code>.sql</code> File Editing <span class="badge badge-core">Core</span> <span class="badge badge-upcoming">Upcoming · PR #14 &amp; #24</span> <a class="heading-anchor" href="#sql-files" aria-label="Link to SQL Format &amp; .sql File Editing">#</a></h2>
+          <h2>SQL Format &amp; <code>.sql</code> File Editing <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-files" aria-label="Link to SQL Format &amp; .sql File Editing">#</a></h2>
           <ul>
-            <li><strong>Format SQL (PR #14)</strong>: Click <strong>Format</strong> or press <kbd>⇧⌥F</kbd> (macOS) / <kbd>Shift+Alt+F</kbd> (Windows) to pretty-print SQL using <code>sql-formatter</code> configured for the <code>duckdb</code> dialect (uppercase keywords). If text is selected, only the selection is formatted; otherwise the entire editor is formatted while preserving CodeMirror undo history. Unparseable SQL is left untouched with a non-intrusive notice.</li>
-            <li><strong>Open, Edit &amp; Save <code>.sql</code> Files (PR #24)</strong>: Open UTF-8 (with optional BOM) <code>.sql</code> scripts via <code>File → Open SQL File…</code> (<kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd>) or by dropping a <code>.sql</code> file onto the window (if dropped alongside CSV/Parquet files, data import takes priority). Save changes with <kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd> or <strong>Save As</strong> with <kbd>⌘⇧S</kbd> / <kbd>Ctrl+Shift+S</kbd>. Unsaved changes trigger a confirmation prompt before loading another file; files over 1 MiB show a warning and files over 16 MiB are rejected.</li>
+            <li><strong>Format SQL</strong>: Click <strong>Format</strong> or press <kbd>⇧⌥F</kbd> (macOS) / <kbd>Shift+Alt+F</kbd> (Windows) to pretty-print SQL using <code>sql-formatter</code> configured for the <code>duckdb</code> dialect (uppercase keywords). If text is selected, only the selection is formatted; otherwise the entire editor is formatted while preserving CodeMirror undo history. Unparseable SQL is left untouched with a non-intrusive notice.</li>
+            <li><strong>Open, Edit &amp; Save <code>.sql</code> Files</strong>: Open UTF-8 (with optional BOM) <code>.sql</code> scripts via <code>File → Open SQL File…</code> (<kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd>), dropping a <code>.sql</code> file onto the window or Dock icon (if dropped alongside data files, data import takes priority), or running <code>tausql import ./query.sql</code>. Save changes with <kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd> or <strong>Save As</strong> with <kbd>⌘⇧S</kbd> / <kbd>Ctrl+Shift+S</kbd>. Unsaved changes trigger a confirmation prompt before loading another file; files over 1 MiB show a warning and files over 16 MiB are rejected.</li>
           </ul>
         </section>
 
@@ -647,10 +678,10 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
         </section>
 
         <!-- ==================== EXPLAIN & PROFILE ==================== -->
-        <section class="doc-section" id="explain-profile" data-keywords="explain query plan summarize column profile statistics null distinct min max avg std q25 q50 q75">
+        <section class="doc-section" id="explain-profile" data-keywords="explain query plan summarize column profile tab statistics null distinct min max avg std q25 q50 q75 copy row tsv">
           <h2>Query Plan (<code>EXPLAIN</code>) &amp; Column Profile (<code>SUMMARIZE</code>) <a class="heading-anchor" href="#explain-profile" aria-label="Link to Query Plan &amp; Column Profile">#</a></h2>
           <p>
-            When a query returns results, two diagnostic buttons appear in the bottom-right footer of the result panel:
+            When a query returns rows, three fixed-label action buttons appear in the bottom-right footer of the result panel: <strong><code>GRAPH</code></strong> (switches to the chart view), <strong><code>SUMMARIZE</code></strong>, and <strong><code>EXPLAIN</code></strong>.
           </p>
           <div class="info-grid">
             <div class="info-card">
@@ -658,13 +689,17 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
               <p>Opens the DuckDB execution plan dialog for the active query so you can verify scan filters, joins, and projections, with a one-click <strong>Copy</strong> button.</p>
             </div>
             <div class="info-card">
-              <h4><code>SUMMARIZE</code> — Column Profile <span class="badge badge-pro">Pro</span></h4>
-              <p>Computes per-column statistics: <strong>Type</strong>, <strong>Count</strong>, <strong>Null %</strong>, <strong>Distinct (approx.)</strong>, <strong>min</strong>, <strong>max</strong>, <strong>avg</strong>, <strong>std</strong>, <strong>q25</strong>, <strong>q50</strong>, and <strong>q75</strong>. Supports cancellation while running.</p>
+              <h4><code>SUMMARIZE</code> — Column Profile Tab <span class="badge badge-pro">Pro</span></h4>
+              <p>Opens a dedicated <strong><code>SUMMARIZE</code> tab</strong> directly in the SQL result tabs area—showing per-column <strong>Type</strong>, <strong>Count</strong>, <strong>Null %</strong>, <strong>Distinct (approx.)</strong>, <strong>min</strong>, <strong>max</strong>, <strong>avg</strong>, <strong>std</strong>, <strong>q25</strong>, <strong>q50</strong>, and <strong>q75</strong>.</p>
             </div>
           </div>
+          <ul>
+            <li><strong>Tab workflow</strong>: Switch seamlessly between query result tabs and <code>SUMMARIZE</code> tabs without losing state, and close any <code>SUMMARIZE</code> tab with <code>✕</code>. With multiple statements, tabs are labeled clearly (e.g. <code>SUMMARIZE (Result 1)</code> or <code>SUMMARIZE (&lt;table&gt;)</code>), and re-running on the same target refreshes the existing tab.</li>
+            <li><strong>Row copy &amp; cancellation</strong>: Copy any individual column's statistics row as TSV via its row copy button or by selecting the row and pressing <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd>. Long profiles support mid-run <strong>Cancel</strong> and <strong>Retry</strong>.</li>
+          </ul>
           <div class="callout">
             <div class="callout-title">Automatic caching for 10M+ row tables</div>
-            <p>Column profiles for tables exceeding <strong>10,000,000 rows</strong> are cached locally (<code>_pw_profile_cache</code>) with a timestamp so reopening the profile dialog is instant.</p>
+            <p>Column profiles for tables exceeding <strong>10,000,000 rows</strong> display cached results (<code>_pw_profile_cache</code>) with a timestamp right away while refreshing in the background.</p>
           </div>
         </section>
 
@@ -683,11 +718,11 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
         </section>
 
         <!-- ==================== FILTER, SORT & CHARTS ==================== -->
-        <section class="doc-section" id="filter-charts" data-keywords="column filter sort multi sort shift click chart bar line svg">
-          <h2>Column Filter, Sort &amp; Simple Charts <span class="badge badge-core">Core</span> <span class="badge badge-upcoming">Upcoming · PR #16 &amp; #1</span> <a class="heading-anchor" href="#filter-charts" aria-label="Link to Column Filter, Sort &amp; Simple Charts">#</a></h2>
+        <section class="doc-section" id="filter-charts" data-keywords="column filter sort multi sort shift click chart graph bar line svg sampling">
+          <h2>Column Filter, Sort &amp; Simple Charts <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#filter-charts" aria-label="Link to Column Filter, Sort &amp; Simple Charts">#</a></h2>
           <ul>
-            <li><strong>DuckDB-backed Column Filter &amp; Sort (PR #16)</strong>: Click a column header to cycle <code>ASC → DESC → Clear</code>, or <kbd>Shift</kbd>+Click for multi-column sorting with priority numbers. Open the column filter popover for substring search (<code>ILIKE</code>), numeric/date comparisons and ranges, or <code>NULL</code> / <code>NOT NULL</code> filters. Because TauSQL wraps your query as a subquery and re-runs <code>WHERE</code> / <code>ORDER BY</code> in DuckDB, filters apply across <strong>all rows</strong> (even beyond the grid display cap) and carry through to file and table exports.</li>
-            <li><strong>Simple Chart View (PR #1)</strong>: Switch the result panel between <strong>Table</strong> and <strong>Chart</strong> to visualize numeric query results as a lightweight native-SVG <strong>Bar chart</strong> or <strong>Line chart</strong> by choosing an X-axis column and a numeric Y-axis column.</li>
+            <li><strong>DuckDB-backed Column Filter &amp; Sort</strong>: Click a column header to cycle <code>ASC → DESC → Clear</code>, or <kbd>Shift</kbd>+Click for multi-column sorting with priority numbers. Open the column filter popover for substring search (<code>ILIKE</code>), numeric/date comparisons and ranges, or <code>NULL</code> / <code>NOT NULL</code> filters. Because TauSQL wraps your query as a subquery and re-runs <code>WHERE</code> / <code>ORDER BY</code> in DuckDB, filters apply across <strong>all rows</strong> (even beyond the grid display cap) and carry through to charts, file exports, and table exports.</li>
+            <li><strong>Simple Chart View (<code>GRAPH</code>)</strong>: Click the <strong>Chart</strong> tab toggle in the top-right of the result bar—or click the <strong><code>GRAPH</code></strong> button in the bottom-right footer (next to <code>SUMMARIZE</code> and <code>EXPLAIN</code>)—to visualize query results as a lightweight native-SVG <strong>Bar chart</strong> or <strong>Line chart</strong>. Choose any X-axis column and any numeric Y-axis column. Charts reflect active column filters/sorts, draw a zero baseline for negative values, and automatically sample up to <strong>500 points</strong> with a notice for larger result sets.</li>
           </ul>
         </section>
 
@@ -695,7 +730,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
         <section class="doc-section" id="export-file" data-keywords="export csv tsv excel xlsx parquet json ndjson shift_jis utf8 bom crlf lf quote delimiter">
           <h2>Export to File <a class="heading-anchor" href="#export-file" aria-label="Link to Export to File">#</a></h2>
           <p>
-            Click <strong>Export to file</strong> in the result toolbar to open the Export Settings Modal. Exports execute in the background with a loading overlay, remember your last format/options, prompt before overwriting existing files, and support exporting either <strong>All rows</strong> (re-running the active SQL without display limits) or <strong>Selected rows</strong>.
+            Click <strong>Export to file</strong> in the result toolbar to open the Export Settings Modal. Exports execute in the background with a loading overlay, remember your last directory and format/options, prompt before overwriting existing files, and support exporting either <strong>All rows</strong> (re-running the active SQL without display limits) or <strong>Selected rows</strong>.
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -711,7 +746,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><strong>CSV / TSV</strong> (<code>.csv</code>, <code>.tsv</code>)</td>
                   <td><span class="badge badge-core">Core</span></td>
                   <td>
-                    <strong>Encoding</strong>: UTF-8, UTF-8 with BOM, Shift_JIS (unmappable chars become <code>?</code>)<br>
+                    <strong>Encoding</strong>: UTF-8, UTF-8 with BOM (recommended for Excel), Shift_JIS (unmappable chars become <code>?</code>)<br>
                     <strong>Separator</strong>: Comma, Tab, Semicolon, Pipe, or custom single character<br>
                     <strong>Header</strong>: Include / omit · <strong>Line ending</strong>: LF / CRLF<br>
                     <strong>Quotes</strong>: <code>"</code> or <code>'</code> · <strong>Frequency</strong>: Minimal, All fields, or None
@@ -769,10 +804,52 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
             Beside the built-in <strong>DuckDB in this app</strong> (<code>main.duckdb</code>, always available), you can attach existing <code>.duckdb</code> files stored elsewhere on your machine under <strong>DuckDB on this device</strong>:
           </p>
           <ul>
-            <li>Click <strong>+ Add</strong> under <em>DuckDB on this device</em> and select any <code>.duckdb</code> file.</li>
+            <li>Click <strong>+ Add</strong> under <em>DuckDB on this device</em> (or open a <code>.duckdb</code> file from Finder / Dock) and select any <code>.duckdb</code> file.</li>
             <li>Core includes <strong>1 external <code>.duckdb</code> connection</strong>; Pro unlocks <strong>multiple</strong> simultaneous external files (<code>pro.multi_db_files</code>).</li>
             <li>Switch active connections, reconnect if a file becomes available again, or remove a connection anytime. <strong>Removing a connection never deletes the <code>.duckdb</code> file on disk.</strong></li>
           </ul>
+        </section>
+
+        <!-- ==================== LOCAL QUACK SERVER ==================== -->
+        <section class="doc-section" id="quack-local" data-keywords="local quack server localhost jupyter python duckdb cli token rotate indicator">
+          <h2>Local Quack Server (Jupyter / Python / CLI) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-local" aria-label="Link to Local Quack Server">#</a></h2>
+          <p>
+            Expose TauSQL's built-in in-app DuckDB (<code>main.duckdb</code>) as a <strong>localhost-only</strong> DuckDB 2.0 Quack server (<code>quack:localhost</code>) while TauSQL is running—letting Jupyter notebooks, Python scripts, and the DuckDB CLI query your local tables directly without file-lock conflicts.
+          </p>
+          <ul>
+            <li><strong>Open from the sidebar</strong>: Click the <strong><code>Quack</code></strong> button on the <strong>DuckDB in this app</strong> section header in the left sidebar to open the <strong>Local Quack server</strong> management modal.</li>
+            <li><strong>Always-visible running indicator</strong>: While the server is active, the sidebar <code>Quack</code> button displays a pulsing green indicator dot and a <strong>Running</strong> badge so you always know when the local endpoint is open.</li>
+            <li><strong>Start, Stop &amp; Token Rotation</strong>: Starting the server binds strictly to <code>quack:localhost</code> and generates a fresh random authentication token with an issue timestamp. Copy the token with one click, or click <strong>Rotate token</strong> (with confirmation) to invalidate the previous token and issue a new one.</li>
+            <li><strong>Activity Logs</strong>: Review start/stop/token events inside the modal's <strong>Logs / connection activity</strong> pane, with manual <strong>Refresh</strong> and <strong>Clear logs</strong> controls.</li>
+          </ul>
+
+          <h3 id="local-quack-connect">Connecting from Python (Jupyter) &amp; DuckDB CLI <a class="heading-anchor" href="#local-quack-connect" aria-label="Link to Connecting from Python &amp; DuckDB CLI">#</a></h3>
+          <p>
+            The Local Quack server modal generates ready-to-copy connection snippets with your active session token pre-filled for both <strong>Python</strong> (Jupyter / scripts) and the <strong>DuckDB CLI</strong> (one-liner or interactive shell SQL):
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">python — connect from Jupyter or Python</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-kw">import</span> duckdb
+
+conn = duckdb.<span class="tok-fn">connect</span>()
+conn.<span class="tok-fn">execute</span>(<span class="tok-str">"CREATE SECRET tausql_quack (TYPE quack, TOKEN '&lt;TOKEN&gt;', SCOPE 'quack:localhost')"</span>)
+conn.<span class="tok-fn">execute</span>(<span class="tok-str">"ATTACH 'quack:localhost' AS tausql"</span>)
+conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql.main.&lt;table_name&gt; LIMIT 20"</span>).<span class="tok-fn">show</span>()</code></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — connect from DuckDB CLI</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code>duckdb -c <span class="tok-str">"CREATE SECRET tausql_quack (TYPE quack, TOKEN '&lt;TOKEN&gt;', SCOPE 'quack:localhost'); ATTACH 'quack:localhost' AS tausql; SHOW ALL TABLES;"</span></code></pre>
+          </div>
+          <div class="callout callout-tip">
+            <div class="callout-title">Localhost-only by design</div>
+            <p>The local Quack server is hard-bound to <code>quack:localhost</code> and requires the session token—it never binds to external network interfaces.</p>
+          </div>
         </section>
 
         <!-- ==================== QUACK & DUCKLAKE ==================== -->
@@ -802,14 +879,15 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
         </section>
 
         <!-- ==================== CLOUD STORAGE (S3 / GCS) ==================== -->
-        <section class="doc-section" id="cloud-storage" data-keywords="s3 gcs cloud storage r2 minio httpfs aws credential_chain hmac pro">
-          <h2>Cloud Storage: S3 &amp; GCS <span class="badge badge-pro">Pro</span> <span class="badge badge-upcoming">Upcoming · PR #20</span> <a class="heading-anchor" href="#cloud-storage" aria-label="Link to Cloud Storage: S3 &amp; GCS">#</a></h2>
+        <section class="doc-section" id="cloud-storage" data-keywords="s3 gcs cloud storage r2 minio httpfs aws credential_chain hmac keychain pro">
+          <h2>Cloud Storage: S3 &amp; GCS <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#cloud-storage" aria-label="Link to Cloud Storage: S3 &amp; GCS">#</a></h2>
           <p>
             Query or import Parquet, CSV, TSV, and JSON files directly from Amazon S3 (including S3-compatible stores such as MinIO and Cloudflare R2) and Google Cloud Storage (<code>pro.cloud_storage</code>).
           </p>
           <ul>
             <li><strong>Configure credentials</strong> in <code>Settings → Cloud Storage</code>: choose S3 Access Key / Secret (plus optional Session Token, Region, Custom Endpoint, and URL style) or AWS <code>credential_chain</code> (with optional profile), or enter GCS HMAC keys.</li>
-            <li><strong>Security</strong>: Secrets are persisted solely in the OS Keychain/Credential Manager (non-secret metadata like region/endpoint lives in <code>cloud_storage.json</code>), and secret values are masked in error output.</li>
+            <li><strong>Direct query &amp; Cloud URL import</strong>: Run SQL directly against <code>s3://</code> / <code>gs://</code> URIs, or open <strong>Import from cloud URL</strong> to create or append to a local table with automatic format detection and header toggle.</li>
+            <li><strong>Security</strong>: Secrets are persisted solely in the OS Keychain / Credential Manager (non-secret metadata like region/endpoint lives in <code>cloud_storage.json</code>), and secret values are masked in error output.</li>
             <li><strong>Runtime extensions</strong>: Loads DuckDB's <code>httpfs</code> extension at runtime (and <code>aws</code> when using <code>credential_chain</code>) and caches it locally after the first download.</li>
           </ul>
           <div class="code-block">
@@ -850,12 +928,17 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><code>%APPDATA%\com.tauleap.tausql\settings.json</code></td>
                 </tr>
                 <tr>
-                  <td><strong>CLI/GUI import log</strong> <span class="badge badge-upcoming">PR #25</span></td>
+                  <td><strong>CLI/GUI import log</strong></td>
                   <td><code>~/Library/Application Support/com.tauleap.tausql/import-history.jsonl</code></td>
                   <td><code>%APPDATA%\com.tauleap.tausql\import-history.jsonl</code></td>
                 </tr>
                 <tr>
-                  <td><strong>Tokens &amp; License keys</strong></td>
+                  <td><strong>Cloud storage non-secret config</strong></td>
+                  <td><code>~/Library/Application Support/com.tauleap.tausql/cloud_storage.json</code></td>
+                  <td><code>%APPDATA%\com.tauleap.tausql\cloud_storage.json</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Tokens, S3/GCS secrets &amp; License keys</strong></td>
                   <td>macOS Keychain (<code>com.tauleap.tausql</code>)</td>
                   <td>Windows Credential Manager (<code>com.tauleap.tausql</code>)</td>
                 </tr>
@@ -905,7 +988,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
           </div>
 
           <p>
-            Every paid plan unlocks the exact same Pro feature set on up to <strong>2 devices</strong>. License keys are delivered by <strong>Polar.sh</strong> after checkout on the <a href="../#pricing">Pricing page</a>. Activate or deactivate a device anytime in <code>Settings → License</code> (or <code>TauSQL → License Management…</code> on macOS / <code>Help → License Management…</code> on Windows). When moving to a new machine, click <strong>Deactivate on this device</strong> to release the slot. Paid licenses include a <strong>7-day offline grace period</strong> from the last successful validation when your network is unavailable.
+            Every paid plan unlocks the exact same Pro feature set on up to <strong>2 devices</strong>. License keys are delivered by <strong>Polar.sh</strong> after checkout on the <a href="../#pricing">Pricing page</a>. Activate or deactivate a device anytime in <code>Settings → License</code> (or <code>TauSQL → License Management…</code> on macOS / <code>Help → License Management…</code> on Windows). When moving to a new machine, click <strong>Deactivate on this device</strong> to release the slot. Paid licenses include a <strong>7-day offline grace period</strong> from the last successful validation when your network is unavailable (transient network outages never erase your stored license key).
           </p>
 
           <div class="table-wrap">
@@ -919,7 +1002,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
               </thead>
               <tbody>
                 <tr>
-                  <td>CSV / TSV / Parquet / JSON (incl. <code>.gz</code>) import, preview, type override &amp; append</td>
+                  <td>CSV (incl. Shift_JIS auto-convert) / TSV / Parquet / JSON / Excel (<code>.xlsx</code>) &amp; <code>.gz</code> import, preview, type override &amp; append</td>
                   <td>Up to <strong>10 files</strong> per import</td>
                   <td><strong>11+ files</strong> allowed</td>
                 </tr>
@@ -929,17 +1012,17 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
                 <tr>
-                  <td>HTTP(S) URL import <span class="badge badge-upcoming">PR #18</span></td>
+                  <td>HTTP(S) URL import, Finder/Dock file open &amp; CLI (<code>tausql import</code> / <code>.sql</code> launch)</td>
+                  <td><span class="cmp-yes">Included</span> (10-file CLI cap)</td>
+                  <td><span class="cmp-yes">Included</span> (11+ files)</td>
+                </tr>
+                <tr>
+                  <td>SQL editor, autocomplete, Format SQL, <code>.sql</code> open/save, multi-statement tabs, cancel &amp; <code>EXPLAIN</code></td>
                   <td><span class="cmp-yes">Included</span></td>
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
                 <tr>
-                  <td>SQL editor, autocomplete, multi-statement tabs, virtual scroll, cancel &amp; <code>EXPLAIN</code></td>
-                  <td><span class="cmp-yes">Included</span></td>
-                  <td><span class="cmp-yes">Included</span></td>
-                </tr>
-                <tr>
-                  <td>SQL Format, <code>.sql</code> open/save, Column Filter/Sort &amp; Charts <span class="badge badge-upcoming">Upcoming</span></td>
+                  <td>Column Filter/Sort &amp; Simple Charts (<code>GRAPH</code> — Bar / Line SVG)</td>
                   <td><span class="cmp-yes">Included</span></td>
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
@@ -949,7 +1032,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
                 <tr>
-                  <td>Export to CSV / TSV (encoding, delimiter, CRLF/LF, quotes) &amp; Excel (<code>.xlsx</code>)</td>
+                  <td>Export to CSV / TSV (encoding, delimiter, CRLF/LF, quotes, all/selected) &amp; Excel (<code>.xlsx</code>)</td>
                   <td><span class="cmp-yes">Included</span></td>
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
@@ -964,7 +1047,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
                 <tr>
-                  <td>Column Profile (<code>SUMMARIZE</code>) with 10M+ row cache</td>
+                  <td>Column Profile (<code>SUMMARIZE</code> tab, row TSV copy, 10M+ row cache)</td>
                   <td><span class="cmp-no">—</span></td>
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
@@ -979,7 +1062,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
                 <tr>
-                  <td>Built-in local DuckDB (<code>main.duckdb</code>)</td>
+                  <td>Built-in local DuckDB (<code>main.duckdb</code>) &amp; Local Quack server (<code>quack:localhost</code>)</td>
                   <td><span class="cmp-yes">Included</span></td>
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
@@ -994,12 +1077,12 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><strong>Multiple</strong> connections</td>
                 </tr>
                 <tr>
-                  <td>S3 / GCS cloud storage direct query &amp; import <span class="badge badge-upcoming">PR #20</span></td>
+                  <td>S3 / GCS cloud storage direct query &amp; import (Keychain auth)</td>
                   <td><span class="cmp-no">—</span></td>
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
                 <tr>
-                  <td>UI languages (EN / JA), Light/Dark theme &amp; in-app updates</td>
+                  <td>UI languages (EN / JA, OS locale auto-detect), Light/Dark theme &amp; in-app updates</td>
                   <td><span class="cmp-yes">Included</span></td>
                   <td><span class="cmp-yes">Included</span></td>
                 </tr>
@@ -1039,6 +1122,18 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td>While query is running</td>
                 </tr>
                 <tr>
+                  <td><strong>Format SQL</strong></td>
+                  <td><kbd>⇧</kbd> <kbd>⌥</kbd> <kbd>F</kbd></td>
+                  <td><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td>
+                  <td>SQL Editor</td>
+                </tr>
+                <tr>
+                  <td><strong>Open / Save / Save As <code>.sql</code></strong></td>
+                  <td><kbd>⌘O</kbd> / <kbd>⌘S</kbd> / <kbd>⌘⇧S</kbd></td>
+                  <td><kbd>Ctrl+O</kbd> / <kbd>Ctrl+S</kbd> / <kbd>Ctrl+Shift+S</kbd></td>
+                  <td>File menu / SQL Editor</td>
+                </tr>
+                <tr>
                   <td><strong>Open Settings</strong></td>
                   <td><kbd>⌘</kbd> <kbd>,</kbd></td>
                   <td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
@@ -1048,7 +1143,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><strong>Copy selected rows (TSV) or cell</strong></td>
                   <td><kbd>⌘</kbd> <kbd>C</kbd></td>
                   <td><kbd>Ctrl</kbd>+<kbd>C</kbd></td>
-                  <td>Result Grid</td>
+                  <td>Result Grid / <code>SUMMARIZE</code> tab</td>
                 </tr>
                 <tr>
                   <td><strong>Copy as GFM Markdown table</strong></td>
@@ -1074,31 +1169,25 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
                   <td><kbd>Esc</kbd></td>
                   <td>Settings, History, Dialogs</td>
                 </tr>
-                <tr>
-                  <td><strong>Format SQL</strong> <span class="badge badge-upcoming">PR #14</span></td>
-                  <td><kbd>⇧</kbd> <kbd>⌥</kbd> <kbd>F</kbd></td>
-                  <td><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td>
-                  <td>SQL Editor</td>
-                </tr>
-                <tr>
-                  <td><strong>Open / Save / Save As <code>.sql</code></strong> <span class="badge badge-upcoming">PR #24</span></td>
-                  <td><kbd>⌘O</kbd> / <kbd>⌘S</kbd> / <kbd>⌘⇧S</kbd></td>
-                  <td><kbd>Ctrl+O</kbd> / <kbd>Ctrl+S</kbd> / <kbd>Ctrl+Shift+S</kbd></td>
-                  <td>File menu / SQL Editor</td>
-                </tr>
               </tbody>
             </table>
           </div>
         </section>
 
         <!-- ==================== TROUBLESHOOTING & FAQ ==================== -->
-        <section class="doc-section" id="troubleshooting" data-keywords="troubleshooting faq lock error wal excel limit shift_jis trial support email">
+        <section class="doc-section" id="troubleshooting" data-keywords="troubleshooting faq lock error wal excel xlsx limit shift_jis quack scope trial support email">
           <h2>Troubleshooting &amp; FAQ <a class="heading-anchor" href="#troubleshooting" aria-label="Link to Troubleshooting &amp; FAQ">#</a></h2>
           <div class="faq-stack">
             <details class="faq-item" open>
               <summary>Database fails to open with a lock conflict error</summary>
               <div class="faq-item-body">
-                <p>DuckDB allows only one writer process to hold a lock on <code>main.duckdb</code> at a time. Make sure no other TauSQL window, CLI <code>tausql import</code> process, or external DuckDB CLI session has <code>main.duckdb</code> open, then relaunch TauSQL.</p>
+                <p>DuckDB allows only one writer process to hold a lock on <code>main.duckdb</code> at a time. Make sure no other TauSQL window, CLI <code>tausql import</code> process, or external DuckDB CLI session has <code>main.duckdb</code> open, then relaunch TauSQL. If you want to query your tables from Python or DuckDB CLI while TauSQL is open, use the built-in <a href="#quack-local">Local Quack server</a> instead of opening <code>main.duckdb</code> directly.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Which sheet is imported from a multi-sheet Excel (<code>.xlsx</code>) file?</summary>
+              <div class="faq-item-body">
+                <p>TauSQL imports the <strong>first worksheet</strong> of each <code>.xlsx</code> workbook completely offline via Rust (<code>calamine</code>). If you need another sheet, move it to the first tab or save that sheet as CSV/XLSX before importing.</p>
               </div>
             </details>
             <details class="faq-item">
@@ -1126,9 +1215,15 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
               </div>
             </details>
             <details class="faq-item">
+              <summary>Does TauSQL connect to external RDBMS / cloud data warehouses, or push data back to them?</summary>
+              <div class="faq-item-body">
+                <p>TauSQL is intentionally focused as a <strong>local-first DuckDB workbench</strong> for files (CSV/TSV/Parquet/JSON/Excel), local and attached <code>.duckdb</code> files, Quack / DuckLake, and reading from S3 / GCS. General RDBMS/DWH connectors, SSH tunnels, cloud write-back/push, background folder watchers, and browser extensions are outside TauSQL's scope—for downstream warehouse workflows, export clean Parquet/CSV/JSON files or connect locally via the Local Quack server.</p>
+              </div>
+            </details>
+            <details class="faq-item">
               <summary>What happens to my tables and connections when the 10-day trial ends?</summary>
               <div class="faq-item-body">
-                <p>Nothing is deleted or disconnected. Your tables, SQL history, import history, and any external <code>.duckdb</code> or Quack connections you already added remain accessible and queryable. Only creating new Pro actions (such as 11+ file imports, Parquet/JSON exports, or adding a second external DB/Quack connection) requires Pro.</p>
+                <p>Nothing is deleted or disconnected. Your tables, SQL history, import history, and any external <code>.duckdb</code> or Quack connections you already added remain accessible and queryable. Only creating new Pro actions (such as 11+ file imports, Parquet/JSON exports, <code>SUMMARIZE</code> tabs, or adding a second external DB/Quack connection) requires Pro.</p>
               </div>
             </details>
             <details class="faq-item">
@@ -1169,7 +1264,7 @@ tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts</code
     <div class="search-dialog">
       <div class="search-input-row">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. Parquet, Quack, shortcuts, WAL)…" autocomplete="off" spellcheck="false">
+        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. Excel, Shift_JIS, Quack, GRAPH, shortcuts)…" autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <ul class="search-results" id="searchResults" role="listbox"></ul>

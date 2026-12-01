@@ -3,22 +3,16 @@
           <ul>
             <li>
               <strong>DuckDB-backed Column Filter &amp; Sort</strong>:<br>
-              Click a header to cycle <code>ASC → DESC → Clear</code>,<br>
-              or <kbd>Shift</kbd>+Click for priority multi-column sorting.<br>
-              Open the filter popover for <code>ILIKE</code> substring search,<br>
-              numeric/date ranges, or <code>NULL</code> / <code>NOT NULL</code>.<br>
+              Click a header to cycle <code>ASC → DESC → Clear</code>, or <kbd>Shift</kbd>+Click for priority multi-column sorting.<br>
+              Open the filter popover for <code>ILIKE</code> substring search, numeric/date ranges, or <code>NULL</code> / <code>NOT NULL</code>.<br>
               TauSQL wraps your query and re-runs<br>
-              <code>WHERE</code> / <code>ORDER BY</code> in DuckDB, so filters apply<br>
-              across <strong>all rows</strong>—including charts and exports.
+              <code>WHERE</code> / <code>ORDER BY</code> in DuckDB, so filters apply across <strong>all rows</strong>—including charts and exports.
             </li>
             <li>
               <strong>Simple Chart View (<code>GRAPH</code>)</strong>:<br>
-              Click <strong>Chart</strong> at the top-right of the result bar,<br>
-              or <strong><code>GRAPH</code></strong> in the bottom-right footer,<br>
-              for native-SVG <strong>Bar</strong> or <strong>Line</strong> charts.<br>
+              Click <strong>Chart</strong> at the top-right of the result bar, or <strong><code>GRAPH</code></strong> in the bottom-right footer, for native-SVG <strong>Bar</strong> or <strong>Line</strong> charts.<br>
               Pick any X-axis and numeric Y-axis column.<br>
-              Reflects active filters/sorts, draws a zero baseline,<br>
-              and samples up to <strong>500 points</strong> with a notice.
+              Reflects active filters/sorts, draws a zero baseline, and samples up to <strong>500 points</strong> with a notice.
             </li>
           </ul>
         </section>

@@ -1,8 +1,7 @@
 <section class="doc-section" id="cli-import" data-keywords="cli command line tausql import wildcard glob sql launch exit code import-history.jsonl xlsx">
           <h2>CLI Import &amp; <code>.sql</code> Launch (<code>tausql import</code>) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#cli-import" aria-label="Link to CLI Import &amp; .sql Launch">#</a></h2>
           <p>
-            Automate local file ingestion from scripts or cron jobs—<br>
-            or open a <code>.sql</code> file in the GUI editor—via <code>tausql import</code>.<br>
+            Automate local file ingestion from scripts or cron jobs— or open a <code>.sql</code> file in the GUI editor—via <code>tausql import</code>.<br>
             Runs the exact same Rust import pipeline in a standalone process<br>
             (Shift_JIS auto-convert, Excel <code>.xlsx</code>, <code>.gz</code>) with standard exit codes.
           </p>
@@ -46,7 +45,7 @@ tausql import ./query.sql</code></pre>
               <tbody>
                 <tr>
                   <td><code>&lt;file&gt;</code></td>
-                  <td>Single local file path, quoted glob (<code>*</code>, <code>?</code>, <code>[...]</code>),<br>or a single <code>.sql</code> path.<br>Multiple positional args fail with exit code <code>2</code>.</td>
+                  <td>Single local file path, quoted glob (<code>*</code>, <code>?</code>, <code>[...]</code>), or a single <code>.sql</code> path.<br>Multiple positional args fail with exit code <code>2</code>.</td>
                 </tr>
                 <tr>
                   <td><code>-t, --table &lt;name&gt;</code></td>
@@ -62,11 +61,11 @@ tausql import ./query.sql</code></pre>
                 </tr>
                 <tr>
                   <td><code>--allow-add-columns</code></td>
-                  <td>Adds new columns found on append<br>via <code>ADD COLUMN</code>.</td>
+                  <td>Adds new columns found on append via <code>ADD COLUMN</code>.</td>
                 </tr>
                 <tr>
                   <td>Single <code>.sql</code> path</td>
-                  <td>Does <em>not</em> import into a table.<br>Hands the file to the GUI editor<br>(focusing a running window or launching GUI)<br>and exits <code>0</code> immediately.<br>Globs matching any <code>.sql</code> file exit with <code>2</code>.</td>
+                  <td>Does <em>not</em> import into a table.<br>Hands the file to the GUI editor<br>(focusing a running window or launching GUI) and exits <code>0</code> immediately.<br>Globs matching any <code>.sql</code> file exit with <code>2</code>.</td>
                 </tr>
                 <tr>
                   <td>Exit <code>0</code> / <code>1</code> / <code>2</code> / <code>3</code></td>
@@ -84,12 +83,9 @@ tausql import ./query.sql</code></pre>
           <div class="callout callout-tip">
             <div class="callout-title">Tip: Querying JSONL import logs with DuckDB</div>
             <p>
-              To avoid lock contention during data imports,<br>
-              close the TauSQL window before running <code>tausql import</code><br>
+              To avoid lock contention during data imports, close the TauSQL window before running <code>tausql import</code><br>
               (for <code>.sql</code> files, an open window is reused automatically).<br>
-              Every CLI and GUI import appends a JSON record<br>
-              to <code>import-history.jsonl</code> in your app data directory,<br>
-              which you can query directly inside TauSQL:
+              Every CLI and GUI import appends a JSON record to <code>import-history.jsonl</code> in your app data directory, which you can query directly inside TauSQL:
             </p>
           </div>
           <div class="code-block">

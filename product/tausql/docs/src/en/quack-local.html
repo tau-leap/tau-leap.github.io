@@ -1,43 +1,34 @@
 <section class="doc-section" id="quack-local" data-keywords="local quack server localhost jupyter python duckdb cli token rotate indicator">
           <h2>Local Quack Server (Jupyter / Python / CLI) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-local" aria-label="Link to Local Quack Server">#</a></h2>
           <p>
-            Expose TauSQL's in-app DuckDB (<code>main.duckdb</code>)<br>
-            as a <strong>localhost-only</strong> Quack server (<code>quack:localhost</code>)<br>
-            while TauSQL is running.<br>
-            Jupyter, Python, and DuckDB CLI can query tables<br>
-            directly without file-lock conflicts<br>
+            Expose TauSQL's in-app DuckDB (<code>main.duckdb</code>) as a <strong>localhost-only</strong> Quack server (<code>quack:localhost</code>) while TauSQL is running.<br>
+            Jupyter, Python, and DuckDB CLI can query tables directly without file-lock conflicts<br>
             (see the <a href="#architecture-overview">Architecture Overview</a> diagram).
           </p>
           <ul>
             <li>
               <strong>Open from the sidebar</strong>:<br>
-              Click <strong><code>Quack</code></strong> on the <strong>DuckDB in this app</strong> header<br>
-              to open the <strong>Local Quack server</strong> modal.
+              Click <strong><code>Quack</code></strong> on the <strong>DuckDB in this app</strong> header to open the <strong>Local Quack server</strong> modal.
             </li>
             <li>
               <strong>Always-visible running indicator</strong>:<br>
-              While active, the sidebar <code>Quack</code> button shows<br>
-              a pulsing green dot and a <strong>Running</strong> badge.
+              While active, the sidebar <code>Quack</code> button shows a pulsing green dot and a <strong>Running</strong> badge.
             </li>
             <li>
               <strong>Start, Stop &amp; Token Rotation</strong>:<br>
-              Binds strictly to <code>quack:localhost</code> and generates<br>
-              a random auth token with an issue timestamp.<br>
-              Copy with one click, or click <strong>Rotate token</strong><br>
-              to invalidate the previous token and issue a new one.
+              Binds strictly to <code>quack:localhost</code> and generates a random auth token with an issue timestamp.<br>
+              Copy with one click, or click <strong>Rotate token</strong> to invalidate the previous token and issue a new one.
             </li>
             <li>
               <strong>Activity Logs</strong>:<br>
               Review start/stop/token events in the modal's<br>
-              <strong>Logs / connection activity</strong> pane<br>
-              with manual <strong>Refresh</strong> and <strong>Clear logs</strong> controls.
+              <strong>Logs / connection activity</strong> pane with manual <strong>Refresh</strong> and <strong>Clear logs</strong> controls.
             </li>
           </ul>
 
           <h3 id="local-quack-connect">Connecting from Python (Jupyter) &amp; DuckDB CLI <a class="heading-anchor" href="#local-quack-connect" aria-label="Link to Connecting from Python &amp; DuckDB CLI">#</a></h3>
           <p>
-            The modal generates ready-to-copy snippets<br>
-            with your active token pre-filled for<br>
+            The modal generates ready-to-copy snippets with your active token pre-filled for<br>
             <strong>Python</strong> (Jupyter / scripts) and <strong>DuckDB CLI</strong>:
           </p>
           <div class="code-block">
@@ -62,9 +53,7 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
           <div class="callout callout-tip">
             <div class="callout-title">Localhost-only by design</div>
             <p>
-              The local Quack server is hard-bound to <code>quack:localhost</code><br>
-              and requires the session token—<br>
-              it never binds to external network interfaces.
+              The local Quack server is hard-bound to <code>quack:localhost</code> and requires the session token— it never binds to external network interfaces.
             </p>
           </div>
         </section>

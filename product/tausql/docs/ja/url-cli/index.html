@@ -216,7 +216,7 @@
 <section class="doc-section" id="url-import" data-keywords="http https url 取り込み ダウンロード csv tsv parquet json xlsx">
           <h2>HTTP(S) URL からの取り込み <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#url-import" aria-label="HTTP(S) URL からの取り込みへのリンク">#</a></h2>
           <p>
-            サイドバーのドロップ領域下にある            <strong>URL から取り込む</strong> をクリックし、<br>
+            サイドバーのドロップ領域下にある <strong>URL から取り込む</strong> をクリックし、<br>
             公開されている <code>http://</code> / <code>https://</code> を指定。<br>
             手動ダウンロードなしで取り込めます。
           </p>
@@ -224,13 +224,13 @@
             <li>
               CSV / TSV / Parquet / JSON / NDJSON / Excel（<code>.xlsx</code>）と、<code>.gz</code> 圧縮
               （<code>.csv.gz</code>・<code>.tsv.gz</code>・<code>.json.gz</code> 等）に対応。<br>
-              URL に拡張子がない場合は、              形式（CSV / TSV / Parquet / JSON）を明示指定できます。
+              URL に拡張子がない場合は、形式（CSV / TSV / Parquet / JSON）を明示指定できます。
             </li>
             <li>
               Rust 側でチャンクストリーミングにより<
               安全な一時ファイルへ取得します<br>
               （パストラバーサル防止・複合拡張子を保持）。<br>
-              通常の <strong>インポートプレビュー</strong> へ渡すため、              ヘッダ確認や列型変更も同じ操作感です。<br>
+              通常の <strong>インポートプレビュー</strong> へ渡すため、ヘッダ確認や列型変更も同じ操作感です。<br>
               完了後やキャンセル後は自動で削除されます。
             </li>
             <li>
@@ -244,9 +244,9 @@
 <section class="doc-section" id="cli-import" data-keywords="cli コマンドライン tausql import ワイルドカード glob sql 起動 終了コード import-history.jsonl xlsx">
           <h2>CLI インポート＆<code>.sql</code> 起動（<code>tausql import</code>） <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#cli-import" aria-label="CLI インポート＆.sql 起動へのリンク">#</a></h2>
           <p>
-            バッチ処理やシェルスクリプトからの取込と、            <code>.sql</code> の GUI エディタ起動を行う<br>
+            バッチ処理やシェルスクリプトからの取込と、 <code>.sql</code> の GUI エディタ起動を行う<br>
             <code>tausql import</code> コマンドです。<br>
-            データ取り込みは GUI と同じ Rust 処理を            単独プロセスで実行して終了します<br>
+            データ取り込みは GUI と同じ Rust 処理を単独プロセスで実行して終了します<br>
             （Shift_JIS 自動変換・<code>.xlsx</code>・<code>.gz</code> 含む）。
           </p>
 
@@ -327,7 +327,7 @@ tausql import ./query.sql</code></pre>
           <div class="callout callout-tip">
             <div class="callout-title">ヒント: JSONL 形式の実行履歴を DuckDB で集計する</div>
             <p>
-              DuckDB の同時ロックを避けるため、 データ取り込みの <code>tausql import</code> 実行時はGUI を閉じてください<br>
+              DuckDB の同時ロックを避けるため、データ取り込みの <code>tausql import</code> 実行時はGUI を閉じてください<br>
               （<code>.sql</code> 起動時は起動中ウィンドウを再利用）。
               CLI と GUI の取り込み履歴は、<code>import-history.jsonl</code> に追記され、<br>
               TauSQL の SQL エディタからそのまま検索できます。

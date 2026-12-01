@@ -211,14 +211,13 @@
         </div>
 
         <h1 class="docs-hero-title">File Import &amp; Formats</h1>
-        <p class="docs-page-lead">Import CSV, TSV, Parquet, JSON, and offline Excel (.xlsx) files with automatic Shift_JIS detection, preview, column type overrides, append, and Pro bulk merge.</p>
+        <p class="docs-page-lead">Import CSV, TSV, Parquet, JSON, and offline Excel (.xlsx) files with preview, column type overrides, append, and Pro bulk merge.</p>
 
 <section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 encoding gz gzip finder dock open file associations import formats">
           <h2>Supported Import Formats <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#formats" aria-label="Link to Supported Import Formats">#</a></h2>
           <p>
             Import local tabular, spreadsheet, and semi-structured files<br>
-            (including gzip-compressed variants) completely offline<br>
-            via drag-and-drop, file picker, Finder/Dock, or CLI:
+            (including gzip-compressed variants) completely offline via drag-and-drop, file picker, Finder/Dock, or CLI:
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -235,19 +234,19 @@
                   <td><strong>CSV</strong></td>
                   <td><code>.csv</code></td>
                   <td><code>.csv.gz</code></td>
-                  <td>Header auto-detection, per-file toggle, and type overrides.<br>Automatic <strong>Shift_JIS (CP932) → UTF-8</strong> conversion<br>for uncompressed files.</td>
+                  <td>Header auto-detection, per-file toggle, and type overrides.<br>Automatic <strong>Shift_JIS (CP932) → UTF-8</strong> conversion for uncompressed files.</td>
                 </tr>
                 <tr>
                   <td><strong>TSV</strong></td>
                   <td><code>.tsv</code></td>
                   <td><code>.tsv.gz</code></td>
-                  <td>Tab-delimited text with header toggle and type overrides.<br>Automatic <strong>Shift_JIS (CP932) → UTF-8</strong> conversion<br>for uncompressed files.</td>
+                  <td>Tab-delimited text with header toggle and type overrides.<br>Automatic <strong>Shift_JIS (CP932) → UTF-8</strong> conversion for uncompressed files.</td>
                 </tr>
                 <tr>
                   <td><strong>Excel</strong></td>
                   <td><code>.xlsx</code></td>
                   <td>Built-in ZIP container</td>
-                  <td>Parsed offline in Rust (<code>calamine</code>)—<br>no DuckDB extension download required.<br>Imports the <strong>first worksheet</strong> with preview,<br>header toggle, and type overrides.<br>Included in <strong>Core (Free)</strong>.</td>
+                  <td>Parsed offline in Rust (<code>calamine</code>)— no DuckDB extension download required.<br>Imports the <strong>first worksheet</strong> with preview, header toggle, and type overrides.<br>Included in <strong>Core (Free)</strong>.</td>
                 </tr>
                 <tr>
                   <td><strong>Parquet</strong></td>
@@ -267,15 +266,12 @@
 
           <h3 id="shift-jis-auto">Automatic Shift_JIS (CP932) UTF-8 Conversion <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#shift-jis-auto" aria-label="Link to Automatic Shift_JIS UTF-8 Conversion">#</a></h3>
           <p>
-            Japanese business CSV/TSV files encoded in <strong>Shift_JIS (CP932)</strong><br>
-            can be imported directly without pre-converting them.
+            Japanese business CSV/TSV files encoded in <strong>Shift_JIS (CP932)</strong> can be imported directly without pre-converting them.
           </p>
           <p>
             For uncompressed <code>.csv</code> and <code>.tsv</code> files,<br>
             TauSQL streams and checks UTF-8 (with optional BOM) first.<br>
-            If invalid UTF-8, it verifies strict Shift_JIS (CP932) round-trip<br>
-            validity in 64 KiB chunks (rejecting control/binary false positives)<br>
-            and transparently converts to a temporary UTF-8 file.<br>
+            If invalid UTF-8, it verifies strict Shift_JIS (CP932) round-trip validity in 64 KiB chunks (rejecting control/binary false positives) and transparently converts to a temporary UTF-8 file.<br>
             Your source file is never modified.<br>
             Works consistently across GUI drop, Finder/Dock, and CLI <code>tausql import</code>.
           </p>
@@ -284,8 +280,7 @@
           <p>
             TauSQL registers OS file associations for <code>.csv</code>, <code>.tsv</code>,<br>
             <code>.parquet</code>, <code>.pq</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, <code>.xlsx</code>, <code>.duckdb</code>, and <code>.sql</code>.<br>
-            Double-clicking, <strong>Open With → TauSQL</strong>, dropping on Dock,<br>
-            or <code>open -a TauSQL &lt;file&gt;</code> routes each file automatically<br>
+            Double-clicking, <strong>Open With → TauSQL</strong>, dropping on Dock, or <code>open -a TauSQL &lt;file&gt;</code> routes each file automatically<br>
             (reusing the running window when already open):
           </p>
           <ul>
@@ -305,35 +300,30 @@
 <section class="doc-section" id="import-preview" data-keywords="preview header column types append add columns schema mismatch background xlsx">
           <h2>Import Preview, Column Types &amp; Append <a class="heading-anchor" href="#import-preview" aria-label="Link to Import Preview, Column Types &amp; Append">#</a></h2>
           <p>
-            Before loading into DuckDB, TauSQL analyzes all selected files<br>
-            against the first file and opens the <strong>Import Preview</strong> dialog.
+            Before loading into DuckDB, TauSQL analyzes all selected files against the first file and opens the <strong>Import Preview</strong> dialog.
           </p>
           <ul>
             <li>
               <strong>Per-file validation</strong>:<br>
-              Shows file name, header status, column count,<br>
-              extension, rows, and Match status.<br>
+              Shows file name, header status, column count, extension, rows, and Match status.<br>
               Mismatched files appear in red; use <strong>Errors only</strong>,<br>
               <strong>Select all without errors</strong>, or <strong>Clear all</strong> to filter imports.
             </li>
             <li>
               <strong>Header controls</strong>:<br>
-              Click any file's header cell to toggle header on/off,<br>
-              or apply <strong>Set all headers on</strong> / <strong>Set all headers off</strong>.
+              Click any file's header cell to toggle header on/off, or apply <strong>Set all headers on</strong> / <strong>Set all headers off</strong>.
             </li>
             <li>
               <strong>Background execution</strong>:<br>
               Large imports run in the background with a progress overlay.<br>
-              On completion, TauSQL shows imported files, row counts,<br>
-              skipped files, and failure details.
+              On completion, TauSQL shows imported files, row counts, skipped files, and failure details.
             </li>
           </ul>
 
           <h3 id="column-type-override">Column Type Inference &amp; Overrides <a class="heading-anchor" href="#column-type-override" aria-label="Link to Column Type Inference &amp; Overrides">#</a></h3>
           <p>
             DuckDB infers column types from the first file.<br>
-            For CSV, TSV, Excel (<code>.xlsx</code>), and JSON, you can override<br>
-            any column's target type (or click <strong>Reset to inferred</strong>).<br>
+            For CSV, TSV, Excel (<code>.xlsx</code>), and JSON, you can override any column's target type (or click <strong>Reset to inferred</strong>).<br>
             Supported type choices include:
           </p>
           <p>
@@ -344,16 +334,14 @@
           <div class="callout">
             <div class="callout-title">Note on type conversion</div>
             <p>
-              If a file contains values that cannot be cast to your selected type,<br>
-              the import fails safely without corrupting existing data.<br>
+              If a file contains values that cannot be cast to your selected type, the import fails safely without corrupting existing data.<br>
               Parquet files always preserve their native Parquet schema types.
             </p>
           </div>
 
           <h3 id="append-new-columns">Appending to Existing Tables &amp; New Columns <a class="heading-anchor" href="#append-new-columns" aria-label="Link to Appending to Existing Tables &amp; New Columns">#</a></h3>
           <p>
-            Switch to <strong>Append to existing table</strong> (or click <strong>Add files</strong><br>
-            in Table Management) to load more files into an existing table.
+            Switch to <strong>Append to existing table</strong> (or click <strong>Add files</strong> in Table Management) to load more files into an existing table.
           </p>
           <p>
             If incoming files include columns missing from the target table,<br>
@@ -366,8 +354,7 @@
 <section class="doc-section" id="bulk-merge" data-keywords="bulk import 11 files merge import pro csv tsv">
           <h2>Bulk &amp; Merge Import <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#bulk-merge" aria-label="Link to Bulk &amp; Merge Import">#</a></h2>
           <p>
-            On <strong>Core (Free)</strong>, you can preview any number of files<br>
-            and import up to <strong>10 checked files</strong> per import job.<br>
+            On <strong>Core (Free)</strong>, you can preview any number of files and import up to <strong>10 checked files</strong> per import job.<br>
             If you drop 11+ files, uncheck down to 10 or fewer to continue free.
           </p>
           <ul>
@@ -379,8 +366,7 @@
               <strong>Merge Then Import</strong> (<code>pro.merge_import</code>):<br>
               Available when 11+ checked files are all uncompressed <code>.csv</code><br>
               (or all uncompressed <code>.tsv</code>) with matching header settings.<br>
-              Streams files into a single import pass for faster ingestion<br>
-              without modifying source files (auto-stripping extra headers).
+              Streams files into a single import pass for faster ingestion without modifying source files (auto-stripping extra headers).
             </li>
           </ul>
         </section>

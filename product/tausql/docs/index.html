@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TauSQL Documentation — Local-First DuckDB SQL Desktop App</title>
-  <meta name="description" content="Official documentation for TauSQL: offline import of CSV (incl. Shift_JIS auto-conversion), TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.">
+  <meta name="description" content="Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.">
   <link rel="canonical" href="https://tauleap.com/product/tausql/docs/">
   <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/">
   <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/">
@@ -14,11 +14,11 @@
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:url" content="https://tauleap.com/product/tausql/docs/">
   <meta property="og:title" content="TauSQL Documentation — Local-First DuckDB SQL Desktop App">
-  <meta property="og:description" content="Official documentation for TauSQL: offline import of CSV (incl. Shift_JIS auto-conversion), TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.">
+  <meta property="og:description" content="Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.">
   <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TauSQL Documentation — Local-First DuckDB SQL Desktop App">
-  <meta name="twitter:description" content="Official documentation for TauSQL: offline import of CSV (incl. Shift_JIS auto-conversion), TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.">
+  <meta name="twitter:description" content="Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.">
   <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <link rel="icon" href="../assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../assets/icon.png">
@@ -43,7 +43,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "TauSQL Documentation",
-    "description": "Official documentation for TauSQL: offline import of CSV (incl. Shift_JIS auto-conversion), TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.",
+    "description": "Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.",
     "inLanguage": "en",
     "dateModified": "2026-12-01",
     "url": "https://tauleap.com/product/tausql/docs/",
@@ -204,14 +204,11 @@
 
 <h1 class="docs-hero-title">TauSQL Documentation</h1>
         <p class="docs-lead">
-          TauSQL is a local-first SQL workbench<br>
-          powered by bundled <strong>DuckDB 2.0</strong>.<br><br>
+          TauSQL is a local-first SQL workbench powered by bundled <strong>DuckDB 2.0</strong>.<br><br>
           Import CSV, TSV, Parquet, JSON, and Excel (<code>.xlsx</code>)<br>
           —including <code>.gz</code>—into a persistent DuckDB database.<br>
-          Query S3 / GCS files and remote Quack / DuckLake,<br>
-          or analyze and chart completely offline.<br>
-          Expose your local DB via a localhost Quack server<br>
-          to Python, Jupyter, and the DuckDB CLI.
+          Query S3 / GCS files and remote Quack / DuckLake, or analyze and chart completely offline.<br>
+          Expose your local DB via a localhost Quack server to Python, Jupyter, and the DuckDB CLI.
         </p>
 
         <div class="quick-cards">
@@ -223,7 +220,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>Quick Start</h3>
-            <p>Install TauSQL, drop your first CSV, Excel, or Parquet file,<br>and run your first query in under a minute.</p>
+            <p>Install TauSQL, drop your first CSV, Excel, or Parquet file, and run your first query in under a minute.</p>
           </a>
           <a class="quick-card" href="data-import/#formats">
             <div class="quick-card-head">
@@ -233,7 +230,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>Data Import &amp; Formats</h3>
-            <p>CSV (Shift_JIS auto-convert), TSV, Parquet, JSON/NDJSON,<br>offline Excel (.xlsx), URL, Finder/Dock, and CLI.</p>
+            <p>CSV (Shift_JIS auto-convert), TSV, Parquet, JSON/NDJSON, offline Excel (.xlsx), URL, Finder/Dock, and CLI.</p>
           </a>
           <a class="quick-card" href="sql-analysis/#sql-editor">
             <div class="quick-card-head">
@@ -243,7 +240,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>SQL Editor, Charts &amp; SUMMARIZE</h3>
-            <p>Autocomplete, SQL formatter, multi-statement tabs,<br>column filter/sort, SVG charts, EXPLAIN, and SUMMARIZE tabs.</p>
+            <p>Autocomplete, SQL formatter, multi-statement tabs, column filter/sort, SVG charts, EXPLAIN, and SUMMARIZE tabs.</p>
           </a>
           <a class="quick-card" href="quack-cloud/#quack-local">
             <div class="quick-card-head">
@@ -253,7 +250,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>Local &amp; Remote Quack, S3 / GCS</h3>
-            <p>Expose local DuckDB to Python/Jupyter via localhost Quack,<br>attach <code>.duckdb</code> files, or query S3 / GCS.</p>
+            <p>Expose local DuckDB to Python/Jupyter via localhost Quack, attach <code>.duckdb</code> files, or query S3 / GCS.</p>
           </a>
         </div>
 
@@ -262,24 +259,21 @@
           <p>
             This reference reflects the latest <code>develop</code> build (<code>v0.9.6+</code>).<br>
             Features marked <span class="badge badge-core">Core</span> are free forever.<br>
-            Features marked <span class="badge badge-pro">Pro</span> are unlocked during the 10-day trial<br>
-            and with any Pro plan.<br>
-            Only items marked <span class="badge badge-upcoming">Upcoming</span> (such as Windows installers)<br>
-            are still in progress.
+            Features marked <span class="badge badge-pro">Pro</span> are unlocked during the 10-day trial and with any Pro plan.<br>
+            Only items marked <span class="badge badge-upcoming">Upcoming</span> (such as Windows installers) are still in progress.
           </p>
         </div>
 
 <section class="doc-section" id="overview" data-keywords="duckdb tauri overview architecture diagram local offline analytics quack server python jupyter cli s3 gcs export">
           <h2>Overview <a class="heading-anchor" href="#overview" aria-label="Link to Overview">#</a></h2>
           <p>
-            TauSQL embeds <strong>DuckDB 2.0</strong> directly inside a native desktop app<br>
-            built with Tauri 2, Rust, React, and TypeScript.<br>
+            TauSQL embeds <strong>DuckDB 2.0</strong> directly inside a native desktop app built with Tauri 2, Rust, React, and TypeScript.<br>
             No external database daemon, browser upload, or cloud sign-in required.
           </p>
           <div class="info-grid">
             <div class="info-card">
               <h4>Local-First &amp; Persistent</h4>
-              <p>Imported tables, SQL history, and metadata live in<br>your local <code>main.duckdb</code> and persist across restarts.</p>
+              <p>Imported tables, SQL history, and metadata live in your local <code>main.duckdb</code> and persist across restarts.</p>
             </div>
             <div class="info-card">
               <h4>No Account, No Telemetry</h4>
@@ -297,11 +291,8 @@
 
           <h3 id="architecture-overview">Architecture Overview <a class="heading-anchor" href="#architecture-overview" aria-label="Link to Architecture Overview">#</a></h3>
           <p>
-            Everything runs inside your <strong>Local PC</strong> by default,<br>
-            ingesting local files or cloud sources into in-process DuckDB.<br>
-            Optionally connect to a <a href="quack-cloud/#quack-remote">remote Quack server</a>,<br>
-            expose local tables to Python / Jupyter and DuckDB CLI via<br>
-            the <a href="quack-cloud/#quack-local">local Quack server</a>, and export to files, tables, or charts.
+            Everything runs inside your <strong>Local PC</strong> by default, ingesting local files or cloud sources into in-process DuckDB.<br>
+            Optionally connect to a <a href="quack-cloud/#quack-remote">remote Quack server</a>, expose local tables to Python / Jupyter and DuckDB CLI via the <a href="quack-cloud/#quack-local">local Quack server</a>, and cover export to files, table copy, and charts end to end.
           </p>
           <figure class="arch-diagram-card">
             <div class="arch-diagram-canvas">
@@ -444,9 +435,7 @@
             </div>
             <figcaption class="arch-diagram-caption">
               TauSQL runs DuckDB 2.0 in-process on your Local PC.<br>
-              Ingest local files and S3/GCS, query remote Quack / DuckLake servers,<br>
-              expose local tables to Python / Jupyter and DuckDB CLI<br>
-              via <code>quack:localhost</code>, and export results.
+              Ingest local files and S3/GCS, query remote Quack / DuckLake servers, expose local tables to Python / Jupyter and DuckDB CLI via <code>quack:localhost</code>, with end-to-end support through every export path.
             </figcaption>
           </figure>
         </section>

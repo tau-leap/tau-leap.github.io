@@ -252,12 +252,10 @@
             </table>
           </div>
           <p>
-            TauSQL stores internal metadata in <code>main.duckdb</code><br>
-            as hidden tables prefixed with <code>_pw_</code>:<br>
+            TauSQL stores internal metadata in <code>main.duckdb</code> as hidden tables prefixed with <code>_pw_</code>:<br>
             <code>_pw_import_log</code>, <code>_pw_sql_history</code>,<br>
             <code>_pw_sql_history_tables</code>, <code>_pw_table_order</code>,<br>
-            <code>_pw_profile_cache</code>, <code>_pw_quack_connections</code>,<br>
-            and <code>_pw_file_connections</code>.<br>
+            <code>_pw_profile_cache</code>, <code>_pw_quack_connections</code>, and <code>_pw_file_connections</code>.<br>
             These system tables are hidden from your sidebar list.
           </p>
 
@@ -265,14 +263,12 @@
           <p>
             If a power loss or crash corrupts DuckDB's write-ahead log<br>
             (<code>main.duckdb.wal</code>), DuckDB normally fails to start.<br>
-            TauSQL distinguishes WAL replay errors from lock conflicts,<br>
-            renames the damaged log to <code>main.duckdb.wal.broken</code>,<br>
-            and reopens <code>main.duckdb</code> automatically.
+            TauSQL distinguishes WAL replay errors from lock conflicts, renames the damaged log to <code>main.duckdb.wal.broken</code>, and reopens <code>main.duckdb</code> automatically.
           </p>
 
           <h3 id="privacy-boundaries">Network &amp; Privacy Guarantees <a class="heading-anchor" href="#privacy-boundaries" aria-label="Link to Network &amp; Privacy Guarantees">#</a></h3>
           <ul>
-            <li>Your files, tables, queries, and results <strong>never leave your machine</strong><br>unless you connect to remote Quack, DuckLake, or S3 / GCS.</li>
+            <li>Your files, tables, queries, and results <strong>never leave your machine</strong> unless you connect to remote Quack, DuckLake, or S3 / GCS.</li>
             <li>Zero behavioral telemetry, crash auto-uploads, or accounts.</li>
             <li>See the full <a href="../../privacy-policy.html">Privacy Policy</a> and <a href="../../terms-of-service.html">Terms of Service</a>.</li>
           </ul>

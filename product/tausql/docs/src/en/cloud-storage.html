@@ -1,9 +1,7 @@
 <section class="doc-section" id="cloud-storage" data-keywords="s3 gcs cloud storage r2 minio httpfs aws credential_chain hmac keychain pro">
           <h2>Cloud Storage: S3 &amp; GCS <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#cloud-storage" aria-label="Link to Cloud Storage: S3 &amp; GCS">#</a></h2>
           <p>
-            Query or import Parquet, CSV, TSV, and JSON files<br>
-            directly from Amazon S3 (including MinIO and R2)<br>
-            and Google Cloud Storage (<code>pro.cloud_storage</code>).
+            Query or import Parquet, CSV, TSV, and JSON files directly from Amazon S3 (including MinIO and R2) and Google Cloud Storage (<code>pro.cloud_storage</code>).
           </p>
           <ul>
             <li>
@@ -14,21 +12,17 @@
             </li>
             <li>
               <strong>Direct query &amp; Cloud URL import</strong>:<br>
-              Run SQL directly against <code>s3://</code> / <code>gs://</code> URIs,<br>
-              or open <strong>Import from cloud URL</strong> to create/append<br>
-              with automatic format detection and header toggle.
+              Run SQL directly against <code>s3://</code> / <code>gs://</code> URIs, or open <strong>Import from cloud URL</strong> to create/append with automatic format detection and header toggle.
             </li>
             <li>
               <strong>Security</strong>:<br>
               Secrets stay solely in the OS Keychain / Credential Manager<br>
-              (region/endpoint metadata lives in <code>cloud_storage.json</code>),<br>
-              and secret values are masked in error output.
+              (region/endpoint metadata lives in <code>cloud_storage.json</code>), and secret values are masked in error output.
             </li>
             <li>
               <strong>Runtime extensions</strong>:<br>
               Loads DuckDB's <code>httpfs</code> extension at runtime<br>
-              (plus <code>aws</code> for <code>credential_chain</code>)<br>
-              and caches it locally after the first download.
+              (plus <code>aws</code> for <code>credential_chain</code>) and caches it locally after the first download.
             </li>
           </ul>
           <div class="code-block">

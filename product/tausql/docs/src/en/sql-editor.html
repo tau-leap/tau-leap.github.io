@@ -1,8 +1,7 @@
 <section class="doc-section" id="sql-editor" data-keywords="sql editor codemirror autocomplete multi statement cancel interrupt resize">
           <h2>SQL Editor &amp; Execution <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-editor" aria-label="Link to SQL Editor &amp; Execution">#</a></h2>
           <p>
-            The built-in CodeMirror SQL editor is tailored<br>
-            for interactive DuckDB analysis:
+            The built-in CodeMirror SQL editor is tailored for interactive DuckDB analysis:
           </p>
           <ul>
             <li>
@@ -13,24 +12,20 @@
             </li>
             <li>
               <strong>Syntax &amp; editing ergonomics</strong>:<br>
-              Line numbers, active line highlight,<br>
-              bracket matching &amp; auto-closing, and theme sync.<br>
+              Line numbers, active line highlight, bracket matching &amp; auto-closing, and theme sync.<br>
               Drag the bottom splitter to resize up to 70% height.
             </li>
             <li>
               <strong>Multi-statement execution</strong>:<br>
               Separate statements with semicolons (<code>;</code>).<br>
-              Press <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> or click <strong>Run</strong><br>
-              to inspect each output in its own tab<br>
+              Press <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> or click <strong>Run</strong> to inspect each output in its own tab<br>
               (<code>Result 1</code>, <code>Result 2</code>, …).<br>
               Errors highlight their tab without hiding others.
             </li>
             <li>
               <strong>Instant query cancellation</strong>:<br>
-              Click <strong>Cancel</strong> or press <kbd>⌘.</kbd> / <kbd>Ctrl+.</kbd><br>
-              while a heavy query is running.<br>
-              Invokes DuckDB's <code>InterruptHandle</code><br>
-              on a background thread to stop immediately.
+              Click <strong>Cancel</strong> or press <kbd>⌘.</kbd> / <kbd>Ctrl+.</kbd> while a heavy query is running.<br>
+              Invokes DuckDB's <code>InterruptHandle</code> on a background thread to stop immediately.
             </li>
           </ul>
         </section>

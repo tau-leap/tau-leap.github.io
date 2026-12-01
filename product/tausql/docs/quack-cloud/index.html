@@ -216,43 +216,34 @@
 <section class="doc-section" id="quack-local" data-keywords="local quack server localhost jupyter python duckdb cli token rotate indicator">
           <h2>Local Quack Server (Jupyter / Python / CLI) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-local" aria-label="Link to Local Quack Server">#</a></h2>
           <p>
-            Expose TauSQL's in-app DuckDB (<code>main.duckdb</code>)<br>
-            as a <strong>localhost-only</strong> Quack server (<code>quack:localhost</code>)<br>
-            while TauSQL is running.<br>
-            Jupyter, Python, and DuckDB CLI can query tables<br>
-            directly without file-lock conflicts<br>
+            Expose TauSQL's in-app DuckDB (<code>main.duckdb</code>) as a <strong>localhost-only</strong> Quack server (<code>quack:localhost</code>) while TauSQL is running.<br>
+            Jupyter, Python, and DuckDB CLI can query tables directly without file-lock conflicts<br>
             (see the <a href="../#architecture-overview">Architecture Overview</a> diagram).
           </p>
           <ul>
             <li>
               <strong>Open from the sidebar</strong>:<br>
-              Click <strong><code>Quack</code></strong> on the <strong>DuckDB in this app</strong> header<br>
-              to open the <strong>Local Quack server</strong> modal.
+              Click <strong><code>Quack</code></strong> on the <strong>DuckDB in this app</strong> header to open the <strong>Local Quack server</strong> modal.
             </li>
             <li>
               <strong>Always-visible running indicator</strong>:<br>
-              While active, the sidebar <code>Quack</code> button shows<br>
-              a pulsing green dot and a <strong>Running</strong> badge.
+              While active, the sidebar <code>Quack</code> button shows a pulsing green dot and a <strong>Running</strong> badge.
             </li>
             <li>
               <strong>Start, Stop &amp; Token Rotation</strong>:<br>
-              Binds strictly to <code>quack:localhost</code> and generates<br>
-              a random auth token with an issue timestamp.<br>
-              Copy with one click, or click <strong>Rotate token</strong><br>
-              to invalidate the previous token and issue a new one.
+              Binds strictly to <code>quack:localhost</code> and generates a random auth token with an issue timestamp.<br>
+              Copy with one click, or click <strong>Rotate token</strong> to invalidate the previous token and issue a new one.
             </li>
             <li>
               <strong>Activity Logs</strong>:<br>
               Review start/stop/token events in the modal's<br>
-              <strong>Logs / connection activity</strong> pane<br>
-              with manual <strong>Refresh</strong> and <strong>Clear logs</strong> controls.
+              <strong>Logs / connection activity</strong> pane with manual <strong>Refresh</strong> and <strong>Clear logs</strong> controls.
             </li>
           </ul>
 
           <h3 id="local-quack-connect">Connecting from Python (Jupyter) &amp; DuckDB CLI <a class="heading-anchor" href="#local-quack-connect" aria-label="Link to Connecting from Python &amp; DuckDB CLI">#</a></h3>
           <p>
-            The modal generates ready-to-copy snippets<br>
-            with your active token pre-filled for<br>
+            The modal generates ready-to-copy snippets with your active token pre-filled for<br>
             <strong>Python</strong> (Jupyter / scripts) and <strong>DuckDB CLI</strong>:
           </p>
           <div class="code-block">
@@ -277,9 +268,7 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
           <div class="callout callout-tip">
             <div class="callout-title">Localhost-only by design</div>
             <p>
-              The local Quack server is hard-bound to <code>quack:localhost</code><br>
-              and requires the session token—<br>
-              it never binds to external network interfaces.
+              The local Quack server is hard-bound to <code>quack:localhost</code> and requires the session token— it never binds to external network interfaces.
             </p>
           </div>
         </section>
@@ -288,8 +277,7 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
           <h2>Remote Quack &amp; DuckLake Connections <a class="heading-anchor" href="#quack-remote" aria-label="Link to Remote Quack &amp; DuckLake Connections">#</a></h2>
           <p>
             TauSQL integrates DuckDB 2.0's <code>quack</code> extension<br>
-            (<code>INSTALL quack; LOAD quack;</code>) to connect directly<br>
-            to remote Quack servers and DuckLake catalogs<br>
+            (<code>INSTALL quack; LOAD quack;</code>) to connect directly to remote Quack servers and DuckLake catalogs<br>
             (top of the <a href="../#architecture-overview">Architecture Overview</a> diagram).
           </p>
           <ol class="steps">
@@ -304,8 +292,7 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
             <li>
               <h4>Enter URI, Token, and options</h4>
               <p>
-                Provide a <code>quack:</code> URI, auth token,<br>
-                and an optional display name (e.g. <em>Production</em>).<br>
+                Provide a <code>quack:</code> URI, auth token, and an optional display name (e.g. <em>Production</em>).<br>
                 Enable <code>DISABLE_SSL</code> only for non-TLS HTTP endpoints.<br>
                 Enable <strong>DuckLake</strong> mode to list multi-schema catalogs<br>
                 (nested tables are queried server-side).
@@ -315,11 +302,8 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
               <h4>Query &amp; manage credentials safely</h4>
               <p>
                 Tokens live exclusively in your OS credential store<br>
-                (macOS Keychain / Windows Credential Manager,<br>
-                under <code>com.tauleap.tausql</code>) via <code>CREATE SECRET</code>—<br>
-                never saved in plaintext inside DuckDB.<br>
-                Use <strong>Re-enter token</strong> to rotate tokens,<br>
-                or remove a connection without touching remote data.
+                (macOS Keychain / Windows Credential Manager, under <code>com.tauleap.tausql</code>) via <code>CREATE SECRET</code>— never saved in plaintext inside DuckDB.<br>
+                Use <strong>Re-enter token</strong> to rotate tokens, or remove a connection without touching remote data.
               </p>
             </li>
           </ol>
@@ -327,11 +311,9 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
             <div class="callout-title">Note on Quack server-side function DEFAULTs</div>
             <p>
               A known DuckDB Quack limitation can raise<br>
-              <code>Binder Error: Catalog "&lt;alias&gt;" does not exist!</code><br>
-              if server tables use function-based <code>DEFAULT</code>s<br>
+              <code>Binder Error: Catalog "&lt;alias&gt;" does not exist!</code> if server tables use function-based <code>DEFAULT</code>s<br>
               (such as <code>CURRENT_TIMESTAMP</code> or <code>nextval</code>).<br>
-              TauSQL pinpoints the offending column(s)<br>
-              and cleans up any legacy <code>_pw_*</code> tables automatically.
+              TauSQL pinpoints the offending column(s) and cleans up any legacy <code>_pw_*</code> tables automatically.
             </p>
           </div>
         </section>
@@ -339,9 +321,7 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
 <section class="doc-section" id="cloud-storage" data-keywords="s3 gcs cloud storage r2 minio httpfs aws credential_chain hmac keychain pro">
           <h2>Cloud Storage: S3 &amp; GCS <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#cloud-storage" aria-label="Link to Cloud Storage: S3 &amp; GCS">#</a></h2>
           <p>
-            Query or import Parquet, CSV, TSV, and JSON files<br>
-            directly from Amazon S3 (including MinIO and R2)<br>
-            and Google Cloud Storage (<code>pro.cloud_storage</code>).
+            Query or import Parquet, CSV, TSV, and JSON files directly from Amazon S3 (including MinIO and R2) and Google Cloud Storage (<code>pro.cloud_storage</code>).
           </p>
           <ul>
             <li>
@@ -352,21 +332,17 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
             </li>
             <li>
               <strong>Direct query &amp; Cloud URL import</strong>:<br>
-              Run SQL directly against <code>s3://</code> / <code>gs://</code> URIs,<br>
-              or open <strong>Import from cloud URL</strong> to create/append<br>
-              with automatic format detection and header toggle.
+              Run SQL directly against <code>s3://</code> / <code>gs://</code> URIs, or open <strong>Import from cloud URL</strong> to create/append with automatic format detection and header toggle.
             </li>
             <li>
               <strong>Security</strong>:<br>
               Secrets stay solely in the OS Keychain / Credential Manager<br>
-              (region/endpoint metadata lives in <code>cloud_storage.json</code>),<br>
-              and secret values are masked in error output.
+              (region/endpoint metadata lives in <code>cloud_storage.json</code>), and secret values are masked in error output.
             </li>
             <li>
               <strong>Runtime extensions</strong>:<br>
               Loads DuckDB's <code>httpfs</code> extension at runtime<br>
-              (plus <code>aws</code> for <code>credential_chain</code>)<br>
-              and caches it locally after the first download.
+              (plus <code>aws</code> for <code>credential_chain</code>) and caches it locally after the first download.
             </li>
           </ul>
           <div class="code-block">

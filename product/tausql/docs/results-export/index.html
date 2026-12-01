@@ -217,16 +217,13 @@
           <h2>Result Grid &amp; Clipboard Copy <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#results-grid" aria-label="Link to Result Grid &amp; Clipboard Copy">#</a></h2>
           <p>
             Results render in a virtualized table<br>
-            (<code>@tanstack/react-virtual</code>) with type coloring<br>
-            and auto-measured column widths (64 px–480 px).
+            (<code>@tanstack/react-virtual</code>) with type coloring and auto-measured column widths (64 px–480 px).
           </p>
           <ul>
             <li>
               <strong>Row &amp; cell selection</strong>:<br>
-              Click a row, <kbd>Shift</kbd>+Click or <kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> for a range,<br>
-              or <kbd>⌘A</kbd> / <kbd>Ctrl+A</kbd> for all displayed rows.<br>
-              Double-click a cell to select it,<br>
-              or click a header to highlight its column name.
+              Click a row, <kbd>Shift</kbd>+Click or <kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> for a range, or <kbd>⌘A</kbd> / <kbd>Ctrl+A</kbd> for all displayed rows.<br>
+              Double-click a cell to select it, or click a header to highlight its column name.
             </li>
             <li>
               <strong>TSV &amp; cell copy</strong>:<br>
@@ -235,16 +232,13 @@
             </li>
             <li>
               <strong>GFM Markdown table copy</strong>:<br>
-              Press <kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd>, or right-click<br>
-              and choose <strong>Copy as Markdown table</strong>.<br>
-              Copies selected rows (or all displayed rows)<br>
-              as a GitHub Flavored Markdown table.
+              Press <kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd>, or right-click and choose <strong>Copy as Markdown table</strong>.<br>
+              Copies selected rows (or all displayed rows) as a GitHub Flavored Markdown table.
             </li>
             <li>
               <strong>Context menu</strong>:<br>
               Right-click any row for <strong>Copy</strong>,<br>
-              <strong>Copy with column names</strong>,<br>
-              and <strong>Copy as Markdown table</strong>.
+              <strong>Copy with column names</strong>, and <strong>Copy as Markdown table</strong>.
             </li>
           </ul>
         </section>
@@ -254,22 +248,16 @@
           <ul>
             <li>
               <strong>DuckDB-backed Column Filter &amp; Sort</strong>:<br>
-              Click a header to cycle <code>ASC → DESC → Clear</code>,<br>
-              or <kbd>Shift</kbd>+Click for priority multi-column sorting.<br>
-              Open the filter popover for <code>ILIKE</code> substring search,<br>
-              numeric/date ranges, or <code>NULL</code> / <code>NOT NULL</code>.<br>
+              Click a header to cycle <code>ASC → DESC → Clear</code>, or <kbd>Shift</kbd>+Click for priority multi-column sorting.<br>
+              Open the filter popover for <code>ILIKE</code> substring search, numeric/date ranges, or <code>NULL</code> / <code>NOT NULL</code>.<br>
               TauSQL wraps your query and re-runs<br>
-              <code>WHERE</code> / <code>ORDER BY</code> in DuckDB, so filters apply<br>
-              across <strong>all rows</strong>—including charts and exports.
+              <code>WHERE</code> / <code>ORDER BY</code> in DuckDB, so filters apply across <strong>all rows</strong>—including charts and exports.
             </li>
             <li>
               <strong>Simple Chart View (<code>GRAPH</code>)</strong>:<br>
-              Click <strong>Chart</strong> at the top-right of the result bar,<br>
-              or <strong><code>GRAPH</code></strong> in the bottom-right footer,<br>
-              for native-SVG <strong>Bar</strong> or <strong>Line</strong> charts.<br>
+              Click <strong>Chart</strong> at the top-right of the result bar, or <strong><code>GRAPH</code></strong> in the bottom-right footer, for native-SVG <strong>Bar</strong> or <strong>Line</strong> charts.<br>
               Pick any X-axis and numeric Y-axis column.<br>
-              Reflects active filters/sorts, draws a zero baseline,<br>
-              and samples up to <strong>500 points</strong> with a notice.
+              Reflects active filters/sorts, draws a zero baseline, and samples up to <strong>500 points</strong> with a notice.
             </li>
           </ul>
         </section>
@@ -277,12 +265,9 @@
 <section class="doc-section" id="export-file" data-keywords="export csv tsv excel xlsx parquet json ndjson shift_jis utf8 bom crlf lf quote delimiter">
           <h2>Export to File <a class="heading-anchor" href="#export-file" aria-label="Link to Export to File">#</a></h2>
           <p>
-            Click <strong>Export to file</strong> in the result toolbar<br>
-            to open the Export Settings Modal.<br>
-            Runs in the background, remembers your last options,<br>
-            and prompts before overwriting existing files.<br>
-            Choose <strong>All rows</strong> (ignoring display caps)<br>
-            or <strong>Selected rows</strong>.
+            Click <strong>Export to file</strong> in the result toolbar to open the Export Settings Modal.<br>
+            Runs in the background, remembers your last options, and prompts before overwriting existing files.<br>
+            Choose <strong>All rows</strong> (ignoring display caps) or <strong>Selected rows</strong>.
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -298,10 +283,8 @@
                   <td><strong>CSV / TSV</strong><br>(<code>.csv</code>, <code>.tsv</code>)</td>
                   <td><span class="badge badge-core">Core</span></td>
                   <td>
-                    <strong>Encoding</strong>: UTF-8, UTF-8 with BOM,<br>
-                    or Shift_JIS (unmappable chars become <code>?</code>)<br>
-                    <strong>Separator</strong>: Comma, Tab, Semicolon, Pipe,<br>
-                    or custom single character<br>
+                    <strong>Encoding</strong>: UTF-8, UTF-8 with BOM, or Shift_JIS (unmappable chars become <code>?</code>)<br>
+                    <strong>Separator</strong>: Comma, Tab, Semicolon, Pipe, or custom single character<br>
                     <strong>Header</strong>: Include / omit · <strong>Line ending</strong>: LF / CRLF<br>
                     <strong>Quotes</strong>: <code>"</code> or <code>'</code> · <strong>Frequency</strong>: Minimal / All / None
                   </td>
@@ -310,8 +293,7 @@
                   <td><strong>Excel</strong><br>(<code>.xlsx</code>)</td>
                   <td><span class="badge badge-core">Core</span></td>
                   <td>
-                    Written offline in Rust (<code>rust_xlsxwriter</code>)<br>
-                    with bold headers and native Date/Time formats.<br>
+                    Written offline in Rust (<code>rust_xlsxwriter</code>) with bold headers and native Date/Time formats.<br>
                     Integers beyond ±2<sup>53</sup> are stored as text.<br>
                     Supports up to 1,048,576 rows<br>(1,048,575 data rows) and 16,384 columns.
                   </td>
@@ -319,12 +301,12 @@
                 <tr>
                   <td><strong>Parquet</strong><br>(<code>.parquet</code>)</td>
                   <td><span class="badge badge-pro">Pro</span></td>
-                  <td>High-compression columnar output<br>ideal for pipelines and large datasets.</td>
+                  <td>High-compression columnar output ideal for pipelines and large datasets.</td>
                 </tr>
                 <tr>
                   <td><strong>JSON / NDJSON</strong><br>(<code>.json</code>, <code>.ndjson</code>,<br><code>.jsonl</code>)</td>
                   <td><span class="badge badge-pro">Pro</span></td>
-                  <td>Exports as a JSON array (<code>.json</code>)<br>or newline-delimited JSON (<code>.ndjson</code> / <code>.jsonl</code>).</td>
+                  <td>Exports as a JSON array (<code>.json</code>) or newline-delimited JSON (<code>.ndjson</code> / <code>.jsonl</code>).</td>
                 </tr>
               </tbody>
             </table>
@@ -334,8 +316,7 @@
 <section class="doc-section" id="export-table" data-keywords="export to table create append materialize result pro">
           <h2>Export to Table <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#export-table" aria-label="Link to Export to Table">#</a></h2>
           <p>
-            Click <strong>Export to table</strong> (<code>pro.export_to_table</code>)<br>
-            to re-run your query and materialize <strong>all rows</strong><br>
+            Click <strong>Export to table</strong> (<code>pro.export_to_table</code>) to re-run your query and materialize <strong>all rows</strong><br>
             (ignoring display caps) into a DuckDB table:
           </p>
           <ul>

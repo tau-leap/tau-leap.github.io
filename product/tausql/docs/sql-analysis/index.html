@@ -216,8 +216,7 @@
 <section class="doc-section" id="sql-editor" data-keywords="sql editor codemirror autocomplete multi statement cancel interrupt resize">
           <h2>SQL Editor &amp; Execution <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-editor" aria-label="Link to SQL Editor &amp; Execution">#</a></h2>
           <p>
-            The built-in CodeMirror SQL editor is tailored<br>
-            for interactive DuckDB analysis:
+            The built-in CodeMirror SQL editor is tailored for interactive DuckDB analysis:
           </p>
           <ul>
             <li>
@@ -228,24 +227,20 @@
             </li>
             <li>
               <strong>Syntax &amp; editing ergonomics</strong>:<br>
-              Line numbers, active line highlight,<br>
-              bracket matching &amp; auto-closing, and theme sync.<br>
+              Line numbers, active line highlight, bracket matching &amp; auto-closing, and theme sync.<br>
               Drag the bottom splitter to resize up to 70% height.
             </li>
             <li>
               <strong>Multi-statement execution</strong>:<br>
               Separate statements with semicolons (<code>;</code>).<br>
-              Press <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> or click <strong>Run</strong><br>
-              to inspect each output in its own tab<br>
+              Press <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> or click <strong>Run</strong> to inspect each output in its own tab<br>
               (<code>Result 1</code>, <code>Result 2</code>, …).<br>
               Errors highlight their tab without hiding others.
             </li>
             <li>
               <strong>Instant query cancellation</strong>:<br>
-              Click <strong>Cancel</strong> or press <kbd>⌘.</kbd> / <kbd>Ctrl+.</kbd><br>
-              while a heavy query is running.<br>
-              Invokes DuckDB's <code>InterruptHandle</code><br>
-              on a background thread to stop immediately.
+              Click <strong>Cancel</strong> or press <kbd>⌘.</kbd> / <kbd>Ctrl+.</kbd> while a heavy query is running.<br>
+              Invokes DuckDB's <code>InterruptHandle</code> on a background thread to stop immediately.
             </li>
           </ul>
         </section>
@@ -255,22 +250,17 @@
           <ul>
             <li>
               <strong>Format SQL</strong>:<br>
-              Click <strong>Format</strong> or press <kbd>⇧⌥F</kbd> / <kbd>Shift+Alt+F</kbd><br>
-              to format with <code>sql-formatter</code> (<code>duckdb</code> dialect).<br>
-              Formats the selection if active, or the full editor<br>
-              while preserving CodeMirror undo history.<br>
+              Click <strong>Format</strong> or press <kbd>⇧⌥F</kbd> / <kbd>Shift+Alt+F</kbd> to format with <code>sql-formatter</code> (<code>duckdb</code> dialect).<br>
+              Formats the selection if active, or the full editor while preserving CodeMirror undo history.<br>
               Unparseable SQL is left untouched with a notice.
             </li>
             <li>
               <strong>Open, Edit &amp; Save <code>.sql</code> Files</strong>:<br>
               Open UTF-8 scripts via <code>File → Open SQL File…</code><br>
               (<kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd>), dropping onto the window/Dock<br>
-              (data files take priority if mixed),<br>
-              or running <code>tausql import ./query.sql</code>.<br>
-              Save with <kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd> or <strong>Save As</strong><br>
-              with <kbd>⌘⇧S</kbd> / <kbd>Ctrl+Shift+S</kbd>.<br>
-              Prompts before discarding unsaved edits;<br>
-              warns over 1 MiB and rejects files over 16 MiB.
+              (data files take priority if mixed), or running <code>tausql import ./query.sql</code>.<br>
+              Save with <kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd> or <strong>Save As</strong> with <kbd>⌘⇧S</kbd> / <kbd>Ctrl+Shift+S</kbd>.<br>
+              Prompts before discarding unsaved edits; warns over 1 MiB and rejects files over 16 MiB.
             </li>
           </ul>
         </section>
@@ -278,28 +268,23 @@
 <section class="doc-section" id="sql-history" data-keywords="sql history favorites saved queries naming deleted orphan tables">
           <h2>SQL History &amp; Favorites <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-history" aria-label="Link to SQL History &amp; Favorites">#</a></h2>
           <p>
-            Every executed query is saved locally in<br>
-            <strong>unlimited SQL history</strong> with deduplication,<br>
-            execution counts, and timestamps.<br>
+            Every executed query is saved locally in <strong>unlimited SQL history</strong> with deduplication, execution counts, and timestamps.<br>
             Click <strong>SQL history</strong> next to Run (<kbd>Esc</kbd> closes):
           </p>
           <ul>
             <li>
               <strong>Scope filters</strong>:<br>
-              View queries for the selected table,<br>
-              toggle <strong>Show other tables</strong>, or browse<br>
+              View queries for the selected table, toggle <strong>Show other tables</strong>, or browse<br>
               <strong>History for deleted tables</strong> (orphan history).
             </li>
             <li>
               <strong>Named &amp; Favorite queries</strong>:<br>
-              Star queries to filter by <strong>Favorites only</strong>,<br>
-              and click <strong>Edit name</strong> to add a readable label<br>
+              Star queries to filter by <strong>Favorites only</strong>, and click <strong>Edit name</strong> to add a readable label<br>
               (for example, <em>Monthly summary</em>).
             </li>
             <li>
               <strong>One-click reuse</strong>:<br>
-              Click <strong>Apply to SQL</strong> to load into the editor<br>
-              or <strong>Copy</strong> to place it on your clipboard.
+              Click <strong>Apply to SQL</strong> to load into the editor or <strong>Copy</strong> to place it on your clipboard.
             </li>
           </ul>
         </section>
@@ -307,33 +292,29 @@
 <section class="doc-section" id="explain-profile" data-keywords="explain query plan summarize column profile tab statistics null distinct min max avg std q25 q50 q75 copy row tsv">
           <h2>Query Plan (<code>EXPLAIN</code>) &amp; Column Profile (<code>SUMMARIZE</code>) <a class="heading-anchor" href="#explain-profile" aria-label="Link to Query Plan &amp; Column Profile">#</a></h2>
           <p>
-            When a query returns rows, three buttons appear<br>
-            in the bottom-right footer of the result panel:<br>
+            When a query returns rows, three buttons appear in the bottom-right footer of the result panel:<br>
             <strong><code>GRAPH</code></strong>, <strong><code>SUMMARIZE</code></strong>, and <strong><code>EXPLAIN</code></strong>.
           </p>
           <div class="info-grid">
             <div class="info-card">
               <h4><code>EXPLAIN</code> — Query Plan <span class="badge badge-core">Core</span></h4>
-              <p>Opens the DuckDB execution plan dialog<br>to inspect scans, filters, and joins,<br>with a one-click <strong>Copy</strong> button.</p>
+              <p>Opens the DuckDB execution plan dialog to inspect scans, filters, and joins, with a one-click <strong>Copy</strong> button.</p>
             </div>
             <div class="info-card">
               <h4><code>SUMMARIZE</code> — Column Profile <span class="badge badge-pro">Pro</span></h4>
-              <p>Opens a <strong><code>SUMMARIZE</code> tab</strong> in the result area<br>with per-column <strong>Type</strong>, <strong>Count</strong>, <strong>Null %</strong>,<br><strong>Distinct</strong>, <strong>min/max/avg/std</strong>, and quartiles.</p>
+              <p>Opens a <strong><code>SUMMARIZE</code> tab</strong> in the result area with per-column <strong>Type</strong>, <strong>Count</strong>, <strong>Null %</strong>,<br><strong>Distinct</strong>, <strong>min/max/avg/std</strong>, and quartiles.</p>
             </div>
           </div>
           <ul>
             <li>
               <strong>Tab workflow</strong>:<br>
-              Switch between result tabs and <code>SUMMARIZE</code> tabs<br>
-              without losing state, or close with <code>✕</code>.<br>
+              Switch between result tabs and <code>SUMMARIZE</code> tabs without losing state, or close with <code>✕</code>.<br>
               Multi-statement tabs are clearly labeled<br>
-              (e.g. <code>SUMMARIZE (Result 1)</code>),<br>
-              and re-running refreshes the existing tab.
+              (e.g. <code>SUMMARIZE (Result 1)</code>), and re-running refreshes the existing tab.
             </li>
             <li>
               <strong>Row copy &amp; cancellation</strong>:<br>
-              Copy any column's stats row as TSV via its button<br>
-              or by selecting the row and pressing <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd>.<br>
+              Copy any column's stats row as TSV via its button or by selecting the row and pressing <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd>.<br>
               Long profiles support <strong>Cancel</strong> and <strong>Retry</strong>.
             </li>
           </ul>
@@ -341,8 +322,7 @@
             <div class="callout-title">Automatic caching for 10M+ row tables</div>
             <p>
               Tables over <strong>10,000,000 rows</strong> show cached stats<br>
-              (<code>_pw_profile_cache</code>) with a timestamp immediately<br>
-              while refreshing in the background.
+              (<code>_pw_profile_cache</code>) with a timestamp immediately while refreshing in the background.
             </p>
           </div>
         </section>

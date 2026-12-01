@@ -48,7 +48,7 @@ PAGES: list[dict[str, Any]] = [
             "nav": "Overview",
             "title": "TauSQL Documentation — Local-First DuckDB SQL Desktop App",
             "h1": "TauSQL Documentation",
-            "description": "Official documentation for TauSQL: offline import of CSV (incl. Shift_JIS auto-conversion), TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.",
+            "description": "Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.",
             "lead": "",
         },
         "ja": {

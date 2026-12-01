@@ -5,63 +5,51 @@
               <summary>Database fails to open with a lock conflict error</summary>
               <div class="faq-item-body">
                 <p>
-                  DuckDB allows only one writer process<br>
-                  to hold a lock on <code>main.duckdb</code> at a time.<br>
-                  Check that no other TauSQL window, CLI process,<br>
-                  or external DuckDB CLI session has it open,<br>
-                  then relaunch TauSQL.
+                  DuckDB allows only one writer process to hold a lock on <code>main.duckdb</code> at a time.<br>
+                  Check that no other TauSQL window, CLI process, or external DuckDB CLI session has it open, then relaunch TauSQL.
                 </p>
                 <p>
-                  To query tables from Python or CLI while TauSQL is open,<br>
-                  use the built-in <a href="#quack-local">Local Quack server</a><br>
-                  instead of opening <code>main.duckdb</code> directly.
+                  To query tables from Python or CLI while TauSQL is open, use the built-in <a href="#quack-local">Local Quack server</a> instead of opening <code>main.duckdb</code> directly.
                 </p>
               </div>
             </details>
             <details class="faq-item">
-              <summary>Which sheet is imported from a multi-sheet Excel (<code>.xlsx</code>) file?</summary>
+              <summary>Which sheet is imported from a multi-sheet Excel file?</summary>
               <div class="faq-item-body">
                 <p>
-                  TauSQL imports the <strong>first worksheet</strong> of each <code>.xlsx</code><br>
-                  completely offline via Rust (<code>calamine</code>).<br>
-                  To import another sheet, move it to the first tab<br>
-                  or save that sheet as CSV/XLSX first.
+                  TauSQL imports the <strong>first worksheet</strong> of each <code>.xlsx</code> completely offline via Rust (<code>calamine</code>).<br>
+                  To import another sheet, move it to the first tab or save that sheet as CSV/XLSX first.
                 </p>
               </div>
             </details>
             <details class="faq-item">
-              <summary>What happened if I see <code>main.duckdb.wal.broken</code> in my data folder?</summary>
+              <summary>What happened if I see main.duckdb.wal.broken in my data folder?</summary>
               <div class="faq-item-body">
                 <p>
                   If an unclean shutdown corrupted the write-ahead log,<br>
-                  TauSQL moved the unreadable <code>.wal</code> file<br>
-                  to <code>main.duckdb.wal.broken</code> so your DB could reopen.<br>
-                  Once you verify your tables look right,<br>
-                  you can safely delete the <code>.wal.broken</code> backup.
+                  TauSQL moved the unreadable <code>.wal</code> file to <code>main.duckdb.wal.broken</code> so your DB could reopen.<br>
+                  Once you verify your tables look right, you can safely delete the <code>.wal.broken</code> backup.
                 </p>
               </div>
             </details>
             <details class="faq-item">
-              <summary>Why did my Excel (<code>.xlsx</code>) export stop with a row or column error?</summary>
+              <summary>Why did my Excel export stop with a row or column error?</summary>
               <div class="faq-item-body">
                 <p>
                   Excel worksheets have a hard limit of <strong>1,048,576 rows</strong><br>
                   (header + 1,048,575 data rows) and <strong>16,384 columns</strong>.<br>
                   For larger sets, export to CSV, TSV, or Parquet.<br>
-                  Integers outside ±2<sup>53</sup> are written as text<br>
-                  so Excel does not lose precision.
+                  Integers outside ±2<sup>53</sup> are written as text so Excel does not lose precision.
                 </p>
               </div>
             </details>
             <details class="faq-item">
-              <summary>Some characters turned into <code>?</code> in a Shift_JIS CSV export</summary>
+              <summary>Some characters turned into ? in a Shift_JIS CSV export</summary>
               <div class="faq-item-body">
                 <p>
                   Characters missing from Shift_JIS<br>
-                  (such as emoji or certain Unicode symbols)<br>
-                  are lossily replaced with <code>?</code>.<br>
-                  For full Unicode fidelity in Excel on Windows,<br>
-                  choose <strong>UTF-8 with BOM</strong> instead.
+                  (such as emoji or certain Unicode symbols) are lossily replaced with <code>?</code>.<br>
+                  For full Unicode fidelity in Excel on Windows, choose <strong>UTF-8 with BOM</strong> instead.
                 </p>
               </div>
             </details>
@@ -69,10 +57,8 @@
               <summary>Quack connection fails with "token missing" or SSL errors</summary>
               <div class="faq-item-body">
                 <p>
-                  If the keychain entry is missing after migration,<br>
-                  use <strong>Re-enter token</strong> on the connection in the sidebar.<br>
-                  For internal non-HTTPS Quack servers,<br>
-                  enable <strong>DISABLE_SSL</strong> when adding the connection.
+                  If the keychain entry is missing after migration, use <strong>Re-enter token</strong> on the connection in the sidebar.<br>
+                  For internal non-HTTPS Quack servers, enable <strong>DISABLE_SSL</strong> when adding the connection.
                 </p>
               </div>
             </details>
@@ -80,17 +66,12 @@
               <summary>Does TauSQL connect to external RDBMS / cloud DWH, or push data back?</summary>
               <div class="faq-item-body">
                 <p>
-                  TauSQL is a <strong>local-first DuckDB workbench</strong><br>
-                  focused on files (CSV/TSV/Parquet/JSON/Excel),<br>
+                  TauSQL is a <strong>local-first DuckDB workbench</strong> focused on files (CSV/TSV/Parquet/JSON/Excel),<br>
                   <code>.duckdb</code> files, Quack / DuckLake, and S3 / GCS reads.<br>
-                  General RDBMS/DWH connectors, SSH tunnels,<br>
-                  cloud write-back/push, background folder watchers,<br>
-                  and browser extensions are out of scope.
+                  General RDBMS/DWH connectors, SSH tunnels, cloud write-back/push, background folder watchers, and browser extensions are out of scope.
                 </p>
                 <p>
-                  For downstream warehouse workflows,<br>
-                  export clean Parquet/CSV/JSON files<br>
-                  or connect via the Local Quack server.
+                  For downstream warehouse workflows, export clean Parquet/CSV/JSON files or connect via the Local Quack server.
                 </p>
               </div>
             </details>
@@ -99,11 +80,9 @@
               <div class="faq-item-body">
                 <p>
                   Nothing is deleted or disconnected.<br>
-                  Your tables, SQL/import history, and existing<br>
-                  external <code>.duckdb</code> or Quack connections stay queryable.<br>
-                  Only new Pro actions (11+ file imports,<br>
-                  Parquet/JSON exports, <code>SUMMARIZE</code> tabs,<br>
-                  or adding a 2nd external DB/Quack) require Pro.
+                  Your tables, SQL/import history, and existing external <code>.duckdb</code> or Quack connections stay queryable.<br>
+                  Only Pro actions (11+ file imports,<br>
+                  Parquet/JSON exports, <code>SUMMARIZE</code> tabs, or adding a 2nd external DB/Quack) require Pro.
                 </p>
               </div>
             </details>
@@ -111,9 +90,7 @@
               <summary>Need help or want to report a bug?</summary>
               <div class="faq-item-body">
                 <p>
-                  Email <a href="mailto:support@tauleap.com">support@tauleap.com</a> anytime<br>
-                  with your TauSQL version (from <code>Settings → About</code>)<br>
-                  and macOS/Windows version.
+                  Email <a href="mailto:support@tauleap.com">support@tauleap.com</a> anytime with your TauSQL version (from <code>Settings → About</code>) and macOS/Windows version.
                 </p>
               </div>
             </details>

@@ -216,25 +216,25 @@
 <section class="doc-section" id="results-grid" data-keywords="仮想スクロール 結果グリッド コピー tsv markdown 表 右クリック">
           <h2>結果グリッド＆クリップボードコピー <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#results-grid" aria-label="結果グリッド＆クリップボードコピーへのリンク">#</a></h2>
           <p>
-            結果表は <code>@tanstack/react-virtual</code> による            仮想スクロールで描画されます。<br>
-            データ型に応じた文字色分けと            列幅の自動計測（64 px〜480 px）により、大量行でも軽快に閲覧できます。
+            結果表は <code>@tanstack/react-virtual</code> による仮想スクロールで描画されます。<br>
+            データ型に応じた文字色分けと列幅の自動計測（64 px〜480 px）により、大量行でも軽快に閲覧できます。
           </p>
           <ul>
             <li>
               <strong>選択操作</strong>:<br>
-              行クリックで選択、<kbd>Shift</kbd>+クリックや              <kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> で範囲選択できます。<br>
+              行クリックで選択、<kbd>Shift</kbd>+クリックや <kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> で範囲選択できます。<br>
               <kbd>⌘A</kbd> / <kbd>Ctrl+A</kbd> で表示行を全選択。<br>
-              セルをダブルクリックで単一セル選択、              列ヘッダークリックでカラム名を選択できます。
+              セルをダブルクリックで単一セル選択、列ヘッダークリックでカラム名を選択できます。
             </li>
             <li>
               <strong>TSV / セルコピー</strong>:<br>
-              <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> で選択セルや選択行を              タブ区切り（TSV）でコピーします。<br>
+              <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> で選択セルや選択行をタブ区切り（TSV）でコピーします。<br>
               Excel やスプレッドシートへそのまま貼り付けられます。
             </li>
             <li>
-              <strong>GFM Markdown 表コピー</strong>:              <kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd>、または<br>
+              <strong>GFM Markdown 表コピー</strong>: <kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd>、または<br>
               右クリックメニューから実行します。<br>
-              選択行（未選択時は表示中の全行）を              Markdown の表としてコピーできます。
+              選択行（未選択時は表示中の全行）を Markdown の表としてコピーできます。
             </li>
             <li>
               <strong>右クリックメニュー</strong>:<br>
@@ -250,19 +250,19 @@
             <li>
               <strong>DuckDB 実行型の列フィルタ・ソート</strong>:<br>
               列ヘッダークリックで <code>昇順 → 降順 → 解除</code> を切替。<br>
-              <kbd>Shift</kbd>+クリックで優先順位付きの              複数列ソートができます。<br>
+              <kbd>Shift</kbd>+クリックで優先順位付きの複数列ソートができます。<br>
               フィルタアイコンからは文字列の部分一致（<code>ILIKE</code>）、数値・日付の範囲や比較、<br>
               <code>NULL のみ / NULL 以外</code> を指定可能です。<br>
-              元クエリをサブクエリ化して、              DuckDB で <code>WHERE</code> / <code>ORDER BY</code> を再実行するため、<br>
-              表示上限を超える<strong>全件に効き</strong>、              グラフや各種エクスポートにも反映されます。
+              元クエリをサブクエリ化して、 DuckDB で <code>WHERE</code> / <code>ORDER BY</code> を再実行するため、<br>
+              表示上限を超える<strong>全件に効き</strong>、グラフや各種エクスポートにも反映されます。
             </li>
             <li>
               <strong>簡易チャート表示（<code>GRAPH</code>）</strong>:<br>
-              結果タブ右上の <strong>表 / グラフ</strong> 切替、または              結果フッター右下の <strong><code>GRAPH</code></strong> ボタン<br>
+              結果タブ右上の <strong>表 / グラフ</strong> 切替、または結果フッター右下の <strong><code>GRAPH</code></strong> ボタン<br>
               （言語非依存の固定ラベル）から開けます。<br>
-              ネイティブ SVG の <strong>棒グラフ</strong>・<strong>折れ線グラフ</strong> を              即座に描画します。<br>
-              任意の X 軸列と数値型の Y 軸列を選べ、              フィルタ・ソート状態も自動反映。<br>
-              負の値のゼロ基準線や、500 件超時の自動サンプリング              （最大 <strong>500 点</strong>＋件数注記）にも対応しています。
+              ネイティブ SVG の <strong>棒グラフ</strong>・<strong>折れ線グラフ</strong> を即座に描画します。<br>
+              任意の X 軸列と数値型の Y 軸列を選べ、フィルタ・ソート状態も自動反映。<br>
+              負の値のゼロ基準線や、500 件超時の自動サンプリング（最大 <strong>500 点</strong>＋件数注記）にも対応しています。
             </li>
           </ul>
         </section>
@@ -270,8 +270,8 @@
 <section class="doc-section" id="export-file" data-keywords="エクスポート csv tsv excel xlsx parquet json ndjson shift_jis utf8 bom crlf lf 囲み文字 セパレータ">
           <h2>ファイルへエクスポート <a class="heading-anchor" href="#export-file" aria-label="ファイルへエクスポートへのリンク">#</a></h2>
           <p>
-            結果ツールバーの <strong>ファイルにエクスポート</strong> から            設定モーダルを開けます。<br>
-            バックグラウンドで実行され           前回の保存先や形式・オプションを記憶。<br>
+            結果ツールバーの <strong>ファイルにエクスポート</strong> から設定モーダルを開けます。<br>
+            バックグラウンドで実行され前回の保存先や形式・オプションを記憶。<br>
             既存ファイルがある場合は上書き確認を表示します。<br>
             出力範囲は <strong>全件</strong>（表示上限なしで SQL 再実行）と
             <strong>選択した行</stron> から選べます。

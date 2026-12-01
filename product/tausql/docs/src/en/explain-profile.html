@@ -1,33 +1,29 @@
 <section class="doc-section" id="explain-profile" data-keywords="explain query plan summarize column profile tab statistics null distinct min max avg std q25 q50 q75 copy row tsv">
           <h2>Query Plan (<code>EXPLAIN</code>) &amp; Column Profile (<code>SUMMARIZE</code>) <a class="heading-anchor" href="#explain-profile" aria-label="Link to Query Plan &amp; Column Profile">#</a></h2>
           <p>
-            When a query returns rows, three buttons appear<br>
-            in the bottom-right footer of the result panel:<br>
+            When a query returns rows, three buttons appear in the bottom-right footer of the result panel:<br>
             <strong><code>GRAPH</code></strong>, <strong><code>SUMMARIZE</code></strong>, and <strong><code>EXPLAIN</code></strong>.
           </p>
           <div class="info-grid">
             <div class="info-card">
               <h4><code>EXPLAIN</code> — Query Plan <span class="badge badge-core">Core</span></h4>
-              <p>Opens the DuckDB execution plan dialog<br>to inspect scans, filters, and joins,<br>with a one-click <strong>Copy</strong> button.</p>
+              <p>Opens the DuckDB execution plan dialog to inspect scans, filters, and joins, with a one-click <strong>Copy</strong> button.</p>
             </div>
             <div class="info-card">
               <h4><code>SUMMARIZE</code> — Column Profile <span class="badge badge-pro">Pro</span></h4>
-              <p>Opens a <strong><code>SUMMARIZE</code> tab</strong> in the result area<br>with per-column <strong>Type</strong>, <strong>Count</strong>, <strong>Null %</strong>,<br><strong>Distinct</strong>, <strong>min/max/avg/std</strong>, and quartiles.</p>
+              <p>Opens a <strong><code>SUMMARIZE</code> tab</strong> in the result area with per-column <strong>Type</strong>, <strong>Count</strong>, <strong>Null %</strong>,<br><strong>Distinct</strong>, <strong>min/max/avg/std</strong>, and quartiles.</p>
             </div>
           </div>
           <ul>
             <li>
               <strong>Tab workflow</strong>:<br>
-              Switch between result tabs and <code>SUMMARIZE</code> tabs<br>
-              without losing state, or close with <code>✕</code>.<br>
+              Switch between result tabs and <code>SUMMARIZE</code> tabs without losing state, or close with <code>✕</code>.<br>
               Multi-statement tabs are clearly labeled<br>
-              (e.g. <code>SUMMARIZE (Result 1)</code>),<br>
-              and re-running refreshes the existing tab.
+              (e.g. <code>SUMMARIZE (Result 1)</code>), and re-running refreshes the existing tab.
             </li>
             <li>
               <strong>Row copy &amp; cancellation</strong>:<br>
-              Copy any column's stats row as TSV via its button<br>
-              or by selecting the row and pressing <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd>.<br>
+              Copy any column's stats row as TSV via its button or by selecting the row and pressing <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd>.<br>
               Long profiles support <strong>Cancel</strong> and <strong>Retry</strong>.
             </li>
           </ul>
@@ -35,8 +31,7 @@
             <div class="callout-title">Automatic caching for 10M+ row tables</div>
             <p>
               Tables over <strong>10,000,000 rows</strong> show cached stats<br>
-              (<code>_pw_profile_cache</code>) with a timestamp immediately<br>
-              while refreshing in the background.
+              (<code>_pw_profile_cache</code>) with a timestamp immediately while refreshing in the background.
             </p>
           </div>
         </section>

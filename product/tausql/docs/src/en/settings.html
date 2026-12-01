@@ -17,23 +17,25 @@
               <tbody>
                 <tr>
                   <td><strong>Language</strong></td>
-                  <td><code>English</code> / <code>日本語</code><br>(auto-detected from OS locale)</td>
-                  <td>Before <code>settings.json</code> exists on first launch,<br>TauSQL detects your OS locale<br>(<code>ja*</code> → Japanese; all others → English).<br>Switching updates the UI and menu immediately. Always free.</td>
+                  <td><code>English</code> / <code>日本語</code></td>
+                  <td><code>settings.json</code> auto-detects the initial language from the OS locale (<code>ja*</code> → Japanese; otherwise English). Switch anytime from Settings.</td>
                 </tr>
                 <tr>
                   <td><strong>Theme</strong></td>
-                  <td><code>Follow system</code> (default)<br><code>Light</code> / <code>Dark</code></td>
-                  <td>Applies to both the app chrome and<br>the CodeMirror SQL editor (<code>oneDark</code> in dark mode).</td>
+                  <td><code>Follow system</code> (default) <code>Light</code> / <code>Dark</code></td>
+                  <td>Applies to the app chrome and SQL editor.</td>
                 </tr>
                 <tr>
                   <td><strong>LIMIT when selecting a table</strong></td>
-                  <td>Default: <code>100</code><br>(<code>0</code> = no LIMIT)</td>
-                  <td>Row limit inserted into the auto-generated query<br>when clicking a table in the sidebar.</td>
+                  <td>Default: <code>100</code> (<code>0</code> = no LIMIT)</td>
+                  <td>Row limit inserted into the auto-generated <code>SELECT</code> when clicking a table in the sidebar.</td>
                 </tr>
                 <tr>
                   <td><strong>Result display rows</strong></td>
-                  <td>Default: <code>10000</code><br>(<code>0</code> = no cap)</td>
-                  <td>Maximum rows kept in the result grid for responsiveness.<br>Setting <code>0</code> disables the cap (may slow huge sets).<br><strong>Exports always include all rows.</strong></td>
+                  <td>Default: <code>10000</code> (<code>0</code> = no cap)</td>
+                  <td>Maximum rows kept in the result grid.<br>
+                    Setting <code>0</code> disables the cap (may slow huge sets).<br>
+                    <strong>Exports always include all rows.</strong></td>
                 </tr>
               </tbody>
             </table>

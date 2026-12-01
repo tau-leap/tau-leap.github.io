@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-doc-page="quack-cloud" data-docs-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local &amp; Remote Quack, DuckLake &amp; S3 / GCS — TauSQL Documentation</title>
+  <meta name="description" content="Expose your local TauSQL database to Python, Jupyter, and DuckDB CLI via the built-in Local Quack server, connect to remote Quack / DuckLake, and query S3 or GCS buckets.">
+  <link rel="canonical" href="https://tauleap.com/product/tausql/docs/quack-cloud/">
+  <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/quack-cloud/">
+  <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/quack-cloud/">
+  <link rel="alternate" hreflang="x-default" href="https://tauleap.com/product/tausql/docs/quack-cloud/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:url" content="https://tauleap.com/product/tausql/docs/quack-cloud/">
+  <meta property="og:title" content="Local &amp; Remote Quack, DuckLake &amp; S3 / GCS — TauSQL Documentation">
+  <meta property="og:description" content="Expose your local TauSQL database to Python, Jupyter, and DuckDB CLI via the built-in Local Quack server, connect to remote Quack / DuckLake, and query S3 or GCS buckets.">
+  <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local &amp; Remote Quack, DuckLake &amp; S3 / GCS — TauSQL Documentation">
+  <meta name="twitter:description" content="Expose your local TauSQL database to Python, Jupyter, and DuckDB CLI via the built-in Local Quack server, connect to remote Quack / DuckLake, and query S3 or GCS buckets.">
+  <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tausql-docs-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Quack, DuckLake & S3 / GCS",
+    "description": "Expose your local TauSQL database to Python, Jupyter, and DuckDB CLI via the built-in Local Quack server, connect to remote Quack / DuckLake, and query S3 or GCS buckets.",
+    "inLanguage": "en",
+    "dateModified": "2026-12-01",
+    "url": "https://tauleap.com/product/tausql/docs/quack-cloud/",
+    "author": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "TauSQL",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows",
+      "url": "https://tauleap.com/product/tausql/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TauLeap",
+        "item": "https://tauleap.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TauSQL",
+        "item": "https://tauleap.com/product/tausql/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Documentation",
+        "item": "https://tauleap.com/product/tausql/docs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Quack, DuckLake & Cloud",
+        "item": "https://tauleap.com/product/tausql/docs/quack-cloud/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#docsMain">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="docsSidebar" aria-label="Open navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="24" height="24" alt="">
+          <span>TauSQL</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+      </div>
+
+      <div class="header-search-wrap">
+        <button type="button" class="search-trigger" id="searchTrigger" aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">Search documentation…</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <a class="header-nav-link" href="../../">Product</a>
+        <div class="lang-switch" role="navigation" aria-label="Language switcher">
+          <span class="is-current" aria-current="page">EN</span>
+          <a href="../ja/quack-cloud/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語</a>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="header-cta" href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation navigation">
+      <div class="sidebar-mobile-head">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="22" height="22" alt="">
+          <span>TauSQL Docs</span>
+        </a>
+        <button type="button" class="icon-btn" id="sidebarClose" aria-label="Close navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav>
+        <div class="nav-group">
+          <p class="nav-group-title">Getting Started</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../">Overview</a></li>
+            <li><a class="nav-link" href="../getting-started/">Install &amp; Quick Start</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Data Import</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../data-import/">File Import &amp; Formats</a></li>
+            <li><a class="nav-link" href="../url-cli/">URL &amp; CLI Import</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">SQL &amp; Results</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../sql-analysis/">SQL Editor &amp; Analysis</a></li>
+            <li><a class="nav-link" href="../results-export/">Results, Charts &amp; Export</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Data Sources</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../tables-duckdb/">Tables &amp; .duckdb Files</a></li>
+            <li><a class="nav-link is-active" href="./" aria-current="page">Quack, DuckLake &amp; Cloud</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Architecture &amp; Plans</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../architecture-privacy/">Privacy, Storage &amp; WAL</a></li>
+            <li><a class="nav-link" href="../plans-licensing/">Core vs Pro &amp; Trial</a></li>
+            <li><a class="nav-link" href="../shortcuts/">Keyboard Shortcuts</a></li>
+            <li><a class="nav-link" href="../troubleshooting/">Troubleshooting &amp; FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="docsMain">
+      <article class="docs-article" id="docsArticle">
+        <div class="breadcrumb">
+          <a href="../../../../">TauLeap</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../">TauSQL</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">Documentation</a>
+          <span aria-hidden="true">/</span>
+          <span>Quack, DuckLake &amp; Cloud</span>
+          <span class="version-pill">v0.9.6 · Updated 2026-12-01</span>
+        </div>
+
+        <h1 class="docs-hero-title">Quack, DuckLake &amp; S3 / GCS</h1>
+        <p class="docs-page-lead">Connect Python, Jupyter, and the DuckDB CLI to TauSQL via localhost Quack, query remote Quack / DuckLake servers, or read directly from S3 and GCS.</p>
+
+<section class="doc-section" id="quack-local" data-keywords="local quack server localhost jupyter python duckdb cli token rotate indicator">
+          <h2>Local Quack Server (Jupyter / Python / CLI) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-local" aria-label="Link to Local Quack Server">#</a></h2>
+          <p>
+            Expose TauSQL's in-app DuckDB (<code>main.duckdb</code>)<br>
+            as a <strong>localhost-only</strong> Quack server (<code>quack:localhost</code>)<br>
+            while TauSQL is running.<br>
+            Jupyter, Python, and DuckDB CLI can query tables<br>
+            directly without file-lock conflicts<br>
+            (see the <a href="../#architecture-overview">Architecture Overview</a> diagram).
+          </p>
+          <ul>
+            <li>
+              <strong>Open from the sidebar</strong>:<br>
+              Click <strong><code>Quack</code></strong> on the <strong>DuckDB in this app</strong> header<br>
+              to open the <strong>Local Quack server</strong> modal.
+            </li>
+            <li>
+              <strong>Always-visible running indicator</strong>:<br>
+              While active, the sidebar <code>Quack</code> button shows<br>
+              a pulsing green dot and a <strong>Running</strong> badge.
+            </li>
+            <li>
+              <strong>Start, Stop &amp; Token Rotation</strong>:<br>
+              Binds strictly to <code>quack:localhost</code> and generates<br>
+              a random auth token with an issue timestamp.<br>
+              Copy with one click, or click <strong>Rotate token</strong><br>
+              to invalidate the previous token and issue a new one.
+            </li>
+            <li>
+              <strong>Activity Logs</strong>:<br>
+              Review start/stop/token events in the modal's<br>
+              <strong>Logs / connection activity</strong> pane<br>
+              with manual <strong>Refresh</strong> and <strong>Clear logs</strong> controls.
+            </li>
+          </ul>
+
+          <h3 id="local-quack-connect">Connecting from Python (Jupyter) &amp; DuckDB CLI <a class="heading-anchor" href="#local-quack-connect" aria-label="Link to Connecting from Python &amp; DuckDB CLI">#</a></h3>
+          <p>
+            The modal generates ready-to-copy snippets<br>
+            with your active token pre-filled for<br>
+            <strong>Python</strong> (Jupyter / scripts) and <strong>DuckDB CLI</strong>:
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">python — connect from Jupyter or Python</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-kw">import</span> duckdb
+
+conn = duckdb.<span class="tok-fn">connect</span>()
+conn.<span class="tok-fn">execute</span>(<span class="tok-str">"CREATE SECRET tausql_quack (TYPE quack, TOKEN '&lt;TOKEN&gt;', SCOPE 'quack:localhost')"</span>)
+conn.<span class="tok-fn">execute</span>(<span class="tok-str">"ATTACH 'quack:localhost' AS tausql"</span>)
+conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql.main.&lt;table_name&gt; LIMIT 20"</span>).<span class="tok-fn">show</span>()</code></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — connect from DuckDB CLI</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code>duckdb -c <span class="tok-str">"CREATE SECRET tausql_quack (TYPE quack, TOKEN '&lt;TOKEN&gt;', SCOPE 'quack:localhost'); ATTACH 'quack:localhost' AS tausql; SHOW ALL TABLES;"</span></code></pre>
+          </div>
+          <div class="callout callout-tip">
+            <div class="callout-title">Localhost-only by design</div>
+            <p>
+              The local Quack server is hard-bound to <code>quack:localhost</code><br>
+              and requires the session token—<br>
+              it never binds to external network interfaces.
+            </p>
+          </div>
+        </section>
+
+<section class="doc-section" id="quack-remote" data-keywords="quack ducklake remote duckdb 2.0 attach token keychain disable_ssl">
+          <h2>Remote Quack &amp; DuckLake Connections <a class="heading-anchor" href="#quack-remote" aria-label="Link to Remote Quack &amp; DuckLake Connections">#</a></h2>
+          <p>
+            TauSQL integrates DuckDB 2.0's <code>quack</code> extension<br>
+            (<code>INSTALL quack; LOAD quack;</code>) to connect directly<br>
+            to remote Quack servers and DuckLake catalogs<br>
+            (top of the <a href="../#architecture-overview">Architecture Overview</a> diagram).
+          </p>
+          <ol class="steps">
+            <li>
+              <h4>Add a Quack connection</h4>
+              <p>
+                Click <strong>+ Add</strong> under <strong>Remote (Quack)</strong> in the sidebar.<br>
+                Core allows <strong>1</strong> Quack connection;<br>
+                Pro supports <strong>multiple</strong> connections (<code>pro.multi_quack</code>).
+              </p>
+            </li>
+            <li>
+              <h4>Enter URI, Token, and options</h4>
+              <p>
+                Provide a <code>quack:</code> URI, auth token,<br>
+                and an optional display name (e.g. <em>Production</em>).<br>
+                Enable <code>DISABLE_SSL</code> only for non-TLS HTTP endpoints.<br>
+                Enable <strong>DuckLake</strong> mode to list multi-schema catalogs<br>
+                (nested tables are queried server-side).
+              </p>
+            </li>
+            <li>
+              <h4>Query &amp; manage credentials safely</h4>
+              <p>
+                Tokens live exclusively in your OS credential store<br>
+                (macOS Keychain / Windows Credential Manager,<br>
+                under <code>com.tauleap.tausql</code>) via <code>CREATE SECRET</code>—<br>
+                never saved in plaintext inside DuckDB.<br>
+                Use <strong>Re-enter token</strong> to rotate tokens,<br>
+                or remove a connection without touching remote data.
+              </p>
+            </li>
+          </ol>
+          <div class="callout">
+            <div class="callout-title">Note on Quack server-side function DEFAULTs</div>
+            <p>
+              A known DuckDB Quack limitation can raise<br>
+              <code>Binder Error: Catalog "&lt;alias&gt;" does not exist!</code><br>
+              if server tables use function-based <code>DEFAULT</code>s<br>
+              (such as <code>CURRENT_TIMESTAMP</code> or <code>nextval</code>).<br>
+              TauSQL pinpoints the offending column(s)<br>
+              and cleans up any legacy <code>_pw_*</code> tables automatically.
+            </p>
+          </div>
+        </section>
+
+<section class="doc-section" id="cloud-storage" data-keywords="s3 gcs cloud storage r2 minio httpfs aws credential_chain hmac keychain pro">
+          <h2>Cloud Storage: S3 &amp; GCS <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#cloud-storage" aria-label="Link to Cloud Storage: S3 &amp; GCS">#</a></h2>
+          <p>
+            Query or import Parquet, CSV, TSV, and JSON files<br>
+            directly from Amazon S3 (including MinIO and R2)<br>
+            and Google Cloud Storage (<code>pro.cloud_storage</code>).
+          </p>
+          <ul>
+            <li>
+              <strong>Configure credentials</strong> in <code>Settings → Cloud Storage</code>:<br>
+              Choose S3 Access Key / Secret (plus optional Session Token,<br>
+              Region, Custom Endpoint, and URL style),<br>
+              AWS <code>credential_chain</code>, or GCS HMAC keys.
+            </li>
+            <li>
+              <strong>Direct query &amp; Cloud URL import</strong>:<br>
+              Run SQL directly against <code>s3://</code> / <code>gs://</code> URIs,<br>
+              or open <strong>Import from cloud URL</strong> to create/append<br>
+              with automatic format detection and header toggle.
+            </li>
+            <li>
+              <strong>Security</strong>:<br>
+              Secrets stay solely in the OS Keychain / Credential Manager<br>
+              (region/endpoint metadata lives in <code>cloud_storage.json</code>),<br>
+              and secret values are masked in error output.
+            </li>
+            <li>
+              <strong>Runtime extensions</strong>:<br>
+              Loads DuckDB's <code>httpfs</code> extension at runtime<br>
+              (plus <code>aws</code> for <code>credential_chain</code>)<br>
+              and caches it locally after the first download.
+            </li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — direct cloud storage queries (Pro)</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- Query Parquet partitions directly on Amazon S3 / R2 / MinIO</span>
+<span class="tok-kw">SELECT</span> * <span class="tok-kw">FROM</span> <span class="tok-str">'s3://my-analytics-bucket/events/2026/*.parquet'</span> <span class="tok-kw">LIMIT</span> <span class="tok-num">100</span>;
+
+<span class="tok-cmt">-- Query files directly on Google Cloud Storage</span>
+<span class="tok-kw">SELECT</span> <span class="tok-fn">count</span>(*) <span class="tok-kw">FROM</span> <span class="tok-str">'gs://my-gcs-bucket/exports/orders.csv'</span>;</code></pre>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link is-prev" href="../tables-duckdb/">
+            <span class="pager-dir">← Previous</span>
+            <span class="pager-title">Tables &amp; .duckdb Files</span>
+          </a>
+          <a class="pager-link is-next" href="../architecture-privacy/">
+            <span class="pager-dir">Next →</span>
+            <span class="pager-title">Privacy, Storage &amp; WAL</span>
+          </a>
+        </nav>
+
+        <footer class="docs-footer">
+          <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
+          <div class="docs-footer-links">
+            <a href="../../">Product Page</a>
+            <a href="../ja/quack-cloud/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語ドキュメント</a>
+            <a href="../../privacy-policy.html">Privacy Policy</a>
+            <a href="../../terms-of-service.html">Terms of Service</a>
+            <a href="mailto:support@tauleap.com">support@tauleap.com</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <p class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        On this page
+      </p>
+      <ul class="toc-list" id="tocList"></ul>
+      <a class="toc-top-btn" href="#top">↑ Back to top</a>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (⌘K / /) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. Excel, Shift_JIS, Quack, GRAPH, shortcuts)…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults" role="listbox"></ul>
+      <div class="search-footer">
+        <div class="search-hints">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+          <span><kbd>↵</kbd> jump</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+        <span>TauSQL Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/docs-search-en.js" defer></script>
+  <script src="../assets/docs.js" defer></script>
+</body>
+</html>

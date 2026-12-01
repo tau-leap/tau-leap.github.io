@@ -1,0 +1,96 @@
+<section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 文字コード gz gzip finder dock ファイル関連付け インポート 対応形式">
+          <h2>対応ファイル形式 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#formats" aria-label="対応ファイル形式へのリンク">#</a></h2>
+          <p>
+            ドラッグ＆ドロップ、ファイル選択ダイアログ、<br>
+            Finder / Dock、CLI から取り込めます。<br>
+            以下のローカル形式（gzip 圧縮を含む）に<br>
+            完全オフラインで対応しています。
+          </p>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>形式</th>
+                  <th>拡張子</th>
+                  <th>gzip 圧縮</th>
+                  <th>特徴</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CSV</strong></td>
+                  <td><code>.csv</code></td>
+                  <td><code>.csv.gz</code></td>
+                  <td>ヘッダ自動判定・切替・列型上書きに対応。<br>非圧縮時は <strong>Shift_JIS（CP932）</strong>を<br>自動で UTF-8 変換します。</td>
+                </tr>
+                <tr>
+                  <td><strong>TSV</strong></td>
+                  <td><code>.tsv</code></td>
+                  <td><code>.tsv.gz</code></td>
+                  <td>タブ区切りテキスト。<br>ヘッダ切替・列型上書きに対応。<br>非圧縮時は <strong>Shift_JIS（CP932）</strong>を<br>自動で UTF-8 変換します。</td>
+                </tr>
+                <tr>
+                  <td><strong>Excel</strong></td>
+                  <td><code>.xlsx</code></td>
+                  <td>ZIP 内蔵圧縮</td>
+                  <td>Rust（<code>calamine</code>）で完全オフライン読込。<br>DuckDB 拡張のダウンロードは不要です。<br><strong>先頭シート</strong>をプレビュー・ヘッダ切替・<br>列型上書き付きで取り込みます。<br><strong>Core（無料）</strong>で利用可能。</td>
+                </tr>
+                <tr>
+                  <td><strong>Parquet</strong></td>
+                  <td><code>.parquet</code>, <code>.pq</code></td>
+                  <td>Parquet 内蔵圧縮</td>
+                  <td>本来のスキーマ型を保ったまま高速取込。<br><strong>Parquet の取り込みは Core（無料）</strong>です。</td>
+                </tr>
+                <tr>
+                  <td><strong>JSON / NDJSON</strong></td>
+                  <td><code>.json</code>, <code>.jsonl</code>,<br><code>.ndjson</code></td>
+                  <td><code>.json.gz</code>, <code>.jsonl.gz</code>,<br><code>.ndjson.gz</code></td>
+                  <td>JSON 配列および改行区切り JSON<br>（JSONL / NDJSON）に対応。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="shift-jis-auto">Shift_JIS（CP932）CSV / TSV の自動 UTF-8 変換 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#shift-jis-auto" aria-label="Shift_JIS 自動 UTF-8 変換へのリンク">#</a></h3>
+          <p>
+            業務システムや日本の Excel が出力した<br>
+            <strong>Shift_JIS（CP932）</strong> の CSV / TSV を、<br>
+            事前の文字コード変換なしで取り込めます。
+          </p>
+          <p>
+            非圧縮の <code>.csv</code> / <code>.tsv</code> は、<br>
+            まず UTF-8（BOM 付き可）を検証します。<br>
+            UTF-8 でない場合は 64 KiB チャンク単位で<br>
+            Shift_JIS 往復一致と制御文字を検査。<br>
+            安全な一時 UTF-8 ファイルへ自動変換して<br>
+            取り込みます（元ファイルは不変）。<br>
+            GUI・Finder / Dock・CLI（<code>tausql import</code>）で<br>
+            すべて同じように動作します。
+          </p>
+
+          <h3 id="finder-dock-open">Finder / Dock ドロップ・OS ファイル関連付け <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Finder / Dock ドロップへのリンク">#</a></h3>
+          <p>
+            <code>.csv</code>・<code>.tsv</code>・<code>.parquet</code>・<code>.pq</code>・<br>
+            <code>.json</code>・<code>.jsonl</code>・<code>.ndjson</code>・<br>
+            <code>.xlsx</code>・<code>.duckdb</code>・<code>.sql</code> の<br>
+            OS ファイル関連付けに対応しています。<br>
+            ダブルクリック、「このアプリケーションで開く」、<br>
+            Dock へのドロップ、<code>open -a TauSQL &lt;file&gt;</code> で<br>
+            種別ごとに自動振り分けされます<br>
+            （起動中は既存ウィンドウを再利用）：
+          </p>
+          <ul>
+            <li>
+              <strong>データファイル</strong>:<br>
+              <code>.csv</code> / <code>.tsv</code> / <code>.parquet</code> / <code>.pq</code> /<br>
+              <code>.json</code> / <code>.jsonl</code> / <code>.ndjson</code> / <code>.xlsx</code>（<code>.gz</code> 含）<br>
+              → <strong>インポートプレビュー</strong> を開きます。
+            </li>
+            <li><strong><code>.duckdb</code> ファイル</strong>:<br><em>端末内の DuckDB</em> 接続として追加します。</li>
+            <li>
+              <strong><code>.sql</code> ファイル</strong>:<br>
+              SQL エディタに直接読み込みます。<br>
+              未保存の変更時は確認ダイアログを表示します。
+            </li>
+          </ul>
+        </section>

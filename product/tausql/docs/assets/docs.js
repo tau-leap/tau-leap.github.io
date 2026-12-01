@@ -2,13 +2,52 @@
   "use strict";
 
   const THEME_KEY = "tausql-docs-theme";
+  const LANG_KEY = "tausql-lang";
   const isJa = document.documentElement.lang === "ja";
+  const currentPage = document.documentElement.getAttribute("data-doc-page") || "";
+  const docsRoot = document.documentElement.getAttribute("data-docs-root") || "./";
 
   const COPY_LABEL = isJa ? "コピー" : "Copy";
   const COPIED_LABEL = isJa ? "コピー済み" : "Copied";
   const EMPTY_SEARCH = isJa
     ? "該当するセクションが見つかりません。"
     : "No matching documentation sections found.";
+
+  function resolveDocHref(pageSlug, anchorId) {
+    const slug = pageSlug || "";
+    if (slug === currentPage) {
+      return anchorId ? `#${anchorId}` : "#top";
+    }
+    const base = slug ? `${docsRoot}${slug}/` : docsRoot;
+    return anchorId ? `${base}#${anchorId}` : base;
+  }
+
+  /* ==================== LEGACY HASH REDIRECT ==================== */
+  function checkLegacyHashRedirect() {
+    const rawHash = window.location.hash;
+    if (!rawHash || rawHash.length <= 1) return false;
+
+    let id = rawHash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch (_) {
+      // keep raw hash if malformed
+    }
+    if (!id || id === "top" || id === "docsMain") return false;
+    if (document.getElementById(id)) return false;
+
+    const anchors = window.TAUSQL_DOCS_ANCHORS;
+    if (!anchors || !Object.prototype.hasOwnProperty.call(anchors, id)) {
+      return false;
+    }
+
+    const targetPage = anchors[id] || "";
+    if (targetPage === currentPage) return false;
+
+    const targetHref = resolveDocHref(targetPage, encodeURIComponent(id));
+    window.location.replace(targetHref);
+    return true;
+  }
 
   /* ==================== THEME ==================== */
   function getPreferredTheme() {
@@ -48,6 +87,27 @@
     }
   }
 
+  /* ==================== LANGUAGE SWITCH ==================== */
+  function initLanguageSwitch() {
+    document.querySelectorAll("a[data-lang-switch]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const targetLang = link.getAttribute("data-lang-switch");
+        if (targetLang === "en" || targetLang === "ja") {
+          try {
+            localStorage.setItem(LANG_KEY, targetLang);
+          } catch (_) {
+            // ignore storage errors
+          }
+        }
+        const hash = window.location.hash;
+        if (hash && hash.length > 1 && hash !== "#top") {
+          const baseHref = link.getAttribute("href").split("#")[0];
+          link.setAttribute("href", baseHref + hash);
+        }
+      });
+    });
+  }
+
   /* ==================== SIDEBAR DRAWER (MOBILE) ==================== */
   function initMobileSidebar() {
     const toggle = document.getElementById("sidebarToggle");
@@ -71,7 +131,7 @@
     }
     backdrop.addEventListener("click", () => setOpen(false));
 
-    sidebar.querySelectorAll("a[href^='#']").forEach((link) => {
+    sidebar.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         if (window.innerWidth <= 960) setOpen(false);
       });
@@ -97,7 +157,9 @@
     if (!tocList || !article) return;
 
     const headings = Array.from(
-      article.querySelectorAll("section.doc-section[id] > h2, h3[id]"),
+      article.querySelectorAll(
+        "section.doc-section[id] > h1, section.doc-section[id] > h2, h3[id]",
+      ),
     );
 
     const items = [];
@@ -108,7 +170,6 @@
       const id = heading.id || (section ? section.id : "");
       if (!id) return;
 
-      // Ensure anchor link works directly
       const clone = heading.cloneNode(true);
       clone.querySelectorAll(".heading-anchor, .badge").forEach((n) => n.remove());
       const title = clone.textContent.trim();
@@ -122,14 +183,10 @@
       a.dataset.targetId = id;
       li.appendChild(a);
       tocList.appendChild(li);
-      const targetEl = heading.tagName === "H2" && section ? section : heading;
-      items.push({ id, heading, targetEl, tocLink: a });
-    });
 
-    const sidebarLinks = new Map();
-    document.querySelectorAll("#docsSidebar a.nav-link[href^='#']").forEach((a) => {
-      const id = a.getAttribute("href").slice(1);
-      sidebarLinks.set(id, a);
+      const isTopHeading = heading.tagName === "H1" || heading.tagName === "H2";
+      const targetEl = isTopHeading && section ? section : heading;
+      items.push({ id, heading, targetEl, tocLink: a });
     });
 
     function setActive(activeId) {
@@ -137,24 +194,12 @@
       items.forEach((item) => {
         item.tocLink.classList.toggle("is-active", item.id === activeId);
       });
-
-      // Match sidebar link (either exact id or parent section id)
-      let sidebarId = sidebarLinks.has(activeId) ? activeId : null;
-      if (!sidebarId) {
-        const el = document.getElementById(activeId);
-        const parentSection = el ? el.closest("section.doc-section[id]") : null;
-        if (parentSection && sidebarLinks.has(parentSection.id)) {
-          sidebarId = parentSection.id;
-        }
-      }
-      if (sidebarId) {
-        sidebarLinks.forEach((link, id) => {
-          link.classList.toggle("is-active", id === sidebarId);
-        });
-      }
     }
 
-    if (items.length > 0) {
+    const initialHash = window.location.hash.slice(1);
+    if (initialHash && items.some((item) => item.id === initialHash)) {
+      setActive(initialHash);
+    } else if (items.length > 0) {
       setActive(items[0].id);
     }
 
@@ -170,7 +215,6 @@
           break;
         }
       }
-      // If scrolled to the very bottom, activate last heading
       if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 4
@@ -208,8 +252,11 @@
 
     window.addEventListener("scroll", scheduleSync, { passive: true });
     window.addEventListener("hashchange", () => {
+      if (checkLegacyHashRedirect()) return;
       const id = window.location.hash.slice(1);
-      if (id) setActive(id);
+      if (id && items.some((item) => item.id === id)) {
+        setActive(id);
+      }
     });
   }
 
@@ -268,6 +315,31 @@
   }
 
   /* ==================== QUICK SEARCH MODAL (⌘K / /) ==================== */
+  function buildDomFallbackIndex(article) {
+    const fallback = [];
+    article.querySelectorAll("section.doc-section[id]").forEach((section) => {
+      const id = section.id;
+      const heading = section.querySelector(":scope > h1, :scope > h2");
+      if (!heading) return;
+      const clone = heading.cloneNode(true);
+      clone.querySelectorAll(".heading-anchor, .badge").forEach((n) => n.remove());
+      const title = clone.textContent.trim();
+      const firstPara = section.querySelector(":scope > p");
+      const snippet = firstPara ? firstPara.textContent.trim().slice(0, 140) : "";
+      const keywords = (section.getAttribute("data-keywords") || "") + " " + section.textContent;
+      fallback.push({
+        page: currentPage,
+        id,
+        title,
+        group: isJa ? "ドキュメント" : "Documentation",
+        isPageTop: true,
+        snippet,
+        haystack: (title + " " + keywords).toLowerCase(),
+      });
+    });
+    return fallback;
+  }
+
   function initSearch() {
     const modal = document.getElementById("searchModal");
     const trigger = document.getElementById("searchTrigger");
@@ -277,52 +349,10 @@
     const article = document.getElementById("docsArticle");
     if (!modal || !trigger || !input || !list || !article) return;
 
-    // Build index from sections & subsections
-    const index = [];
-    const navGroupById = new Map();
-    document.querySelectorAll("#docsSidebar .nav-group").forEach((group) => {
-      const groupTitle = group.querySelector(".nav-group-title")?.textContent.trim() || "";
-      group.querySelectorAll("a.nav-link[href^='#']").forEach((a) => {
-        navGroupById.set(a.getAttribute("href").slice(1), groupTitle);
-      });
-    });
-
-    article.querySelectorAll("section.doc-section[id]").forEach((section) => {
-      const id = section.id;
-      const h2 = section.querySelector(":scope > h2");
-      if (!h2) return;
-      const clone = h2.cloneNode(true);
-      clone.querySelectorAll(".heading-anchor, .badge").forEach((n) => n.remove());
-      const title = clone.textContent.trim();
-      const firstPara = section.querySelector(":scope > p");
-      const snippet = firstPara
-        ? firstPara.textContent.trim().slice(0, 140)
-        : "";
-      const keywords = (section.getAttribute("data-keywords") || "") + " " + section.textContent;
-      index.push({
-        id,
-        title,
-        group: navGroupById.get(id) || (isJa ? "ドキュメント" : "Documentation"),
-        snippet,
-        haystack: (title + " " + keywords).toLowerCase(),
-      });
-
-      section.querySelectorAll("h3[id]").forEach((h3) => {
-        const subClone = h3.cloneNode(true);
-        subClone.querySelectorAll(".heading-anchor, .badge").forEach((n) => n.remove());
-        const subTitle = subClone.textContent.trim();
-        const nextP = h3.nextElementSibling;
-        const subSnippet =
-          nextP && nextP.tagName === "P" ? nextP.textContent.trim().slice(0, 140) : snippet;
-        index.push({
-          id: h3.id,
-          title: subTitle,
-          group: title,
-          snippet: subSnippet,
-          haystack: (subTitle + " " + title + " " + subSnippet).toLowerCase(),
-        });
-      });
-    });
+    const index =
+      Array.isArray(window.TAUSQL_DOCS_SEARCH) && window.TAUSQL_DOCS_SEARCH.length > 0
+        ? window.TAUSQL_DOCS_SEARCH
+        : buildDomFallbackIndex(article);
 
     let selectedIdx = 0;
     let currentMatches = [];
@@ -330,7 +360,12 @@
     function renderResults(query) {
       const q = query.trim().toLowerCase();
       if (!q) {
-        currentMatches = index.filter((item) => navGroupById.has(item.id)).slice(0, 12);
+        if (Array.isArray(window.TAUSQL_DOCS_PAGES) && window.TAUSQL_DOCS_PAGES.length > 0) {
+          currentMatches = window.TAUSQL_DOCS_PAGES.slice(0, 14);
+        } else {
+          const topPages = index.filter((item) => item.isPageTop);
+          currentMatches = (topPages.length > 0 ? topPages : index).slice(0, 14);
+        }
       } else {
         const tokens = q.split(/\s+/).filter(Boolean);
         currentMatches = index
@@ -338,12 +373,17 @@
             if (!tokens.every((t) => item.haystack.includes(t))) return null;
             let score = 0;
             const tl = item.title.toLowerCase();
+            const gl = (item.group || "").toLowerCase();
+            const sl = (item.snippet || "").toLowerCase();
             if (tl === q) score += 100;
             else if (tl.startsWith(q)) score += 60;
             else if (tl.includes(q)) score += 30;
             tokens.forEach((t) => {
               if (tl.includes(t)) score += 15;
+              if (gl.includes(t)) score += 6;
+              if (sl.includes(t)) score += 5;
             });
+            if (item.isPageTop) score += 3;
             return { item, score };
           })
           .filter(Boolean)
@@ -367,7 +407,7 @@
         const li = document.createElement("li");
         li.className = "search-result-item";
         const a = document.createElement("a");
-        a.href = `#${item.id}`;
+        a.href = resolveDocHref(item.page, item.id);
         if (i === 0) a.classList.add("is-selected");
 
         const top = document.createElement("div");
@@ -376,7 +416,7 @@
         titleSpan.textContent = item.title;
         const groupSpan = document.createElement("span");
         groupSpan.className = "search-result-group";
-        groupSpan.textContent = item.group;
+        groupSpan.textContent = item.group || "";
         top.appendChild(titleSpan);
         top.appendChild(groupSpan);
 
@@ -447,11 +487,16 @@
         if (target) {
           e.preventDefault();
           closeModal();
-          const el = document.getElementById(target.id);
-          if (el) {
-            history.pushState(null, "", `#${target.id}`);
-            el.scrollIntoView({ behavior: "smooth" });
+          const targetSlug = target.page || "";
+          if (targetSlug === currentPage) {
+            const el = target.id ? document.getElementById(target.id) : null;
+            if (el) {
+              history.pushState(null, "", `#${target.id}`);
+              el.scrollIntoView({ behavior: "smooth" });
+              return;
+            }
           }
+          window.location.assign(resolveDocHref(targetSlug, target.id));
         }
       }
     });
@@ -484,6 +529,8 @@
 
   /* ==================== INIT ==================== */
   document.addEventListener("DOMContentLoaded", () => {
+    if (checkLegacyHashRedirect()) return;
+
     applyTheme(getPreferredTheme(), false);
 
     const themeToggle = document.getElementById("themeToggle");
@@ -494,6 +541,7 @@
       });
     }
 
+    initLanguageSwitch();
     initMobileSidebar();
     initTocAndScrollSpy();
     initCodeCopy();

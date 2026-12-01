@@ -1,0 +1,60 @@
+<section class="doc-section" id="import-preview" data-keywords="preview header column types append add columns schema mismatch background xlsx">
+          <h2>Import Preview, Column Types &amp; Append <a class="heading-anchor" href="#import-preview" aria-label="Link to Import Preview, Column Types &amp; Append">#</a></h2>
+          <p>
+            Before loading into DuckDB, TauSQL analyzes all selected files<br>
+            against the first file and opens the <strong>Import Preview</strong> dialog.
+          </p>
+          <ul>
+            <li>
+              <strong>Per-file validation</strong>:<br>
+              Shows file name, header status, column count,<br>
+              extension, rows, and Match status.<br>
+              Mismatched files appear in red; use <strong>Errors only</strong>,<br>
+              <strong>Select all without errors</strong>, or <strong>Clear all</strong> to filter imports.
+            </li>
+            <li>
+              <strong>Header controls</strong>:<br>
+              Click any file's header cell to toggle header on/off,<br>
+              or apply <strong>Set all headers on</strong> / <strong>Set all headers off</strong>.
+            </li>
+            <li>
+              <strong>Background execution</strong>:<br>
+              Large imports run in the background with a progress overlay.<br>
+              On completion, TauSQL shows imported files, row counts,<br>
+              skipped files, and failure details.
+            </li>
+          </ul>
+
+          <h3 id="column-type-override">Column Type Inference &amp; Overrides <a class="heading-anchor" href="#column-type-override" aria-label="Link to Column Type Inference &amp; Overrides">#</a></h3>
+          <p>
+            DuckDB infers column types from the first file.<br>
+            For CSV, TSV, Excel (<code>.xlsx</code>), and JSON, you can override<br>
+            any column's target type (or click <strong>Reset to inferred</strong>).<br>
+            Supported type choices include:
+          </p>
+          <p>
+            <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>, <code>FLOAT</code>, <code>DECIMAL</code>,<br>
+            <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>,<br>
+            <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, <code>BLOB</code>.
+          </p>
+          <div class="callout">
+            <div class="callout-title">Note on type conversion</div>
+            <p>
+              If a file contains values that cannot be cast to your selected type,<br>
+              the import fails safely without corrupting existing data.<br>
+              Parquet files always preserve their native Parquet schema types.
+            </p>
+          </div>
+
+          <h3 id="append-new-columns">Appending to Existing Tables &amp; New Columns <a class="heading-anchor" href="#append-new-columns" aria-label="Link to Appending to Existing Tables &amp; New Columns">#</a></h3>
+          <p>
+            Switch to <strong>Append to existing table</strong> (or click <strong>Add files</strong><br>
+            in Table Management) to load more files into an existing table.
+          </p>
+          <p>
+            If incoming files include columns missing from the target table,<br>
+            TauSQL shows a <strong>Confirm new columns</strong> dialog with inferred types.<br>
+            Confirming runs <code>ADD COLUMN</code> before appending<br>
+            (existing rows get <code>NULL</code>). Views do not accept file appends.
+          </p>
+        </section>

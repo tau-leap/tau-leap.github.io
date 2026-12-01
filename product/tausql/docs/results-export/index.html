@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-doc-page="results-export" data-docs-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Result Grid, Charts &amp; Export — TauSQL Documentation</title>
+  <meta name="description" content="Browse large result sets in a virtualized grid, copy as TSV or GFM Markdown, filter/sort columns, plot SVG Bar/Line charts, export to CSV/TSV/Excel/Parquet/JSON, or save results to a table.">
+  <link rel="canonical" href="https://tauleap.com/product/tausql/docs/results-export/">
+  <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/results-export/">
+  <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/results-export/">
+  <link rel="alternate" hreflang="x-default" href="https://tauleap.com/product/tausql/docs/results-export/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:url" content="https://tauleap.com/product/tausql/docs/results-export/">
+  <meta property="og:title" content="Result Grid, Charts &amp; Export — TauSQL Documentation">
+  <meta property="og:description" content="Browse large result sets in a virtualized grid, copy as TSV or GFM Markdown, filter/sort columns, plot SVG Bar/Line charts, export to CSV/TSV/Excel/Parquet/JSON, or save results to a table.">
+  <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Result Grid, Charts &amp; Export — TauSQL Documentation">
+  <meta name="twitter:description" content="Browse large result sets in a virtualized grid, copy as TSV or GFM Markdown, filter/sort columns, plot SVG Bar/Line charts, export to CSV/TSV/Excel/Parquet/JSON, or save results to a table.">
+  <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tausql-docs-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Results, Charts & Export",
+    "description": "Browse large result sets in a virtualized grid, copy as TSV or GFM Markdown, filter/sort columns, plot SVG Bar/Line charts, export to CSV/TSV/Excel/Parquet/JSON, or save results to a table.",
+    "inLanguage": "en",
+    "dateModified": "2026-12-01",
+    "url": "https://tauleap.com/product/tausql/docs/results-export/",
+    "author": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "TauSQL",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows",
+      "url": "https://tauleap.com/product/tausql/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TauLeap",
+        "item": "https://tauleap.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TauSQL",
+        "item": "https://tauleap.com/product/tausql/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Documentation",
+        "item": "https://tauleap.com/product/tausql/docs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Results, Charts & Export",
+        "item": "https://tauleap.com/product/tausql/docs/results-export/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#docsMain">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="docsSidebar" aria-label="Open navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="24" height="24" alt="">
+          <span>TauSQL</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+      </div>
+
+      <div class="header-search-wrap">
+        <button type="button" class="search-trigger" id="searchTrigger" aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">Search documentation…</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <a class="header-nav-link" href="../../">Product</a>
+        <div class="lang-switch" role="navigation" aria-label="Language switcher">
+          <span class="is-current" aria-current="page">EN</span>
+          <a href="../ja/results-export/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語</a>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="header-cta" href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation navigation">
+      <div class="sidebar-mobile-head">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="22" height="22" alt="">
+          <span>TauSQL Docs</span>
+        </a>
+        <button type="button" class="icon-btn" id="sidebarClose" aria-label="Close navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav>
+        <div class="nav-group">
+          <p class="nav-group-title">Getting Started</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../">Overview</a></li>
+            <li><a class="nav-link" href="../getting-started/">Install &amp; Quick Start</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Data Import</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../data-import/">File Import &amp; Formats</a></li>
+            <li><a class="nav-link" href="../url-cli/">URL &amp; CLI Import</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">SQL &amp; Results</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../sql-analysis/">SQL Editor &amp; Analysis</a></li>
+            <li><a class="nav-link is-active" href="./" aria-current="page">Results, Charts &amp; Export</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Data Sources</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../tables-duckdb/">Tables &amp; .duckdb Files</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack, DuckLake &amp; Cloud</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Architecture &amp; Plans</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../architecture-privacy/">Privacy, Storage &amp; WAL</a></li>
+            <li><a class="nav-link" href="../plans-licensing/">Core vs Pro &amp; Trial</a></li>
+            <li><a class="nav-link" href="../shortcuts/">Keyboard Shortcuts</a></li>
+            <li><a class="nav-link" href="../troubleshooting/">Troubleshooting &amp; FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="docsMain">
+      <article class="docs-article" id="docsArticle">
+        <div class="breadcrumb">
+          <a href="../../../../">TauLeap</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../">TauSQL</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">Documentation</a>
+          <span aria-hidden="true">/</span>
+          <span>Results, Charts &amp; Export</span>
+          <span class="version-pill">v0.9.6 · Updated 2026-12-01</span>
+        </div>
+
+        <h1 class="docs-hero-title">Results, Charts &amp; Export</h1>
+        <p class="docs-page-lead">Navigate large result grids, copy TSV or Markdown tables, filter and plot quick SVG charts, and export query output to files or local tables.</p>
+
+<section class="doc-section" id="results-grid" data-keywords="virtual scroll result grid copy tsv markdown table right click context menu">
+          <h2>Result Grid &amp; Clipboard Copy <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#results-grid" aria-label="Link to Result Grid &amp; Clipboard Copy">#</a></h2>
+          <p>
+            Results render in a virtualized table<br>
+            (<code>@tanstack/react-virtual</code>) with type coloring<br>
+            and auto-measured column widths (64 px–480 px).
+          </p>
+          <ul>
+            <li>
+              <strong>Row &amp; cell selection</strong>:<br>
+              Click a row, <kbd>Shift</kbd>+Click or <kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> for a range,<br>
+              or <kbd>⌘A</kbd> / <kbd>Ctrl+A</kbd> for all displayed rows.<br>
+              Double-click a cell to select it,<br>
+              or click a header to highlight its column name.
+            </li>
+            <li>
+              <strong>TSV &amp; cell copy</strong>:<br>
+              Press <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> to copy as TSV<br>
+              (ready for Excel or spreadsheets).
+            </li>
+            <li>
+              <strong>GFM Markdown table copy</strong>:<br>
+              Press <kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd>, or right-click<br>
+              and choose <strong>Copy as Markdown table</strong>.<br>
+              Copies selected rows (or all displayed rows)<br>
+              as a GitHub Flavored Markdown table.
+            </li>
+            <li>
+              <strong>Context menu</strong>:<br>
+              Right-click any row for <strong>Copy</strong>,<br>
+              <strong>Copy with column names</strong>,<br>
+              and <strong>Copy as Markdown table</strong>.
+            </li>
+          </ul>
+        </section>
+
+<section class="doc-section" id="filter-charts" data-keywords="column filter sort multi sort shift click chart graph bar line svg sampling">
+          <h2>Column Filter, Sort &amp; Simple Charts <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#filter-charts" aria-label="Link to Column Filter, Sort &amp; Simple Charts">#</a></h2>
+          <ul>
+            <li>
+              <strong>DuckDB-backed Column Filter &amp; Sort</strong>:<br>
+              Click a header to cycle <code>ASC → DESC → Clear</code>,<br>
+              or <kbd>Shift</kbd>+Click for priority multi-column sorting.<br>
+              Open the filter popover for <code>ILIKE</code> substring search,<br>
+              numeric/date ranges, or <code>NULL</code> / <code>NOT NULL</code>.<br>
+              TauSQL wraps your query and re-runs<br>
+              <code>WHERE</code> / <code>ORDER BY</code> in DuckDB, so filters apply<br>
+              across <strong>all rows</strong>—including charts and exports.
+            </li>
+            <li>
+              <strong>Simple Chart View (<code>GRAPH</code>)</strong>:<br>
+              Click <strong>Chart</strong> at the top-right of the result bar,<br>
+              or <strong><code>GRAPH</code></strong> in the bottom-right footer,<br>
+              for native-SVG <strong>Bar</strong> or <strong>Line</strong> charts.<br>
+              Pick any X-axis and numeric Y-axis column.<br>
+              Reflects active filters/sorts, draws a zero baseline,<br>
+              and samples up to <strong>500 points</strong> with a notice.
+            </li>
+          </ul>
+        </section>
+
+<section class="doc-section" id="export-file" data-keywords="export csv tsv excel xlsx parquet json ndjson shift_jis utf8 bom crlf lf quote delimiter">
+          <h2>Export to File <a class="heading-anchor" href="#export-file" aria-label="Link to Export to File">#</a></h2>
+          <p>
+            Click <strong>Export to file</strong> in the result toolbar<br>
+            to open the Export Settings Modal.<br>
+            Runs in the background, remembers your last options,<br>
+            and prompts before overwriting existing files.<br>
+            Choose <strong>All rows</strong> (ignoring display caps)<br>
+            or <strong>Selected rows</strong>.
+          </p>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Format</th>
+                  <th>Plan</th>
+                  <th>Options &amp; Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CSV / TSV</strong><br>(<code>.csv</code>, <code>.tsv</code>)</td>
+                  <td><span class="badge badge-core">Core</span></td>
+                  <td>
+                    <strong>Encoding</strong>: UTF-8, UTF-8 with BOM,<br>
+                    or Shift_JIS (unmappable chars become <code>?</code>)<br>
+                    <strong>Separator</strong>: Comma, Tab, Semicolon, Pipe,<br>
+                    or custom single character<br>
+                    <strong>Header</strong>: Include / omit · <strong>Line ending</strong>: LF / CRLF<br>
+                    <strong>Quotes</strong>: <code>"</code> or <code>'</code> · <strong>Frequency</strong>: Minimal / All / None
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Excel</strong><br>(<code>.xlsx</code>)</td>
+                  <td><span class="badge badge-core">Core</span></td>
+                  <td>
+                    Written offline in Rust (<code>rust_xlsxwriter</code>)<br>
+                    with bold headers and native Date/Time formats.<br>
+                    Integers beyond ±2<sup>53</sup> are stored as text.<br>
+                    Supports up to 1,048,576 rows<br>(1,048,575 data rows) and 16,384 columns.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Parquet</strong><br>(<code>.parquet</code>)</td>
+                  <td><span class="badge badge-pro">Pro</span></td>
+                  <td>High-compression columnar output<br>ideal for pipelines and large datasets.</td>
+                </tr>
+                <tr>
+                  <td><strong>JSON / NDJSON</strong><br>(<code>.json</code>, <code>.ndjson</code>,<br><code>.jsonl</code>)</td>
+                  <td><span class="badge badge-pro">Pro</span></td>
+                  <td>Exports as a JSON array (<code>.json</code>)<br>or newline-delimited JSON (<code>.ndjson</code> / <code>.jsonl</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+<section class="doc-section" id="export-table" data-keywords="export to table create append materialize result pro">
+          <h2>Export to Table <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#export-table" aria-label="Link to Export to Table">#</a></h2>
+          <p>
+            Click <strong>Export to table</strong> (<code>pro.export_to_table</code>)<br>
+            to re-run your query and materialize <strong>all rows</strong><br>
+            (ignoring display caps) into a DuckDB table:
+          </p>
+          <ul>
+            <li>
+              <strong>Create new table</strong>:<br>
+              Save your query result as a new reusable table.
+            </li>
+            <li>
+              <strong>Append to existing table</strong>:<br>
+              Review the positional <strong>Column mapping</strong> check—<br>
+              TauSQL validates column count and names first.
+            </li>
+          </ul>
+        </section>
+
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link is-prev" href="../sql-analysis/">
+            <span class="pager-dir">← Previous</span>
+            <span class="pager-title">SQL Editor &amp; Analysis</span>
+          </a>
+          <a class="pager-link is-next" href="../tables-duckdb/">
+            <span class="pager-dir">Next →</span>
+            <span class="pager-title">Tables &amp; .duckdb Files</span>
+          </a>
+        </nav>
+
+        <footer class="docs-footer">
+          <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
+          <div class="docs-footer-links">
+            <a href="../../">Product Page</a>
+            <a href="../ja/results-export/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語ドキュメント</a>
+            <a href="../../privacy-policy.html">Privacy Policy</a>
+            <a href="../../terms-of-service.html">Terms of Service</a>
+            <a href="mailto:support@tauleap.com">support@tauleap.com</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <p class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        On this page
+      </p>
+      <ul class="toc-list" id="tocList"></ul>
+      <a class="toc-top-btn" href="#top">↑ Back to top</a>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (⌘K / /) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. Excel, Shift_JIS, Quack, GRAPH, shortcuts)…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults" role="listbox"></ul>
+      <div class="search-footer">
+        <div class="search-hints">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+          <span><kbd>↵</kbd> jump</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+        <span>TauSQL Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/docs-search-en.js" defer></script>
+  <script src="../assets/docs.js" defer></script>
+</body>
+</html>

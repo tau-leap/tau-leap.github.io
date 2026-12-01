@@ -1,0 +1,70 @@
+<section class="doc-section" id="architecture-privacy" data-keywords="プライバシー 保存場所 main.duckdb wal 復旧 wal.broken キーチェーン ローカル完結">
+          <h2>ローカル完結・プライバシー・WAL 自動復旧 <a class="heading-anchor" href="#architecture-privacy" aria-label="ローカル完結・プライバシー・WAL 自動復旧へのリンク">#</a></h2>
+          <h3 id="storage-paths">データと設定の保存場所 <a class="heading-anchor" href="#storage-paths" aria-label="データと設定の保存場所へのリンク">#</a></h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>対象</th>
+                  <th>macOS パス</th>
+                  <th>Windows パス</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>メイン DuckDB ファイル</strong></td>
+                  <td><code>~/Library/Application Support/com.tauleap.tausql/main.duckdb</code></td>
+                  <td><code>%APPDATA%\com.tauleap.tausql\main.duckdb</code></td>
+                </tr>
+                <tr>
+                  <td><strong>アプリ設定</strong></td>
+                  <td><code>~/Library/Application Support/com.tauleap.tausql/settings.json</code></td>
+                  <td><code>%APPDATA%\com.tauleap.tausql\settings.json</code></td>
+                </tr>
+                <tr>
+                  <td><strong>CLI / GUI インポート履歴</strong></td>
+                  <td><code>~/Library/Application Support/com.tauleap.tausql/import-history.jsonl</code></td>
+                  <td><code>%APPDATA%\com.tauleap.tausql\import-history.jsonl</code></td>
+                </tr>
+                <tr>
+                  <td><strong>クラウドストレージ非秘密設定</strong></td>
+                  <td><code>~/Library/Application Support/com.tauleap.tausql/cloud_storage.json</code></td>
+                  <td><code>%APPDATA%\com.tauleap.tausql\cloud_storage.json</code></td>
+                </tr>
+                <tr>
+                  <td><strong>トークン・秘密鍵・ライセンスキー</strong></td>
+                  <td>macOS キーチェーン<br>（<code>com.tauleap.tausql</code>）</td>
+                  <td>Windows 資格情報マネージャー<br>（<code>com.tauleap.tausql</code>）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            アプリ内部のメタデータ（インポート履歴・<br>
+            SQL 履歴・テーブル並び順・<br>
+            プロフィールキャッシュ・接続定義）は<br>
+            <code>_pw_</code> 接頭辞付きのシステムテーブルとして<br>
+            <code>main.duckdb</code> 内に保存されます。<br>
+            ユーザーテーブル一覧からは非表示になります。
+          </p>
+
+          <h3 id="wal-recovery">WAL（先行書き込みログ）の自動復旧 <a class="heading-anchor" href="#wal-recovery" aria-label="WAL の自動復旧へのリンク">#</a></h3>
+          <p>
+            強制終了や電源断などで破損・未完了の<br>
+            <code>main.duckdb.wal</code> が残った場合、<br>
+            通常の DuckDB は起動時に失敗します。<br>
+            TauSQL は起動時のエラーから<br>
+            「他プロセスのロック競合」と<br>
+            「WAL リプレイ失敗」を厳密に判別。<br>
+            WAL 破損時のみ問題のログを<br>
+            <code>main.duckdb.wal.broken</code> へ退避し、<br>
+            データベースを安全に再オープンします。
+          </p>
+
+          <h3 id="privacy-boundaries">プライバシー方針 <a class="heading-anchor" href="#privacy-boundaries" aria-label="プライバシー方針へのリンク">#</a></h3>
+          <ul>
+            <li>取り込んだファイル・データ・SQL・結果は、<br>明示的なリモート接続以外で<br>端末外へ送信されることはありません。</li>
+            <li>行動解析・テレメトリ・必須アカウントは一切ありません。</li>
+            <li>詳細は <a href="../../privacy-policy.html">プライバシーポリシー</a> および<br><a href="../../terms-of-service.html">利用規約</a> をご確認ください。</li>
+          </ul>
+        </section>

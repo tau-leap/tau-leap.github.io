@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" data-doc-page="troubleshooting" data-docs-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>トラブルシューティング・FAQ — TauSQL ドキュメント</title>
+  <meta name="description" content="ロック競合エラー、複数シート Excel の扱い、WAL 復旧ファイル、Excel 書き出し上限、Shift_JIS 文字変換、Quack トークンや試用終了後の挙動などよくある質問に回答します。">
+  <link rel="canonical" href="https://tauleap.com/product/tausql/docs/ja/troubleshooting/">
+  <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/troubleshooting/">
+  <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/troubleshooting/">
+  <link rel="alternate" hreflang="x-default" href="https://tauleap.com/product/tausql/docs/troubleshooting/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://tauleap.com/product/tausql/docs/ja/troubleshooting/">
+  <meta property="og:title" content="トラブルシューティング・FAQ — TauSQL ドキュメント">
+  <meta property="og:description" content="ロック競合エラー、複数シート Excel の扱い、WAL 復旧ファイル、Excel 書き出し上限、Shift_JIS 文字変換、Quack トークンや試用終了後の挙動などよくある質問に回答します。">
+  <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="トラブルシューティング・FAQ — TauSQL ドキュメント">
+  <meta name="twitter:description" content="ロック競合エラー、複数シート Excel の扱い、WAL 復旧ファイル、Excel 書き出し上限、Shift_JIS 文字変換、Quack トークンや試用終了後の挙動などよくある質問に回答します。">
+  <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <link rel="icon" href="../../../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../../assets/icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tausql-docs-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "トラブルシューティング・FAQ",
+    "description": "ロック競合エラー、複数シート Excel の扱い、WAL 復旧ファイル、Excel 書き出し上限、Shift_JIS 文字変換、Quack トークンや試用終了後の挙動などよくある質問に回答します。",
+    "inLanguage": "ja",
+    "dateModified": "2026-12-01",
+    "url": "https://tauleap.com/product/tausql/docs/ja/troubleshooting/",
+    "author": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "TauSQL",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows",
+      "url": "https://tauleap.com/product/tausql/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TauLeap",
+        "item": "https://tauleap.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TauSQL",
+        "item": "https://tauleap.com/product/tausql/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ドキュメント",
+        "item": "https://tauleap.com/product/tausql/docs/ja/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "トラブルシューティング・FAQ",
+        "item": "https://tauleap.com/product/tausql/docs/ja/troubleshooting/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#docsMain">本文へ移動</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="docsSidebar" aria-label="ナビゲーションを開く">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../../assets/icon.png" width="24" height="24" alt="">
+          <span>TauSQL</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+      </div>
+
+      <div class="header-search-wrap">
+        <button type="button" class="search-trigger" id="searchTrigger" aria-label="ドキュメントを検索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">ドキュメントを検索…</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <a class="header-nav-link" href="../../../">製品ページ</a>
+        <div class="lang-switch" role="navigation" aria-label="言語切替">
+          <a href="../../troubleshooting/" hreflang="en" lang="en" data-lang-switch="en">EN</a>
+          <span class="is-current" aria-current="page">日本語</span>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="テーマを切り替え">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="header-cta" href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">ダウンロード</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docsSidebar" aria-label="ドキュメントナビゲーション">
+      <div class="sidebar-mobile-head">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../../assets/icon.png" width="22" height="22" alt="">
+          <span>TauSQL Docs</span>
+        </a>
+        <button type="button" class="icon-btn" id="sidebarClose" aria-label="ナビゲーションを閉じる">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav>
+        <div class="nav-group">
+          <p class="nav-group-title">はじめに</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../">概要</a></li>
+            <li><a class="nav-link" href="../getting-started/">インストール・クイックスタート</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">データインポート</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../data-import/">ファイル形式・インポート</a></li>
+            <li><a class="nav-link" href="../url-cli/">URL・CLI 取り込み</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">SQL・結果・書き出し</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../sql-analysis/">SQL エディタ・分析</a></li>
+            <li><a class="nav-link" href="../results-export/">結果閲覧・グラフ・書き出し</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">テーブル・外部接続</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../tables-duckdb/">テーブル管理・外部 .duckdb</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack・DuckLake・S3 / GCS</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">設計・料金・FAQ</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../architecture-privacy/">プライバシー・保存先・WAL</a></li>
+            <li><a class="nav-link" href="../plans-licensing/">Core と Pro・10日間試用</a></li>
+            <li><a class="nav-link" href="../shortcuts/">ショートカット一覧</a></li>
+            <li><a class="nav-link is-active" href="./" aria-current="page">トラブルシューティング・FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="docsMain">
+      <article class="docs-article" id="docsArticle">
+        <div class="breadcrumb">
+          <a href="../../../../../">TauLeap</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../../">TauSQL</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">ドキュメント</a>
+          <span aria-hidden="true">/</span>
+          <span>トラブルシューティング・FAQ</span>
+          <span class="version-pill">v0.9.6 · 更新 2026-12-01</span>
+        </div>
+
+<section class="doc-section is-single-page" id="troubleshooting" data-keywords="トラブルシューティング faq ロックエラー wal excel xlsx 上限 shift_jis quack 対応範囲 試用 問い合わせ">
+          <h1>トラブルシューティング・FAQ <a class="heading-anchor" href="#troubleshooting" aria-label="トラブルシューティング・FAQへのリンク">#</a></h1>
+          <div class="faq-stack">
+            <details class="faq-item" open>
+              <summary>起動時にデータベースのロック競合エラーが出る</summary>
+              <div class="faq-item-body">
+                <p>
+                  DuckDB は <code>main.duckdb</code> への書き込みロックを<br>
+                  同時に 1 プロセスのみ許可します。<br>
+                  別の TauSQL ウィンドウ、CLI（<code>tausql import</code>）、<br>
+                  または外部の DuckDB CLI が開いていないか確認し、<br>
+                  終了してから再起動してください。
+                </p>
+                <p>
+                  TauSQL を開いたまま Python や CLI から<br>
+                  参照したい場合は、直接ファイルを開かず<br>
+                  <a href="../quack-cloud/#quack-local">ローカル Quack サーバー</a> をご利用ください。
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>複数シートがある Excel（<code>.xlsx</code>）はどのシートが取り込まれますか？</summary>
+              <div class="faq-item-body">
+                <p>
+                  TauSQL は Rust（<code>calamine</code>）による<br>
+                  完全オフライン読み込みで、<br>
+                  ワークブックの <strong>先頭シート</strong> を取り込みます。<br>
+                  別シートを取り込みたい場合は、<br>
+                  対象シートを先頭へ移動するか、<br>
+                  CSV / 別ブックとして保存してから取り込んでください。
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>データフォルダに <code>main.duckdb.wal.broken</code> ができている</summary>
+              <div class="faq-item-body">
+                <p>
+                  前回の強制終了等で破損した WAL ログを<br>
+                  TauSQL が自動退避し、<br>
+                  データベースを正常復旧した跡です。<br>
+                  テーブル内容に問題がなければ、<br>
+                  <code>.wal.broken</code> ファイルは削除して構いません。
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Excel（<code>.xlsx</code>）へのエクスポートが上限エラーになる</summary>
+              <div class="faq-item-body">
+                <p>
+                  Excel の仕様上、最大 <strong>1,048,576 行</strong><br>
+                  （ヘッダ + データ 1,048,575 行）・<strong>16,384 列</strong> を<br>
+                  超えるデータは書き出せません。<br>
+                  超える場合は CSV / TSV または Parquet で出力してください。<br>
+                  ±2<sup>53</sup> 超の整数は桁落ち防止のため<br>
+                  文字列として出力されます。
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Shift_JIS の CSV 書き出しで一部の文字が <code>?</code> になる</summary>
+              <div class="faq-item-body">
+                <p>
+                  絵文字や一部の Unicode 記号など、<br>
+                  Shift_JIS にない文字は仕様上 <code>?</code> に置換されます。<br>
+                  文字欠損を避けて Excel で開きたい場合は、<br>
+                  <strong>UTF-8（BOM 付き）</strong> を選択してください。
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Quack 接続でトークン不足や SSL エラーが出る</summary>
+              <div class="faq-item-body">
+                <p>
+                  端末移行などでキーチェーンにトークンがない場合は、<br>
+                  サイドバーの該当 Quack 接続から<br>
+                  <strong>トークンを入れ直す</strong> を実行してください。<br>
+                  非 TLS（HTTP）サーバーへ接続する場合は、<br>
+                  接続設定の <strong>DISABLE_SSL</strong> をオンにしてください。
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>外部 RDBMS やクラウド DWH への接続・書き戻しに対応していますか？</summary>
+              <div class="faq-item-body">
+                <p>
+                  TauSQL は手元のファイル<br>
+                  （CSV / TSV / Parquet / JSON / Excel）、<br>
+                  内蔵・外部 <code>.duckdb</code>、Quack / DuckLake、<br>
+                  S3 / GCS に特化した<br>
+                  <strong>ローカル完結型の分析ワークベンチ</strong> です。<br>
+                  汎用 RDBMS / DWH コネクタ、SSH トンネル、<br>
+                  クラウドへの書き戻し・Push、常駐フォルダ監視、<br>
+                  ブラウザ拡張などは対象外としています。
+                </p>
+                <p>
+                  後続システムへの受け渡しには<br>
+                  Parquet / CSV / JSON 書き出し、<br>
+                  またはローカル Quack サーバー経由での<br>
+                  Python / CLI 連携をご利用ください。
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>10 日間の試用が終わると既存データや接続は消えますか？</summary>
+              <div class="faq-item-body">
+                <p>
+                  消えません。<br>
+                  試用中に作成したテーブル・SQL 履歴・<br>
+                  インポート履歴、追加済みの外部 DB や<br>
+                  Quack 接続はそのまま残り、参照できます。<br>
+                  新たに Pro 操作（11 ファイル以上の取り込み、<br>
+                  Parquet / JSON 書き出し、<code>SUMMARIZE</code> タブ、<br>
+                  2 つ目以降の外部 DB／Quack 追加など）を<br>
+                  行う場合のみ Pro プランが必要です。
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>不具合の報告やお問い合わせ先はどこですか？</summary>
+              <div class="faq-item-body">
+                <p>
+                  <a href="mailto:support@tauleap.com">support@tauleap.com</a> までご連絡ください。<br>
+                  <code>設定 → About</code> の TauSQL バージョンと<br>
+                  ご利用 OS を添えていただくと確認がスムーズです。
+                </p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="ページ移動">
+          <a class="pager-link is-prev" href="../shortcuts/">
+            <span class="pager-dir">← 前のページ</span>
+            <span class="pager-title">ショートカット一覧</span>
+          </a>
+        </nav>
+
+        <footer class="docs-footer">
+          <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
+          <div class="docs-footer-links">
+            <a href="../../../">製品ページ</a>
+            <a href="../../troubleshooting/" hreflang="en" lang="en" data-lang-switch="en">English Docs</a>
+            <a href="../../../privacy-policy.html">プライバシーポリシー</a>
+            <a href="../../../terms-of-service.html">利用規約</a>
+            <a href="mailto:support@tauleap.com">support@tauleap.com</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="このページの内容">
+      <p class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        このページの内容
+      </p>
+      <ul class="toc-list" id="tocList"></ul>
+      <a class="toc-top-btn" href="#top">↑ ページの先頭へ</a>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (⌘K / /) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="ドキュメントを検索" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: Excel, Shift_JIS, Quack, GRAPH, ショートカット）…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults" role="listbox"></ul>
+      <div class="search-footer">
+        <div class="search-hints">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> 移動</span>
+          <span><kbd>↵</kbd> 決定</span>
+          <span><kbd>Esc</kbd> 閉じる</span>
+        </div>
+        <span>TauSQL Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/docs-search-ja.js" defer></script>
+  <script src="../../assets/docs.js" defer></script>
+</body>
+</html>

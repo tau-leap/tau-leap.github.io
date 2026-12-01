@@ -1,0 +1,43 @@
+<section class="doc-section" id="settings" data-keywords="設定 言語 ロケール 自動判定 テーマ ダーク ライト limit 表示行数">
+          <h2>設定・外観・表示上限 <a class="heading-anchor" href="#settings" aria-label="設定・外観・表示上限へのリンク">#</a></h2>
+          <p>
+            設定は歯車アイコンやアプリメニュー、<br>
+            または <kbd>⌘,</kbd>（macOS）/<br>
+            <kbd>Ctrl+,</kbd>（Windows）から開けます。<br>
+            設定内容はデータディレクトリ内の<br>
+            <code>settings.json</code> に保存されます。
+          </p>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th>選択肢 / 既定値</th>
+                  <th>動作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>言語</strong></td>
+                  <td><code>日本語</code> / <code>English</code><br>（初回は OS ロケールで判定）</td>
+                  <td><code>settings.json</code> 未作成の初回起動時は、<br>OS ロケールから初期言語を自動判定<br>（<code>ja</code> 系は日本語、それ以外は英語）。<br>設定から即時切替でき、常に無料です。</td>
+                </tr>
+                <tr>
+                  <td><strong>テーマ</strong></td>
+                  <td><code>システム設定に合わせる</code>（既定）<br><code>ライト</code> / <code>ダーク</code></td>
+                  <td>画面全体と SQL エディタに反映。<br>ダーク時は <code>oneDark</code> を適用します。</td>
+                </tr>
+                <tr>
+                  <td><strong>テーブル選択時の LIMIT 数</strong></td>
+                  <td>既定 <code>100</code><br>（<code>0</code> = LIMIT なし）</td>
+                  <td>左サイドバーでテーブル選択時に<br>自動生成される <code>SELECT</code> の <code>LIMIT</code> 件数。</td>
+                </tr>
+                <tr>
+                  <td><strong>結果表示の行数</strong></td>
+                  <td>既定 <code>10000</code><br>（<code>0</code> = 上限なし）</td>
+                  <td>結果グリッドに保持する最大行数。<br><code>0</code> で上限なし（大量行では遅くなる場合あり）。<br><strong>エクスポートは常に全行出力されます。</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>

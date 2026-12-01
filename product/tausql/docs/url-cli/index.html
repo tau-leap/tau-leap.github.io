@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-doc-page="url-cli" data-docs-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP(S) URL &amp; CLI Import — TauSQL Documentation</title>
+  <meta name="description" content="Import remote CSV, TSV, Parquet, JSON, or Excel files directly from HTTP(S) URLs, or automate imports and launch .sql files from the terminal via tausql import.">
+  <link rel="canonical" href="https://tauleap.com/product/tausql/docs/url-cli/">
+  <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/url-cli/">
+  <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/url-cli/">
+  <link rel="alternate" hreflang="x-default" href="https://tauleap.com/product/tausql/docs/url-cli/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:url" content="https://tauleap.com/product/tausql/docs/url-cli/">
+  <meta property="og:title" content="HTTP(S) URL &amp; CLI Import — TauSQL Documentation">
+  <meta property="og:description" content="Import remote CSV, TSV, Parquet, JSON, or Excel files directly from HTTP(S) URLs, or automate imports and launch .sql files from the terminal via tausql import.">
+  <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTTP(S) URL &amp; CLI Import — TauSQL Documentation">
+  <meta name="twitter:description" content="Import remote CSV, TSV, Parquet, JSON, or Excel files directly from HTTP(S) URLs, or automate imports and launch .sql files from the terminal via tausql import.">
+  <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tausql-docs-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "URL & CLI Import",
+    "description": "Import remote CSV, TSV, Parquet, JSON, or Excel files directly from HTTP(S) URLs, or automate imports and launch .sql files from the terminal via tausql import.",
+    "inLanguage": "en",
+    "dateModified": "2026-12-01",
+    "url": "https://tauleap.com/product/tausql/docs/url-cli/",
+    "author": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "TauSQL",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows",
+      "url": "https://tauleap.com/product/tausql/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TauLeap",
+        "item": "https://tauleap.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TauSQL",
+        "item": "https://tauleap.com/product/tausql/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Documentation",
+        "item": "https://tauleap.com/product/tausql/docs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "URL & CLI Import",
+        "item": "https://tauleap.com/product/tausql/docs/url-cli/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#docsMain">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="docsSidebar" aria-label="Open navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="24" height="24" alt="">
+          <span>TauSQL</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+      </div>
+
+      <div class="header-search-wrap">
+        <button type="button" class="search-trigger" id="searchTrigger" aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">Search documentation…</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <a class="header-nav-link" href="../../">Product</a>
+        <div class="lang-switch" role="navigation" aria-label="Language switcher">
+          <span class="is-current" aria-current="page">EN</span>
+          <a href="../ja/url-cli/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語</a>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="header-cta" href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation navigation">
+      <div class="sidebar-mobile-head">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="22" height="22" alt="">
+          <span>TauSQL Docs</span>
+        </a>
+        <button type="button" class="icon-btn" id="sidebarClose" aria-label="Close navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav>
+        <div class="nav-group">
+          <p class="nav-group-title">Getting Started</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../">Overview</a></li>
+            <li><a class="nav-link" href="../getting-started/">Install &amp; Quick Start</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Data Import</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../data-import/">File Import &amp; Formats</a></li>
+            <li><a class="nav-link is-active" href="./" aria-current="page">URL &amp; CLI Import</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">SQL &amp; Results</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../sql-analysis/">SQL Editor &amp; Analysis</a></li>
+            <li><a class="nav-link" href="../results-export/">Results, Charts &amp; Export</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Data Sources</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../tables-duckdb/">Tables &amp; .duckdb Files</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack, DuckLake &amp; Cloud</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Architecture &amp; Plans</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../architecture-privacy/">Privacy, Storage &amp; WAL</a></li>
+            <li><a class="nav-link" href="../plans-licensing/">Core vs Pro &amp; Trial</a></li>
+            <li><a class="nav-link" href="../shortcuts/">Keyboard Shortcuts</a></li>
+            <li><a class="nav-link" href="../troubleshooting/">Troubleshooting &amp; FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="docsMain">
+      <article class="docs-article" id="docsArticle">
+        <div class="breadcrumb">
+          <a href="../../../../">TauLeap</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../">TauSQL</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">Documentation</a>
+          <span aria-hidden="true">/</span>
+          <span>URL &amp; CLI Import</span>
+          <span class="version-pill">v0.9.6 · Updated 2026-12-01</span>
+        </div>
+
+        <h1 class="docs-hero-title">URL &amp; CLI Import</h1>
+        <p class="docs-page-lead">Pull datasets directly from HTTP(S) URLs or integrate TauSQL into shell scripts and terminal workflows with the tausql CLI.</p>
+
+<section class="doc-section" id="url-import" data-keywords="http https url import download remote csv tsv parquet json xlsx">
+          <h2>HTTP(S) URL Import <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#url-import" aria-label="Link to HTTP(S) URL Import">#</a></h2>
+          <p>
+            Click <strong>Import from URL</strong> below the sidebar drop zone<br>
+            to load public datasets from an <code>http://</code> or <code>https://</code> URL<br>
+            without downloading them manually first.
+          </p>
+          <ul>
+            <li>
+              Supports CSV, TSV, Parquet, JSON/NDJSON, Excel (<code>.xlsx</code>),<br>
+              and gzipped variants (<code>.csv.gz</code>, <code>.tsv.gz</code>, <code>.json.gz</code>, etc.).<br>
+              For extensionless URLs, pick an explicit format override<br>
+              (CSV / TSV / Parquet / JSON).
+            </li>
+            <li>
+              Streams via Rust's HTTP client into a sandboxed temp file<br>
+              (path-traversal protection, preserved compound extensions),<br>
+              then opens the standard <strong>Import Preview</strong> dialog.<br>
+              Temp files are cleaned up automatically after import or cancel.
+            </li>
+            <li>
+              Enforces a <strong>512 MiB</strong> cap with 30 s connect timeout,<br>
+              120 s request timeout, and immediate mid-download cancel.
+            </li>
+          </ul>
+        </section>
+
+<section class="doc-section" id="cli-import" data-keywords="cli command line tausql import wildcard glob sql launch exit code import-history.jsonl xlsx">
+          <h2>CLI Import &amp; <code>.sql</code> Launch (<code>tausql import</code>) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#cli-import" aria-label="Link to CLI Import &amp; .sql Launch">#</a></h2>
+          <p>
+            Automate local file ingestion from scripts or cron jobs—<br>
+            or open a <code>.sql</code> file in the GUI editor—via <code>tausql import</code>.<br>
+            Runs the exact same Rust import pipeline in a standalone process<br>
+            (Shift_JIS auto-convert, Excel <code>.xlsx</code>, <code>.gz</code>) with standard exit codes.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — CLI import &amp; .sql launch examples</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt"># Auto-infer table name from the file name (same rule as GUI preview)</span>
+tausql import ./sales.csv
+tausql import ./report.xlsx
+
+<span class="tok-cmt"># Specify an explicit table name</span>
+tausql import ./sales.csv --table monthly_sales
+tausql import ./sales.csv -t monthly_sales
+
+<span class="tok-cmt"># Append to an existing table (creates it if it does not exist)</span>
+tausql import ./more.csv -t monthly_sales --append
+
+<span class="tok-cmt"># Headerless CSV/TSV or allow adding newly discovered columns on append</span>
+tausql import ./raw.csv -t raw_logs --no-header
+tausql import ./more.csv -t monthly_sales --append --allow-add-columns
+
+<span class="tok-cmt"># Quoted wildcard (must be quoted so TauSQL expands it in sorted order)</span>
+tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts
+
+<span class="tok-cmt"># Open a .sql file in the GUI editor (reuses existing window if running; exits 0)</span>
+tausql import ./query.sql</code></pre>
+          </div>
+
+          <h3 id="cli-flags">Flags, <code>.sql</code> Handoff &amp; Exit Codes <a class="heading-anchor" href="#cli-flags" aria-label="Link to Flags, .sql Handoff &amp; Exit Codes">#</a></h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Flag / Code</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>&lt;file&gt;</code></td>
+                  <td>Single local file path, quoted glob (<code>*</code>, <code>?</code>, <code>[...]</code>),<br>or a single <code>.sql</code> path.<br>Multiple positional args fail with exit code <code>2</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>-t, --table &lt;name&gt;</code></td>
+                  <td>Target table name.<br>Default mode errors if the table already exists.<br>Ignored when opening a <code>.sql</code> file.</td>
+                </tr>
+                <tr>
+                  <td><code>-a, --append</code></td>
+                  <td>Appends if the table exists, or creates a new one.</td>
+                </tr>
+                <tr>
+                  <td><code>--no-header</code></td>
+                  <td>Treats CSV/TSV files as headerless<br>(default assumes headers).</td>
+                </tr>
+                <tr>
+                  <td><code>--allow-add-columns</code></td>
+                  <td>Adds new columns found on append<br>via <code>ADD COLUMN</code>.</td>
+                </tr>
+                <tr>
+                  <td>Single <code>.sql</code> path</td>
+                  <td>Does <em>not</em> import into a table.<br>Hands the file to the GUI editor<br>(focusing a running window or launching GUI)<br>and exits <code>0</code> immediately.<br>Globs matching any <code>.sql</code> file exit with <code>2</code>.</td>
+                </tr>
+                <tr>
+                  <td>Exit <code>0</code> / <code>1</code> / <code>2</code> / <code>3</code></td>
+                  <td>
+                    <code>0</code>: all succeeded (or <code>.sql</code> opened)<br>
+                    <code>1</code>: error (no glob match, DB locked, all failed)<br>
+                    <code>2</code>: invalid arguments<br>
+                    <code>3</code>: partial success<br>(some failed or skipped by Core 10-file limit)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">Tip: Querying JSONL import logs with DuckDB</div>
+            <p>
+              To avoid lock contention during data imports,<br>
+              close the TauSQL window before running <code>tausql import</code><br>
+              (for <code>.sql</code> files, an open window is reused automatically).<br>
+              Every CLI and GUI import appends a JSON record<br>
+              to <code>import-history.jsonl</code> in your app data directory,<br>
+              which you can query directly inside TauSQL:
+            </p>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — inspect import-history.jsonl</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-kw">SELECT</span> executed_at, source, table_name, mode, status, rows_imported
+<span class="tok-kw">FROM</span> <span class="tok-fn">read_json</span>(
+  <span class="tok-str">'~/Library/Application Support/com.tauleap.tausql/import-history.jsonl'</span>,
+  format = <span class="tok-str">'newline_delimited'</span>
+)
+<span class="tok-kw">ORDER BY</span> executed_at <span class="tok-kw">DESC</span>;</code></pre>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link is-prev" href="../data-import/">
+            <span class="pager-dir">← Previous</span>
+            <span class="pager-title">File Import &amp; Formats</span>
+          </a>
+          <a class="pager-link is-next" href="../sql-analysis/">
+            <span class="pager-dir">Next →</span>
+            <span class="pager-title">SQL Editor &amp; Analysis</span>
+          </a>
+        </nav>
+
+        <footer class="docs-footer">
+          <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
+          <div class="docs-footer-links">
+            <a href="../../">Product Page</a>
+            <a href="../ja/url-cli/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語ドキュメント</a>
+            <a href="../../privacy-policy.html">Privacy Policy</a>
+            <a href="../../terms-of-service.html">Terms of Service</a>
+            <a href="mailto:support@tauleap.com">support@tauleap.com</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <p class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        On this page
+      </p>
+      <ul class="toc-list" id="tocList"></ul>
+      <a class="toc-top-btn" href="#top">↑ Back to top</a>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (⌘K / /) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. Excel, Shift_JIS, Quack, GRAPH, shortcuts)…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults" role="listbox"></ul>
+      <div class="search-footer">
+        <div class="search-hints">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+          <span><kbd>↵</kbd> jump</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+        <span>TauSQL Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/docs-search-en.js" defer></script>
+  <script src="../assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<section class="doc-section" id="export-file" data-keywords="エクスポート csv tsv excel xlsx parquet json ndjson shift_jis utf8 bom crlf lf 囲み文字 セパレータ">
+          <h2>ファイルへエクスポート <a class="heading-anchor" href="#export-file" aria-label="ファイルへエクスポートへのリンク">#</a></h2>
+          <p>
+            結果ツールバーの <strong>ファイルにエクスポート</strong> から<br>
+            設定モーダルを開けます。<br>
+            バックグラウンドで実行され、<br>
+            前回の保存先や形式・オプションを記憶。<br>
+            既存ファイルがある場合は上書き確認を表示します。<br>
+            出力範囲は <strong>全件</strong>（表示上限なしで SQL 再実行）と<br>
+            <strong>選択した行</strong> から選べます。
+          </p>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>形式</th>
+                  <th>プラン</th>
+                  <th>設定オプション・仕様</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CSV / TSV</strong><br>（<code>.csv</code>, <code>.tsv</code>）</td>
+                  <td><span class="badge badge-core">Core</span></td>
+                  <td>
+                    <strong>文字コード</strong>: UTF-8 / UTF-8（BOM 付き）/<br>
+                    Shift_JIS（非対応文字は <code>?</code> に置換）<br>
+                    <strong>セパレータ</strong>: カンマ / タブ / セミコロン /<br>
+                    パイプ / 任意の 1 文字<br>
+                    <strong>ヘッダ行</strong>: 含める・含めない<br>
+                    <strong>改行コード</strong>: LF / CRLF<br>
+                    <strong>囲み文字</strong>: <code>"</code> / <code>'</code><br>
+                    <strong>囲み頻度</strong>: 最小 / すべて / なし
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Excel</strong><br>（<code>.xlsx</code>）</td>
+                  <td><span class="badge badge-core">Core</span></td>
+                  <td>
+                    Rust（<code>rust_xlsxwriter</code>）で完全オフライン生成。<br>
+                    太字ヘッダ、日付・日時・時刻の<br>
+                    ネイティブ書式に対応しています。<br>
+                    ±2<sup>53</sup> 超の整数は桁落ち防止で文字列出力。<br>
+                    最大 1,048,576 行（データ 1,048,575 行）・<br>
+                    16,384 列まで対応します。
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Parquet</strong><br>（<code>.parquet</code>）</td>
+                  <td><span class="badge badge-pro">Pro</span></td>
+                  <td>高圧縮・列指向のバイナリ出力。<br>大容量データの受け渡しや<br>後続パイプラインに最適です。</td>
+                </tr>
+                <tr>
+                  <td><strong>JSON / NDJSON</strong><br>（<code>.json</code>, <code>.ndjson</code>,<br><code>.jsonl</code>）</td>
+                  <td><span class="badge badge-pro">Pro</span></td>
+                  <td>JSON 配列形式（<code>.json</code>）または<br>改行区切り NDJSON 形式<br>（<code>.ndjson</code> / <code>.jsonl</code>）で書き出します。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>

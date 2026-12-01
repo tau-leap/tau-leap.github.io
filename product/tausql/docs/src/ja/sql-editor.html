@@ -1,0 +1,38 @@
+<section class="doc-section" id="sql-editor" data-keywords="sql エディタ codemirror 補完 複数文 タブ キャンセル リサイズ">
+          <h2>SQL エディタとクエリ実行 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-editor" aria-label="SQL エディタとクエリ実行へのリンク">#</a></h2>
+          <p>
+            CodeMirror ベースの SQL エディタで、<br>
+            日々の集計や探索クエリを快適に書けます。
+          </p>
+          <ul>
+            <li>
+              <strong>スキーマ連動の入力補完</strong>:<br>
+              テーブル名・修飾名・SQL キーワード（大文字）・<br>
+              カラム名を自動補完します。<br>
+              選択中テーブルのカラムは<br>
+              トップレベル候補として優先提示されます。
+            </li>
+            <li>
+              <strong>見やすさと操作性</strong>:<br>
+              行番号・アクティブ行ハイライト・<br>
+              括弧の自動補完＆対応表示に対応。<br>
+              ライト／ダーク（<code>oneDark</code>）とも連動します。<br>
+              エディタ下部のハンドルをドラッグし、<br>
+              高さを画面の最大 70% まで調整できます。
+            </li>
+            <li>
+              <strong>複数文の連続実行</strong>:<br>
+              セミコロン（<code>;</code>）区切りで複数クエリを記述し、<br>
+              <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> または <strong>実行</strong> を押します。<br>
+              各文の結果が個別のタブ<br>
+              （<code>結果1</code>・<code>結果2</code>…）に表示されます。
+            </li>
+            <li>
+              <strong>実行中クエリの即時キャンセル</strong>:<br>
+              時間のかかる集計を止めたいときは、<br>
+              <strong>キャンセル</strong> または <kbd>⌘.</kbd> / <kbd>Ctrl+.</kbd> を押します。<br>
+              DuckDB の <code>InterruptHandle</code> で<br>
+              即座に中断できます。
+            </li>
+          </ul>
+        </section>

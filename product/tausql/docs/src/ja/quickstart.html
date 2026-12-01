@@ -1,0 +1,66 @@
+<section class="doc-section" id="quickstart" data-keywords="クイックスタート 使い方 チュートリアル ドロップ csv excel parquet sql 実行">
+          <h2>クイックスタート <a class="heading-anchor" href="#quickstart" aria-label="クイックスタートへのリンク">#</a></h2>
+          <p>ファイルの取り込みから分析・書き出しまで、<br>4 ステップですぐに始められます。</p>
+          <ol class="steps">
+            <li>
+              <h4>ファイルをドロップして取り込む</h4>
+              <p>
+                左サイドバー下部のドロップ領域へ<br>
+                ファイルをドラッグ＆ドロップします。<br>
+                CSV / TSV / Parquet / JSON /<br>
+                Excel（<code>.xlsx</code>）と <code>.gz</code> 圧縮に対応。<br>
+                Dock へのドロップやクリック選択、<br>
+                <strong>URL から取り込む</strong> も利用可能です。
+              </p>
+            </li>
+            <li>
+              <h4>プレビュー・ヘッダ・列型を確認</h4>
+              <p>
+                確認ダイアログでヘッダ有無や列数、<br>
+                推論された列型を確認します。<br>
+                Shift_JIS の CSV / TSV は<br>
+                自動で UTF-8 に変換されます。<br>
+                <strong>新規作成</strong> または <strong>既存へ追記</strong> を選び、<br>
+                <strong>インポート</strong> を押します。
+              </p>
+            </li>
+            <li>
+              <h4>SQL を入力して <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> で実行</h4>
+              <p>
+                左一覧からテーブルを選ぶか、<br>
+                エディタで SQL を記述します。<br>
+                入力補完や SQL 整形（<kbd>⇧⌥F</kbd>）も利用可能。<br>
+                セミコロン（<code>;</code>）区切りで複数文を実行すると、<br>
+                結果ごとにタブが分かれます。<br>
+                <strong>グラフ</strong>（<code>GRAPH</code>）や <strong><code>SUMMARIZE</code></strong> タブも<br>
+                すぐ開けます。
+              </p>
+            </li>
+            <li>
+              <h4>結果をコピーまたはエクスポート</h4>
+              <p>
+                結果表で行を選び、<kbd>⌘C</kbd> で TSV コピー、<br>
+                <kbd>⌘⇧C</kbd> で Markdown 表コピーが可能。<br>
+                <strong>ファイルにエクスポート</strong> から<br>
+                全行／選択行を書き出せます。<br>
+                CSV / TSV / Excel（<code>.xlsx</code>）/<br>
+                Parquet / JSON に対応しています。
+              </p>
+            </li>
+          </ol>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — 集計クエリ例</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- 取り込んだ売上データを月別に集計</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-fn">date_trunc</span>(<span class="tok-str">'month'</span>, order_date) <span class="tok-kw">AS</span> month,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> orders,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> revenue
+<span class="tok-kw">FROM</span> sales
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span> <span class="tok-kw">DESC</span>;</code></pre>
+          </div>
+        </section>

@@ -1,0 +1,26 @@
+<section class="doc-section" id="url-import" data-keywords="http https url import download remote csv tsv parquet json xlsx">
+          <h2>HTTP(S) URL Import <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#url-import" aria-label="Link to HTTP(S) URL Import">#</a></h2>
+          <p>
+            Click <strong>Import from URL</strong> below the sidebar drop zone<br>
+            to load public datasets from an <code>http://</code> or <code>https://</code> URL<br>
+            without downloading them manually first.
+          </p>
+          <ul>
+            <li>
+              Supports CSV, TSV, Parquet, JSON/NDJSON, Excel (<code>.xlsx</code>),<br>
+              and gzipped variants (<code>.csv.gz</code>, <code>.tsv.gz</code>, <code>.json.gz</code>, etc.).<br>
+              For extensionless URLs, pick an explicit format override<br>
+              (CSV / TSV / Parquet / JSON).
+            </li>
+            <li>
+              Streams via Rust's HTTP client into a sandboxed temp file<br>
+              (path-traversal protection, preserved compound extensions),<br>
+              then opens the standard <strong>Import Preview</strong> dialog.<br>
+              Temp files are cleaned up automatically after import or cancel.
+            </li>
+            <li>
+              Enforces a <strong>512 MiB</strong> cap with 30 s connect timeout,<br>
+              120 s request timeout, and immediate mid-download cancel.
+            </li>
+          </ul>
+        </section>

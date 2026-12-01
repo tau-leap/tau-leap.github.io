@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-doc-page="sql-analysis" data-docs-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Editor, .sql Files, History &amp; EXPLAIN — TauSQL Documentation</title>
+  <meta name="description" content="Write and execute DuckDB SQL with schema autocomplete, multi-statement result tabs, SQL formatting, .sql file editing, unlimited history &amp; favorites, EXPLAIN plans, and SUMMARIZE profiling.">
+  <link rel="canonical" href="https://tauleap.com/product/tausql/docs/sql-analysis/">
+  <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/sql-analysis/">
+  <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/sql-analysis/">
+  <link rel="alternate" hreflang="x-default" href="https://tauleap.com/product/tausql/docs/sql-analysis/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:url" content="https://tauleap.com/product/tausql/docs/sql-analysis/">
+  <meta property="og:title" content="SQL Editor, .sql Files, History &amp; EXPLAIN — TauSQL Documentation">
+  <meta property="og:description" content="Write and execute DuckDB SQL with schema autocomplete, multi-statement result tabs, SQL formatting, .sql file editing, unlimited history &amp; favorites, EXPLAIN plans, and SUMMARIZE profiling.">
+  <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SQL Editor, .sql Files, History &amp; EXPLAIN — TauSQL Documentation">
+  <meta name="twitter:description" content="Write and execute DuckDB SQL with schema autocomplete, multi-statement result tabs, SQL formatting, .sql file editing, unlimited history &amp; favorites, EXPLAIN plans, and SUMMARIZE profiling.">
+  <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tausql-docs-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "SQL Editor & Analysis",
+    "description": "Write and execute DuckDB SQL with schema autocomplete, multi-statement result tabs, SQL formatting, .sql file editing, unlimited history & favorites, EXPLAIN plans, and SUMMARIZE profiling.",
+    "inLanguage": "en",
+    "dateModified": "2026-12-01",
+    "url": "https://tauleap.com/product/tausql/docs/sql-analysis/",
+    "author": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "TauSQL",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows",
+      "url": "https://tauleap.com/product/tausql/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TauLeap",
+        "item": "https://tauleap.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TauSQL",
+        "item": "https://tauleap.com/product/tausql/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Documentation",
+        "item": "https://tauleap.com/product/tausql/docs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "SQL Editor & Analysis",
+        "item": "https://tauleap.com/product/tausql/docs/sql-analysis/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#docsMain">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="docsSidebar" aria-label="Open navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="24" height="24" alt="">
+          <span>TauSQL</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+      </div>
+
+      <div class="header-search-wrap">
+        <button type="button" class="search-trigger" id="searchTrigger" aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">Search documentation…</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <a class="header-nav-link" href="../../">Product</a>
+        <div class="lang-switch" role="navigation" aria-label="Language switcher">
+          <span class="is-current" aria-current="page">EN</span>
+          <a href="../ja/sql-analysis/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語</a>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="header-cta" href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation navigation">
+      <div class="sidebar-mobile-head">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="22" height="22" alt="">
+          <span>TauSQL Docs</span>
+        </a>
+        <button type="button" class="icon-btn" id="sidebarClose" aria-label="Close navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav>
+        <div class="nav-group">
+          <p class="nav-group-title">Getting Started</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../">Overview</a></li>
+            <li><a class="nav-link" href="../getting-started/">Install &amp; Quick Start</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Data Import</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../data-import/">File Import &amp; Formats</a></li>
+            <li><a class="nav-link" href="../url-cli/">URL &amp; CLI Import</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">SQL &amp; Results</p>
+          <ul class="nav-list">
+            <li><a class="nav-link is-active" href="./" aria-current="page">SQL Editor &amp; Analysis</a></li>
+            <li><a class="nav-link" href="../results-export/">Results, Charts &amp; Export</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Data Sources</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../tables-duckdb/">Tables &amp; .duckdb Files</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack, DuckLake &amp; Cloud</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Architecture &amp; Plans</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../architecture-privacy/">Privacy, Storage &amp; WAL</a></li>
+            <li><a class="nav-link" href="../plans-licensing/">Core vs Pro &amp; Trial</a></li>
+            <li><a class="nav-link" href="../shortcuts/">Keyboard Shortcuts</a></li>
+            <li><a class="nav-link" href="../troubleshooting/">Troubleshooting &amp; FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="docsMain">
+      <article class="docs-article" id="docsArticle">
+        <div class="breadcrumb">
+          <a href="../../../../">TauLeap</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../">TauSQL</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">Documentation</a>
+          <span aria-hidden="true">/</span>
+          <span>SQL Editor &amp; Analysis</span>
+          <span class="version-pill">v0.9.6 · Updated 2026-12-01</span>
+        </div>
+
+        <h1 class="docs-hero-title">SQL Editor &amp; Analysis</h1>
+        <p class="docs-page-lead">Explore the DuckDB 2.0 SQL editor, formatter, .sql file workflows, searchable history &amp; favorites, EXPLAIN plans, and SUMMARIZE column profiling.</p>
+
+<section class="doc-section" id="sql-editor" data-keywords="sql editor codemirror autocomplete multi statement cancel interrupt resize">
+          <h2>SQL Editor &amp; Execution <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-editor" aria-label="Link to SQL Editor &amp; Execution">#</a></h2>
+          <p>
+            The built-in CodeMirror SQL editor is tailored<br>
+            for interactive DuckDB analysis:
+          </p>
+          <ul>
+            <li>
+              <strong>Schema-aware autocomplete</strong>:<br>
+              Suggests table names, qualified names,<br>
+              SQL keywords (uppercased), and column names.<br>
+              Columns of the selected table appear at the top.
+            </li>
+            <li>
+              <strong>Syntax &amp; editing ergonomics</strong>:<br>
+              Line numbers, active line highlight,<br>
+              bracket matching &amp; auto-closing, and theme sync.<br>
+              Drag the bottom splitter to resize up to 70% height.
+            </li>
+            <li>
+              <strong>Multi-statement execution</strong>:<br>
+              Separate statements with semicolons (<code>;</code>).<br>
+              Press <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> or click <strong>Run</strong><br>
+              to inspect each output in its own tab<br>
+              (<code>Result 1</code>, <code>Result 2</code>, …).<br>
+              Errors highlight their tab without hiding others.
+            </li>
+            <li>
+              <strong>Instant query cancellation</strong>:<br>
+              Click <strong>Cancel</strong> or press <kbd>⌘.</kbd> / <kbd>Ctrl+.</kbd><br>
+              while a heavy query is running.<br>
+              Invokes DuckDB's <code>InterruptHandle</code><br>
+              on a background thread to stop immediately.
+            </li>
+          </ul>
+        </section>
+
+<section class="doc-section" id="sql-files" data-keywords="format sql shift alt f open save sql file utf-8 bom">
+          <h2>SQL Format &amp; <code>.sql</code> File Editing <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-files" aria-label="Link to SQL Format &amp; .sql File Editing">#</a></h2>
+          <ul>
+            <li>
+              <strong>Format SQL</strong>:<br>
+              Click <strong>Format</strong> or press <kbd>⇧⌥F</kbd> / <kbd>Shift+Alt+F</kbd><br>
+              to format with <code>sql-formatter</code> (<code>duckdb</code> dialect).<br>
+              Formats the selection if active, or the full editor<br>
+              while preserving CodeMirror undo history.<br>
+              Unparseable SQL is left untouched with a notice.
+            </li>
+            <li>
+              <strong>Open, Edit &amp; Save <code>.sql</code> Files</strong>:<br>
+              Open UTF-8 scripts via <code>File → Open SQL File…</code><br>
+              (<kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd>), dropping onto the window/Dock<br>
+              (data files take priority if mixed),<br>
+              or running <code>tausql import ./query.sql</code>.<br>
+              Save with <kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd> or <strong>Save As</strong><br>
+              with <kbd>⌘⇧S</kbd> / <kbd>Ctrl+Shift+S</kbd>.<br>
+              Prompts before discarding unsaved edits;<br>
+              warns over 1 MiB and rejects files over 16 MiB.
+            </li>
+          </ul>
+        </section>
+
+<section class="doc-section" id="sql-history" data-keywords="sql history favorites saved queries naming deleted orphan tables">
+          <h2>SQL History &amp; Favorites <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-history" aria-label="Link to SQL History &amp; Favorites">#</a></h2>
+          <p>
+            Every executed query is saved locally in<br>
+            <strong>unlimited SQL history</strong> with deduplication,<br>
+            execution counts, and timestamps.<br>
+            Click <strong>SQL history</strong> next to Run (<kbd>Esc</kbd> closes):
+          </p>
+          <ul>
+            <li>
+              <strong>Scope filters</strong>:<br>
+              View queries for the selected table,<br>
+              toggle <strong>Show other tables</strong>, or browse<br>
+              <strong>History for deleted tables</strong> (orphan history).
+            </li>
+            <li>
+              <strong>Named &amp; Favorite queries</strong>:<br>
+              Star queries to filter by <strong>Favorites only</strong>,<br>
+              and click <strong>Edit name</strong> to add a readable label<br>
+              (for example, <em>Monthly summary</em>).
+            </li>
+            <li>
+              <strong>One-click reuse</strong>:<br>
+              Click <strong>Apply to SQL</strong> to load into the editor<br>
+              or <strong>Copy</strong> to place it on your clipboard.
+            </li>
+          </ul>
+        </section>
+
+<section class="doc-section" id="explain-profile" data-keywords="explain query plan summarize column profile tab statistics null distinct min max avg std q25 q50 q75 copy row tsv">
+          <h2>Query Plan (<code>EXPLAIN</code>) &amp; Column Profile (<code>SUMMARIZE</code>) <a class="heading-anchor" href="#explain-profile" aria-label="Link to Query Plan &amp; Column Profile">#</a></h2>
+          <p>
+            When a query returns rows, three buttons appear<br>
+            in the bottom-right footer of the result panel:<br>
+            <strong><code>GRAPH</code></strong>, <strong><code>SUMMARIZE</code></strong>, and <strong><code>EXPLAIN</code></strong>.
+          </p>
+          <div class="info-grid">
+            <div class="info-card">
+              <h4><code>EXPLAIN</code> — Query Plan <span class="badge badge-core">Core</span></h4>
+              <p>Opens the DuckDB execution plan dialog<br>to inspect scans, filters, and joins,<br>with a one-click <strong>Copy</strong> button.</p>
+            </div>
+            <div class="info-card">
+              <h4><code>SUMMARIZE</code> — Column Profile <span class="badge badge-pro">Pro</span></h4>
+              <p>Opens a <strong><code>SUMMARIZE</code> tab</strong> in the result area<br>with per-column <strong>Type</strong>, <strong>Count</strong>, <strong>Null %</strong>,<br><strong>Distinct</strong>, <strong>min/max/avg/std</strong>, and quartiles.</p>
+            </div>
+          </div>
+          <ul>
+            <li>
+              <strong>Tab workflow</strong>:<br>
+              Switch between result tabs and <code>SUMMARIZE</code> tabs<br>
+              without losing state, or close with <code>✕</code>.<br>
+              Multi-statement tabs are clearly labeled<br>
+              (e.g. <code>SUMMARIZE (Result 1)</code>),<br>
+              and re-running refreshes the existing tab.
+            </li>
+            <li>
+              <strong>Row copy &amp; cancellation</strong>:<br>
+              Copy any column's stats row as TSV via its button<br>
+              or by selecting the row and pressing <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd>.<br>
+              Long profiles support <strong>Cancel</strong> and <strong>Retry</strong>.
+            </li>
+          </ul>
+          <div class="callout">
+            <div class="callout-title">Automatic caching for 10M+ row tables</div>
+            <p>
+              Tables over <strong>10,000,000 rows</strong> show cached stats<br>
+              (<code>_pw_profile_cache</code>) with a timestamp immediately<br>
+              while refreshing in the background.
+            </p>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link is-prev" href="../url-cli/">
+            <span class="pager-dir">← Previous</span>
+            <span class="pager-title">URL &amp; CLI Import</span>
+          </a>
+          <a class="pager-link is-next" href="../results-export/">
+            <span class="pager-dir">Next →</span>
+            <span class="pager-title">Results, Charts &amp; Export</span>
+          </a>
+        </nav>
+
+        <footer class="docs-footer">
+          <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
+          <div class="docs-footer-links">
+            <a href="../../">Product Page</a>
+            <a href="../ja/sql-analysis/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語ドキュメント</a>
+            <a href="../../privacy-policy.html">Privacy Policy</a>
+            <a href="../../terms-of-service.html">Terms of Service</a>
+            <a href="mailto:support@tauleap.com">support@tauleap.com</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <p class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        On this page
+      </p>
+      <ul class="toc-list" id="tocList"></ul>
+      <a class="toc-top-btn" href="#top">↑ Back to top</a>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (⌘K / /) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. Excel, Shift_JIS, Quack, GRAPH, shortcuts)…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults" role="listbox"></ul>
+      <div class="search-footer">
+        <div class="search-hints">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+          <span><kbd>↵</kbd> jump</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+        <span>TauSQL Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/docs-search-en.js" defer></script>
+  <script src="../assets/docs.js" defer></script>
+</body>
+</html>

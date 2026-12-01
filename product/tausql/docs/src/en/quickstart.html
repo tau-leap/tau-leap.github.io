@@ -1,0 +1,58 @@
+<section class="doc-section" id="quickstart" data-keywords="quick start getting started tutorial drop csv excel parquet query export">
+          <h2>Quick Start <a class="heading-anchor" href="#quickstart" aria-label="Link to Quick Start">#</a></h2>
+          <p>Go from local files to SQL results, charts, and exports in four steps:</p>
+          <ol class="steps">
+            <li>
+              <h4>Import your files</h4>
+              <p>
+                Drag and drop CSV, TSV, Parquet, JSON, or Excel (<code>.xlsx</code>) files<br>
+                (including <code>.gz</code>) into the drop zone at the bottom of the sidebar.<br>
+                You can also drop onto the Dock icon, click to browse,<br>
+                or click <strong>Import from URL</strong>.
+              </p>
+            </li>
+            <li>
+              <h4>Review preview, headers, and column types</h4>
+              <p>
+                Inspect detected headers, column counts, and inferred DuckDB types<br>
+                in the Import Preview dialog.<br>
+                Shift_JIS CSV/TSV files are converted to UTF-8 automatically.<br>
+                Pick <strong>Create new table</strong> or <strong>Append to existing table</strong>,<br>
+                then click <strong>Import</strong>.
+              </p>
+            </li>
+            <li>
+              <h4>Run SQL with <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd></h4>
+              <p>
+                Click any table in the sidebar, or write SQL with<br>
+                schema-aware autocomplete and formatting (<kbd>⇧⌥F</kbd>).<br>
+                Separate multiple statements with <code>;</code> to view each in its own tab.<br>
+                Switch to <strong>Chart</strong> (or click <strong>GRAPH</strong>), or open a <strong>SUMMARIZE</strong> tab.
+              </p>
+            </li>
+            <li>
+              <h4>Copy or export results</h4>
+              <p>
+                Press <kbd>⌘C</kbd> to copy selected rows as TSV,<br>
+                or <kbd>⌘⇧C</kbd> to copy as a GFM Markdown table.<br>
+                Click <strong>Export to file</strong> to write all or selected rows<br>
+                to CSV, TSV, Excel (<code>.xlsx</code>), Parquet, or JSON.
+              </p>
+            </li>
+          </ol>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — example analysis</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- Aggregate imported sales data by month</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-fn">date_trunc</span>(<span class="tok-str">'month'</span>, order_date) <span class="tok-kw">AS</span> month,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> orders,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> revenue
+<span class="tok-kw">FROM</span> sales
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span> <span class="tok-kw">DESC</span>;</code></pre>
+          </div>
+        </section>

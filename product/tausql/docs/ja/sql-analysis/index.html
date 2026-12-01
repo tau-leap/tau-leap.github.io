@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" data-doc-page="sql-analysis" data-docs-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL エディタ・整形・履歴・EXPLAIN・SUMMARIZE — TauSQL ドキュメント</title>
+  <meta name="description" content="スキーマ補完付き SQL エディタ、複数文のタブ表示、SQL 整形・.sql ファイル編集、無制限の SQL 履歴とお気に入り、EXPLAIN 実行計画、SUMMARIZE プロフィールを解説します。">
+  <link rel="canonical" href="https://tauleap.com/product/tausql/docs/ja/sql-analysis/">
+  <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/sql-analysis/">
+  <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/sql-analysis/">
+  <link rel="alternate" hreflang="x-default" href="https://tauleap.com/product/tausql/docs/sql-analysis/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://tauleap.com/product/tausql/docs/ja/sql-analysis/">
+  <meta property="og:title" content="SQL エディタ・整形・履歴・EXPLAIN・SUMMARIZE — TauSQL ドキュメント">
+  <meta property="og:description" content="スキーマ補完付き SQL エディタ、複数文のタブ表示、SQL 整形・.sql ファイル編集、無制限の SQL 履歴とお気に入り、EXPLAIN 実行計画、SUMMARIZE プロフィールを解説します。">
+  <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SQL エディタ・整形・履歴・EXPLAIN・SUMMARIZE — TauSQL ドキュメント">
+  <meta name="twitter:description" content="スキーマ補完付き SQL エディタ、複数文のタブ表示、SQL 整形・.sql ファイル編集、無制限の SQL 履歴とお気に入り、EXPLAIN 実行計画、SUMMARIZE プロフィールを解説します。">
+  <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <link rel="icon" href="../../../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../../assets/icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tausql-docs-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "SQL エディタ・分析",
+    "description": "スキーマ補完付き SQL エディタ、複数文のタブ表示、SQL 整形・.sql ファイル編集、無制限の SQL 履歴とお気に入り、EXPLAIN 実行計画、SUMMARIZE プロフィールを解説します。",
+    "inLanguage": "ja",
+    "dateModified": "2026-12-01",
+    "url": "https://tauleap.com/product/tausql/docs/ja/sql-analysis/",
+    "author": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "TauSQL",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows",
+      "url": "https://tauleap.com/product/tausql/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TauLeap",
+        "item": "https://tauleap.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TauSQL",
+        "item": "https://tauleap.com/product/tausql/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ドキュメント",
+        "item": "https://tauleap.com/product/tausql/docs/ja/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "SQL エディタ・分析",
+        "item": "https://tauleap.com/product/tausql/docs/ja/sql-analysis/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#docsMain">本文へ移動</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="docsSidebar" aria-label="ナビゲーションを開く">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../../assets/icon.png" width="24" height="24" alt="">
+          <span>TauSQL</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+      </div>
+
+      <div class="header-search-wrap">
+        <button type="button" class="search-trigger" id="searchTrigger" aria-label="ドキュメントを検索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">ドキュメントを検索…</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <a class="header-nav-link" href="../../../">製品ページ</a>
+        <div class="lang-switch" role="navigation" aria-label="言語切替">
+          <a href="../../sql-analysis/" hreflang="en" lang="en" data-lang-switch="en">EN</a>
+          <span class="is-current" aria-current="page">日本語</span>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="テーマを切り替え">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="header-cta" href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">ダウンロード</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docsSidebar" aria-label="ドキュメントナビゲーション">
+      <div class="sidebar-mobile-head">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../../assets/icon.png" width="22" height="22" alt="">
+          <span>TauSQL Docs</span>
+        </a>
+        <button type="button" class="icon-btn" id="sidebarClose" aria-label="ナビゲーションを閉じる">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav>
+        <div class="nav-group">
+          <p class="nav-group-title">はじめに</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../">概要</a></li>
+            <li><a class="nav-link" href="../getting-started/">インストール・クイックスタート</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">データインポート</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../data-import/">ファイル形式・インポート</a></li>
+            <li><a class="nav-link" href="../url-cli/">URL・CLI 取り込み</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">SQL・結果・書き出し</p>
+          <ul class="nav-list">
+            <li><a class="nav-link is-active" href="./" aria-current="page">SQL エディタ・分析</a></li>
+            <li><a class="nav-link" href="../results-export/">結果閲覧・グラフ・書き出し</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">テーブル・外部接続</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../tables-duckdb/">テーブル管理・外部 .duckdb</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack・DuckLake・S3 / GCS</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">設計・料金・FAQ</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../architecture-privacy/">プライバシー・保存先・WAL</a></li>
+            <li><a class="nav-link" href="../plans-licensing/">Core と Pro・10日間試用</a></li>
+            <li><a class="nav-link" href="../shortcuts/">ショートカット一覧</a></li>
+            <li><a class="nav-link" href="../troubleshooting/">トラブルシューティング・FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="docsMain">
+      <article class="docs-article" id="docsArticle">
+        <div class="breadcrumb">
+          <a href="../../../../../">TauLeap</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../../">TauSQL</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">ドキュメント</a>
+          <span aria-hidden="true">/</span>
+          <span>SQL エディタ・分析</span>
+          <span class="version-pill">v0.9.6 · 更新 2026-12-01</span>
+        </div>
+
+        <h1 class="docs-hero-title">SQL エディタ・分析</h1>
+        <p class="docs-page-lead">DuckDB 2.0 での SQL 実行・複数文タブ・整形・.sql ファイル編集、無制限の履歴とお気に入り、EXPLAIN と SUMMARIZE による分析機能を解説します。</p>
+
+<section class="doc-section" id="sql-editor" data-keywords="sql エディタ codemirror 補完 複数文 タブ キャンセル リサイズ">
+          <h2>SQL エディタとクエリ実行 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-editor" aria-label="SQL エディタとクエリ実行へのリンク">#</a></h2>
+          <p>
+            CodeMirror ベースの SQL エディタで、<br>
+            日々の集計や探索クエリを快適に書けます。
+          </p>
+          <ul>
+            <li>
+              <strong>スキーマ連動の入力補完</strong>:<br>
+              テーブル名・修飾名・SQL キーワード（大文字）・<br>
+              カラム名を自動補完します。<br>
+              選択中テーブルのカラムは<br>
+              トップレベル候補として優先提示されます。
+            </li>
+            <li>
+              <strong>見やすさと操作性</strong>:<br>
+              行番号・アクティブ行ハイライト・<br>
+              括弧の自動補完＆対応表示に対応。<br>
+              ライト／ダーク（<code>oneDark</code>）とも連動します。<br>
+              エディタ下部のハンドルをドラッグし、<br>
+              高さを画面の最大 70% まで調整できます。
+            </li>
+            <li>
+              <strong>複数文の連続実行</strong>:<br>
+              セミコロン（<code>;</code>）区切りで複数クエリを記述し、<br>
+              <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> または <strong>実行</strong> を押します。<br>
+              各文の結果が個別のタブ<br>
+              （<code>結果1</code>・<code>結果2</code>…）に表示されます。
+            </li>
+            <li>
+              <strong>実行中クエリの即時キャンセル</strong>:<br>
+              時間のかかる集計を止めたいときは、<br>
+              <strong>キャンセル</strong> または <kbd>⌘.</kbd> / <kbd>Ctrl+.</kbd> を押します。<br>
+              DuckDB の <code>InterruptHandle</code> で<br>
+              即座に中断できます。
+            </li>
+          </ul>
+        </section>
+
+<section class="doc-section" id="sql-files" data-keywords="sql 整形 format shift alt f sqlファイル 開く 保存 utf-8">
+          <h2>SQL 整形＆<code>.sql</code> ファイルの読み書き <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-files" aria-label="SQL 整形＆.sql ファイルの読み書きへのリンク">#</a></h2>
+          <ul>
+            <li>
+              <strong>SQL 整形</strong>:<br>
+              <strong>整形</strong> ボタンまたは <kbd>⇧⌥F</kbd>（macOS）/<br>
+              <kbd>Shift+Alt+F</kbd>（Windows）で実行します。<br>
+              <code>sql-formatter</code>（<code>duckdb</code> 方言・大文字）で<br>
+              自動整形します。<br>
+              選択中は選択範囲のみ、未選択時は全体を整形。<br>
+              アンドゥ（元に戻す）にも対応しています。
+            </li>
+            <li>
+              <strong><code>.sql</code> ファイルを開く・編集・保存</strong>:<br>
+              <code>ファイル → SQL ファイルを開く…</code><br>
+              （<kbd>⌘O</kbd> / <kbd>Ctrl+O</kbd>）から開けます。<br>
+              ウィンドウや Dock へのドロップ<br>
+              （データ混在時は取り込みを優先）、<br>
+              CLI（<code>tausql import ./query.sql</code>）でも<br>
+              読み込めます。<br>
+              <strong>保存</strong>（<kbd>⌘S</kbd> / <kbd>Ctrl+S</kbd>）や<br>
+              <strong>名前を付けて保存</strong>（<kbd>⌘⇧S</kbd> / <kbd>Ctrl+Shift+S</kbd>）に対応。<br>
+              UTF-8（BOM 可）に対応し、<br>
+              1 MiB 超で警告・16 MiB 超は拒否します。<br>
+              未保存変更がある場合は上書き確認を表示します。
+            </li>
+          </ul>
+        </section>
+
+<section class="doc-section" id="sql-history" data-keywords="sql 履歴 お気に入り 名前付け 保存クエリ 削除済みテーブル">
+          <h2>SQL 履歴・お気に入り・名前付け <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-history" aria-label="SQL 履歴・お気に入り・名前付けへのリンク">#</a></h2>
+          <p>
+            実行した SQL はすべてローカルに<br>
+            <strong>件数無制限</strong> で記録されます。<br>
+            空白正規化で重複統合し、<br>
+            実行回数・最終実行日時も保持。<br>
+            実行ボタン左の <strong>SQL 履歴</strong> から開けます<br>
+            （<kbd>Esc</kbd> で閉じます）。
+          </p>
+          <ul>
+            <li>
+              <strong>テーブル別の絞り込み</strong>:<br>
+              現在のテーブルに関連する履歴や、<br>
+              <strong>他テーブルも表示</strong> に対応しています。<br>
+              参照テーブルがすべて削除された<br>
+              <strong>削除済みテーブルの履歴</strong> も参照できます。
+            </li>
+            <li>
+              <strong>お気に入り＆名前付け</strong>:<br>
+              よく使うクエリにお気に入りを付けて、<br>
+              <strong>お気に入りのみ</strong> で絞り込めます。<br>
+              <strong>名前を編集</strong> で分かりやすい名前<br>
+              （例: <em>月次集計</em>）も付けられます。
+            </li>
+            <li>
+              <strong>ワンクリック再利用</strong>:<br>
+              <strong>SQL に反映</strong> でエディタへ戻すか、<br>
+              <strong>コピー</strong> でクリップボードに取得できます。
+            </li>
+          </ul>
+        </section>
+
+<section class="doc-section" id="explain-profile" data-keywords="explain 実行計画 summarize カラムプロフィール タブ 統計 null率 distinct min max avg std q25 q50 q75 行コピー tsv">
+          <h2>実行計画（<code>EXPLAIN</code>）＆カラムプロフィール（<code>SUMMARIZE</code>） <a class="heading-anchor" href="#explain-profile" aria-label="実行計画＆カラムプロフィールへのリンク">#</a></h2>
+          <p>
+            クエリが行を返すと、結果エリア右下のフッターに<br>
+            <strong><code>GRAPH</code></strong>・<strong><code>SUMMARIZE</code></strong>・<strong><code>EXPLAIN</code></strong> の<br>
+            3 つの固定ボタンが表示されます。
+          </p>
+          <div class="info-grid">
+            <div class="info-card">
+              <h4><code>EXPLAIN</code> — 実行計画 <span class="badge badge-core">Core</span></h4>
+              <p>DuckDB の実行計画を表示し、<br>フィルタ・結合・スキャンを確認可能。<br>ワンクリックコピーにも対応。</p>
+            </div>
+            <div class="info-card">
+              <h4><code>SUMMARIZE</code> — カラムプロフィール <span class="badge badge-pro">Pro</span></h4>
+              <p>結果領域に <strong><code>SUMMARIZE</code> タブ</strong> を開きます。<br>列ごとの <strong>型・件数・null率・distinct</strong>、<br><strong>min・max・avg・std・四分位数</strong> を集計。</p>
+            </div>
+          </div>
+          <ul>
+            <li>
+              <strong>タブでの快適な行き来</strong>:<br>
+              結果タブと <code>SUMMARIZE</code> タブを<br>
+              状態を保ったまま往復でき、<br>
+              不要になったタブは <code>✕</code> で閉じられます。<br>
+              複数文では <code>SUMMARIZE (結果1)</code> や<br>
+              <code>SUMMARIZE (&lt;テーブル名&gt;)</code> で区別されます。<br>
+              同一対象を再実行すると既存タブを再集計します。
+            </li>
+            <li>
+              <strong>行単位 TSV コピー＆中断・再実行</strong>:<br>
+              各行のコピーボタンや<br>
+              行選択＋<kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> で TSV コピー可能。<br>
+              集計中の <strong>キャンセル</strong> と <strong>再実行</strong> にも対応。
+            </li>
+          </ul>
+          <div class="callout">
+            <div class="callout-title">1,000 万行超テーブルの自動キャッシュ</div>
+            <p>
+              <strong>10,000,000 行</strong> を超えるテーブルでは、<br>
+              ローカルキャッシュ（<code>_pw_profile_cache</code>）を<br>
+              取得日時付きで先行表示します。<br>
+              裏側でバックグラウンド再集計し、最新値へ更新します。
+            </p>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="ページ移動">
+          <a class="pager-link is-prev" href="../url-cli/">
+            <span class="pager-dir">← 前のページ</span>
+            <span class="pager-title">URL・CLI 取り込み</span>
+          </a>
+          <a class="pager-link is-next" href="../results-export/">
+            <span class="pager-dir">次のページ →</span>
+            <span class="pager-title">結果閲覧・グラフ・書き出し</span>
+          </a>
+        </nav>
+
+        <footer class="docs-footer">
+          <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
+          <div class="docs-footer-links">
+            <a href="../../../">製品ページ</a>
+            <a href="../../sql-analysis/" hreflang="en" lang="en" data-lang-switch="en">English Docs</a>
+            <a href="../../../privacy-policy.html">プライバシーポリシー</a>
+            <a href="../../../terms-of-service.html">利用規約</a>
+            <a href="mailto:support@tauleap.com">support@tauleap.com</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="このページの内容">
+      <p class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        このページの内容
+      </p>
+      <ul class="toc-list" id="tocList"></ul>
+      <a class="toc-top-btn" href="#top">↑ ページの先頭へ</a>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (⌘K / /) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="ドキュメントを検索" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: Excel, Shift_JIS, Quack, GRAPH, ショートカット）…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults" role="listbox"></ul>
+      <div class="search-footer">
+        <div class="search-hints">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> 移動</span>
+          <span><kbd>↵</kbd> 決定</span>
+          <span><kbd>Esc</kbd> 閉じる</span>
+        </div>
+        <span>TauSQL Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/docs-search-ja.js" defer></script>
+  <script src="../../assets/docs.js" defer></script>
+</body>
+</html>

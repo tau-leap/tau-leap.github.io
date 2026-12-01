@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" data-doc-page="shortcuts" data-docs-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>キーボードショートカット一覧 — TauSQL ドキュメント</title>
+  <meta name="description" content="macOS / Windows で使える TauSQL のキーボードショートカット一覧。SQL 実行・キャンセル・整形、.sql ファイル操作、結果グリッドのコピー操作をまとめています。">
+  <link rel="canonical" href="https://tauleap.com/product/tausql/docs/ja/shortcuts/">
+  <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/shortcuts/">
+  <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/shortcuts/">
+  <link rel="alternate" hreflang="x-default" href="https://tauleap.com/product/tausql/docs/shortcuts/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://tauleap.com/product/tausql/docs/ja/shortcuts/">
+  <meta property="og:title" content="キーボードショートカット一覧 — TauSQL ドキュメント">
+  <meta property="og:description" content="macOS / Windows で使える TauSQL のキーボードショートカット一覧。SQL 実行・キャンセル・整形、.sql ファイル操作、結果グリッドのコピー操作をまとめています。">
+  <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="キーボードショートカット一覧 — TauSQL ドキュメント">
+  <meta name="twitter:description" content="macOS / Windows で使える TauSQL のキーボードショートカット一覧。SQL 実行・キャンセル・整形、.sql ファイル操作、結果グリッドのコピー操作をまとめています。">
+  <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <link rel="icon" href="../../../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../../assets/icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tausql-docs-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "キーボードショートカット一覧",
+    "description": "macOS / Windows で使える TauSQL のキーボードショートカット一覧。SQL 実行・キャンセル・整形、.sql ファイル操作、結果グリッドのコピー操作をまとめています。",
+    "inLanguage": "ja",
+    "dateModified": "2026-12-01",
+    "url": "https://tauleap.com/product/tausql/docs/ja/shortcuts/",
+    "author": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "TauSQL",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows",
+      "url": "https://tauleap.com/product/tausql/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TauLeap",
+        "item": "https://tauleap.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TauSQL",
+        "item": "https://tauleap.com/product/tausql/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ドキュメント",
+        "item": "https://tauleap.com/product/tausql/docs/ja/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "ショートカット一覧",
+        "item": "https://tauleap.com/product/tausql/docs/ja/shortcuts/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#docsMain">本文へ移動</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="docsSidebar" aria-label="ナビゲーションを開く">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../../assets/icon.png" width="24" height="24" alt="">
+          <span>TauSQL</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+      </div>
+
+      <div class="header-search-wrap">
+        <button type="button" class="search-trigger" id="searchTrigger" aria-label="ドキュメントを検索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">ドキュメントを検索…</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <a class="header-nav-link" href="../../../">製品ページ</a>
+        <div class="lang-switch" role="navigation" aria-label="言語切替">
+          <a href="../../shortcuts/" hreflang="en" lang="en" data-lang-switch="en">EN</a>
+          <span class="is-current" aria-current="page">日本語</span>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="テーマを切り替え">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="header-cta" href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">ダウンロード</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docsSidebar" aria-label="ドキュメントナビゲーション">
+      <div class="sidebar-mobile-head">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../../assets/icon.png" width="22" height="22" alt="">
+          <span>TauSQL Docs</span>
+        </a>
+        <button type="button" class="icon-btn" id="sidebarClose" aria-label="ナビゲーションを閉じる">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav>
+        <div class="nav-group">
+          <p class="nav-group-title">はじめに</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../">概要</a></li>
+            <li><a class="nav-link" href="../getting-started/">インストール・クイックスタート</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">データインポート</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../data-import/">ファイル形式・インポート</a></li>
+            <li><a class="nav-link" href="../url-cli/">URL・CLI 取り込み</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">SQL・結果・書き出し</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../sql-analysis/">SQL エディタ・分析</a></li>
+            <li><a class="nav-link" href="../results-export/">結果閲覧・グラフ・書き出し</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">テーブル・外部接続</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../tables-duckdb/">テーブル管理・外部 .duckdb</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack・DuckLake・S3 / GCS</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">設計・料金・FAQ</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../architecture-privacy/">プライバシー・保存先・WAL</a></li>
+            <li><a class="nav-link" href="../plans-licensing/">Core と Pro・10日間試用</a></li>
+            <li><a class="nav-link is-active" href="./" aria-current="page">ショートカット一覧</a></li>
+            <li><a class="nav-link" href="../troubleshooting/">トラブルシューティング・FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="docsMain">
+      <article class="docs-article" id="docsArticle">
+        <div class="breadcrumb">
+          <a href="../../../../../">TauLeap</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../../">TauSQL</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">ドキュメント</a>
+          <span aria-hidden="true">/</span>
+          <span>ショートカット一覧</span>
+          <span class="version-pill">v0.9.6 · 更新 2026-12-01</span>
+        </div>
+
+<section class="doc-section is-single-page" id="shortcuts" data-keywords="ショートカット キーバインド 操作一覧 cmd ctrl mac windows">
+          <h1>キーボードショートカット一覧 <a class="heading-anchor" href="#shortcuts" aria-label="キーボードショートカット一覧へのリンク">#</a></h1>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>操作</th>
+                  <th>macOS</th>
+                  <th>Windows</th>
+                  <th>対象</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SQL を実行</strong></td>
+                  <td><kbd>⌘</kbd> <kbd>R</kbd></td>
+                  <td><kbd>Ctrl</kbd>+<kbd>R</kbd></td>
+                  <td>SQL エディタ / 全体</td>
+                </tr>
+                <tr>
+                  <td><strong>実行中のクエリをキャンセル</strong></td>
+                  <td><kbd>⌘</kbd> <kbd>.</kbd></td>
+                  <td><kbd>Ctrl</kbd>+<kbd>.</kbd></td>
+                  <td>クエリ実行中</td>
+                </tr>
+                <tr>
+                  <td><strong>SQL を整形</strong></td>
+                  <td><kbd>⇧</kbd> <kbd>⌥</kbd> <kbd>F</kbd></td>
+                  <td><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td>
+                  <td>SQL エディタ</td>
+                </tr>
+                <tr>
+                  <td><strong><code>.sql</code> を開く / 保存 / 別名保存</strong></td>
+                  <td><kbd>⌘O</kbd> / <kbd>⌘S</kbd> / <kbd>⌘⇧S</kbd></td>
+                  <td><kbd>Ctrl+O</kbd> / <kbd>Ctrl+S</kbd> / <kbd>Ctrl+Shift+S</kbd></td>
+                  <td>ファイルメニュー / エディタ</td>
+                </tr>
+                <tr>
+                  <td><strong>設定を開く</strong></td>
+                  <td><kbd>⌘</kbd> <kbd>,</kbd></td>
+                  <td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+                  <td>全体（アプリメニュー）</td>
+                </tr>
+                <tr>
+                  <td><strong>選択行（TSV）またはセルをコピー</strong></td>
+                  <td><kbd>⌘</kbd> <kbd>C</kbd></td>
+                  <td><kbd>Ctrl</kbd>+<kbd>C</kbd></td>
+                  <td>結果グリッド / <code>SUMMARIZE</code> タブ</td>
+                </tr>
+                <tr>
+                  <td><strong>GFM Markdown 表としてコピー</strong></td>
+                  <td><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>C</kbd></td>
+                  <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td>
+                  <td>結果グリッド</td>
+                </tr>
+                <tr>
+                  <td><strong>表示行をすべて選択</strong></td>
+                  <td><kbd>⌘</kbd> <kbd>A</kbd></td>
+                  <td><kbd>Ctrl</kbd>+<kbd>A</kbd></td>
+                  <td>結果グリッド</td>
+                </tr>
+                <tr>
+                  <td><strong>行選択の移動・範囲拡張</strong></td>
+                  <td><kbd>↑</kbd> / <kbd>↓</kbd>（+ <kbd>⇧</kbd>）</td>
+                  <td><kbd>↑</kbd> / <kbd>↓</kbd>（+ <kbd>Shift</kbd>）</td>
+                  <td>結果グリッド</td>
+                </tr>
+                <tr>
+                  <td><strong>オーバーレイ・ダイアログを閉じる</strong></td>
+                  <td><kbd>Esc</kbd></td>
+                  <td><kbd>Esc</kbd></td>
+                  <td>設定・履歴・各ダイアログ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="ページ移動">
+          <a class="pager-link is-prev" href="../plans-licensing/">
+            <span class="pager-dir">← 前のページ</span>
+            <span class="pager-title">Core と Pro・10日間試用</span>
+          </a>
+          <a class="pager-link is-next" href="../troubleshooting/">
+            <span class="pager-dir">次のページ →</span>
+            <span class="pager-title">トラブルシューティング・FAQ</span>
+          </a>
+        </nav>
+
+        <footer class="docs-footer">
+          <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
+          <div class="docs-footer-links">
+            <a href="../../../">製品ページ</a>
+            <a href="../../shortcuts/" hreflang="en" lang="en" data-lang-switch="en">English Docs</a>
+            <a href="../../../privacy-policy.html">プライバシーポリシー</a>
+            <a href="../../../terms-of-service.html">利用規約</a>
+            <a href="mailto:support@tauleap.com">support@tauleap.com</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="このページの内容">
+      <p class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        このページの内容
+      </p>
+      <ul class="toc-list" id="tocList"></ul>
+      <a class="toc-top-btn" href="#top">↑ ページの先頭へ</a>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (⌘K / /) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="ドキュメントを検索" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: Excel, Shift_JIS, Quack, GRAPH, ショートカット）…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults" role="listbox"></ul>
+      <div class="search-footer">
+        <div class="search-hints">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> 移動</span>
+          <span><kbd>↵</kbd> 決定</span>
+          <span><kbd>Esc</kbd> 閉じる</span>
+        </div>
+        <span>TauSQL Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/docs-search-ja.js" defer></script>
+  <script src="../../assets/docs.js" defer></script>
+</body>
+</html>

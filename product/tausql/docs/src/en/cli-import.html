@@ -1,0 +1,107 @@
+<section class="doc-section" id="cli-import" data-keywords="cli command line tausql import wildcard glob sql launch exit code import-history.jsonl xlsx">
+          <h2>CLI Import &amp; <code>.sql</code> Launch (<code>tausql import</code>) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#cli-import" aria-label="Link to CLI Import &amp; .sql Launch">#</a></h2>
+          <p>
+            Automate local file ingestion from scripts or cron jobs—<br>
+            or open a <code>.sql</code> file in the GUI editor—via <code>tausql import</code>.<br>
+            Runs the exact same Rust import pipeline in a standalone process<br>
+            (Shift_JIS auto-convert, Excel <code>.xlsx</code>, <code>.gz</code>) with standard exit codes.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — CLI import &amp; .sql launch examples</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt"># Auto-infer table name from the file name (same rule as GUI preview)</span>
+tausql import ./sales.csv
+tausql import ./report.xlsx
+
+<span class="tok-cmt"># Specify an explicit table name</span>
+tausql import ./sales.csv --table monthly_sales
+tausql import ./sales.csv -t monthly_sales
+
+<span class="tok-cmt"># Append to an existing table (creates it if it does not exist)</span>
+tausql import ./more.csv -t monthly_sales --append
+
+<span class="tok-cmt"># Headerless CSV/TSV or allow adding newly discovered columns on append</span>
+tausql import ./raw.csv -t raw_logs --no-header
+tausql import ./more.csv -t monthly_sales --append --allow-add-columns
+
+<span class="tok-cmt"># Quoted wildcard (must be quoted so TauSQL expands it in sorted order)</span>
+tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts
+
+<span class="tok-cmt"># Open a .sql file in the GUI editor (reuses existing window if running; exits 0)</span>
+tausql import ./query.sql</code></pre>
+          </div>
+
+          <h3 id="cli-flags">Flags, <code>.sql</code> Handoff &amp; Exit Codes <a class="heading-anchor" href="#cli-flags" aria-label="Link to Flags, .sql Handoff &amp; Exit Codes">#</a></h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Flag / Code</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>&lt;file&gt;</code></td>
+                  <td>Single local file path, quoted glob (<code>*</code>, <code>?</code>, <code>[...]</code>),<br>or a single <code>.sql</code> path.<br>Multiple positional args fail with exit code <code>2</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>-t, --table &lt;name&gt;</code></td>
+                  <td>Target table name.<br>Default mode errors if the table already exists.<br>Ignored when opening a <code>.sql</code> file.</td>
+                </tr>
+                <tr>
+                  <td><code>-a, --append</code></td>
+                  <td>Appends if the table exists, or creates a new one.</td>
+                </tr>
+                <tr>
+                  <td><code>--no-header</code></td>
+                  <td>Treats CSV/TSV files as headerless<br>(default assumes headers).</td>
+                </tr>
+                <tr>
+                  <td><code>--allow-add-columns</code></td>
+                  <td>Adds new columns found on append<br>via <code>ADD COLUMN</code>.</td>
+                </tr>
+                <tr>
+                  <td>Single <code>.sql</code> path</td>
+                  <td>Does <em>not</em> import into a table.<br>Hands the file to the GUI editor<br>(focusing a running window or launching GUI)<br>and exits <code>0</code> immediately.<br>Globs matching any <code>.sql</code> file exit with <code>2</code>.</td>
+                </tr>
+                <tr>
+                  <td>Exit <code>0</code> / <code>1</code> / <code>2</code> / <code>3</code></td>
+                  <td>
+                    <code>0</code>: all succeeded (or <code>.sql</code> opened)<br>
+                    <code>1</code>: error (no glob match, DB locked, all failed)<br>
+                    <code>2</code>: invalid arguments<br>
+                    <code>3</code>: partial success<br>(some failed or skipped by Core 10-file limit)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">Tip: Querying JSONL import logs with DuckDB</div>
+            <p>
+              To avoid lock contention during data imports,<br>
+              close the TauSQL window before running <code>tausql import</code><br>
+              (for <code>.sql</code> files, an open window is reused automatically).<br>
+              Every CLI and GUI import appends a JSON record<br>
+              to <code>import-history.jsonl</code> in your app data directory,<br>
+              which you can query directly inside TauSQL:
+            </p>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — inspect import-history.jsonl</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-kw">SELECT</span> executed_at, source, table_name, mode, status, rows_imported
+<span class="tok-kw">FROM</span> <span class="tok-fn">read_json</span>(
+  <span class="tok-str">'~/Library/Application Support/com.tauleap.tausql/import-history.jsonl'</span>,
+  format = <span class="tok-str">'newline_delimited'</span>
+)
+<span class="tok-kw">ORDER BY</span> executed_at <span class="tok-kw">DESC</span>;</code></pre>
+          </div>
+        </section>

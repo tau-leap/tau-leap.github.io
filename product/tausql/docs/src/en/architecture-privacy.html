@@ -1,0 +1,67 @@
+<section class="doc-section" id="architecture-privacy" data-keywords="privacy storage path main.duckdb wal recovery wal.broken keychain local">
+          <h2>Local-First Architecture, Privacy &amp; WAL Recovery <a class="heading-anchor" href="#architecture-privacy" aria-label="Link to Local-First Architecture, Privacy &amp; WAL Recovery">#</a></h2>
+          <h3 id="storage-paths">Where Your Data Lives <a class="heading-anchor" href="#storage-paths" aria-label="Link to Where Your Data Lives">#</a></h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>File / Store</th>
+                  <th>macOS Path</th>
+                  <th>Windows Path</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Main DuckDB database</strong></td>
+                  <td><code>~/Library/Application Support/com.tauleap.tausql/main.duckdb</code></td>
+                  <td><code>%APPDATA%\com.tauleap.tausql\main.duckdb</code></td>
+                </tr>
+                <tr>
+                  <td><strong>App settings</strong></td>
+                  <td><code>~/Library/Application Support/com.tauleap.tausql/settings.json</code></td>
+                  <td><code>%APPDATA%\com.tauleap.tausql\settings.json</code></td>
+                </tr>
+                <tr>
+                  <td><strong>CLI/GUI import log</strong></td>
+                  <td><code>~/Library/Application Support/com.tauleap.tausql/import-history.jsonl</code></td>
+                  <td><code>%APPDATA%\com.tauleap.tausql\import-history.jsonl</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Cloud storage non-secret config</strong></td>
+                  <td><code>~/Library/Application Support/com.tauleap.tausql/cloud_storage.json</code></td>
+                  <td><code>%APPDATA%\com.tauleap.tausql\cloud_storage.json</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Tokens, S3/GCS secrets &amp; License keys</strong></td>
+                  <td>macOS Keychain (<code>com.tauleap.tausql</code>)</td>
+                  <td>Windows Credential Manager (<code>com.tauleap.tausql</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            TauSQL stores internal metadata in <code>main.duckdb</code><br>
+            as hidden tables prefixed with <code>_pw_</code>:<br>
+            <code>_pw_import_log</code>, <code>_pw_sql_history</code>,<br>
+            <code>_pw_sql_history_tables</code>, <code>_pw_table_order</code>,<br>
+            <code>_pw_profile_cache</code>, <code>_pw_quack_connections</code>,<br>
+            and <code>_pw_file_connections</code>.<br>
+            These system tables are hidden from your sidebar list.
+          </p>
+
+          <h3 id="wal-recovery">Automatic WAL Recovery <a class="heading-anchor" href="#wal-recovery" aria-label="Link to Automatic WAL Recovery">#</a></h3>
+          <p>
+            If a power loss or crash corrupts DuckDB's write-ahead log<br>
+            (<code>main.duckdb.wal</code>), DuckDB normally fails to start.<br>
+            TauSQL distinguishes WAL replay errors from lock conflicts,<br>
+            renames the damaged log to <code>main.duckdb.wal.broken</code>,<br>
+            and reopens <code>main.duckdb</code> automatically.
+          </p>
+
+          <h3 id="privacy-boundaries">Network &amp; Privacy Guarantees <a class="heading-anchor" href="#privacy-boundaries" aria-label="Link to Network &amp; Privacy Guarantees">#</a></h3>
+          <ul>
+            <li>Your files, tables, queries, and results <strong>never leave your machine</strong><br>unless you connect to remote Quack, DuckLake, or S3 / GCS.</li>
+            <li>Zero behavioral telemetry, crash auto-uploads, or accounts.</li>
+            <li>See the full <a href="../privacy-policy.html">Privacy Policy</a> and <a href="../terms-of-service.html">Terms of Service</a>.</li>
+          </ul>
+        </section>

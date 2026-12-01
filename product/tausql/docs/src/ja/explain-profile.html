@@ -1,0 +1,44 @@
+<section class="doc-section" id="explain-profile" data-keywords="explain 実行計画 summarize カラムプロフィール タブ 統計 null率 distinct min max avg std q25 q50 q75 行コピー tsv">
+          <h2>実行計画（<code>EXPLAIN</code>）＆カラムプロフィール（<code>SUMMARIZE</code>） <a class="heading-anchor" href="#explain-profile" aria-label="実行計画＆カラムプロフィールへのリンク">#</a></h2>
+          <p>
+            クエリが行を返すと、結果エリア右下のフッターに<br>
+            <strong><code>GRAPH</code></strong>・<strong><code>SUMMARIZE</code></strong>・<strong><code>EXPLAIN</code></strong> の<br>
+            3 つの固定ボタンが表示されます。
+          </p>
+          <div class="info-grid">
+            <div class="info-card">
+              <h4><code>EXPLAIN</code> — 実行計画 <span class="badge badge-core">Core</span></h4>
+              <p>DuckDB の実行計画を表示し、<br>フィルタ・結合・スキャンを確認可能。<br>ワンクリックコピーにも対応。</p>
+            </div>
+            <div class="info-card">
+              <h4><code>SUMMARIZE</code> — カラムプロフィール <span class="badge badge-pro">Pro</span></h4>
+              <p>結果領域に <strong><code>SUMMARIZE</code> タブ</strong> を開きます。<br>列ごとの <strong>型・件数・null率・distinct</strong>、<br><strong>min・max・avg・std・四分位数</strong> を集計。</p>
+            </div>
+          </div>
+          <ul>
+            <li>
+              <strong>タブでの快適な行き来</strong>:<br>
+              結果タブと <code>SUMMARIZE</code> タブを<br>
+              状態を保ったまま往復でき、<br>
+              不要になったタブは <code>✕</code> で閉じられます。<br>
+              複数文では <code>SUMMARIZE (結果1)</code> や<br>
+              <code>SUMMARIZE (&lt;テーブル名&gt;)</code> で区別されます。<br>
+              同一対象を再実行すると既存タブを再集計します。
+            </li>
+            <li>
+              <strong>行単位 TSV コピー＆中断・再実行</strong>:<br>
+              各行のコピーボタンや<br>
+              行選択＋<kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> で TSV コピー可能。<br>
+              集計中の <strong>キャンセル</strong> と <strong>再実行</strong> にも対応。
+            </li>
+          </ul>
+          <div class="callout">
+            <div class="callout-title">1,000 万行超テーブルの自動キャッシュ</div>
+            <p>
+              <strong>10,000,000 行</strong> を超えるテーブルでは、<br>
+              ローカルキャッシュ（<code>_pw_profile_cache</code>）を<br>
+              取得日時付きで先行表示します。<br>
+              裏側でバックグラウンド再集計し、最新値へ更新します。
+            </p>
+          </div>
+        </section>

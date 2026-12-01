@@ -1,0 +1,51 @@
+<section class="doc-section" id="quack-remote" data-keywords="quack ducklake remote duckdb 2.0 attach token keychain disable_ssl">
+          <h2>Remote Quack &amp; DuckLake Connections <a class="heading-anchor" href="#quack-remote" aria-label="Link to Remote Quack &amp; DuckLake Connections">#</a></h2>
+          <p>
+            TauSQL integrates DuckDB 2.0's <code>quack</code> extension<br>
+            (<code>INSTALL quack; LOAD quack;</code>) to connect directly<br>
+            to remote Quack servers and DuckLake catalogs<br>
+            (top of the <a href="#architecture-overview">Architecture Overview</a> diagram).
+          </p>
+          <ol class="steps">
+            <li>
+              <h4>Add a Quack connection</h4>
+              <p>
+                Click <strong>+ Add</strong> under <strong>Remote (Quack)</strong> in the sidebar.<br>
+                Core allows <strong>1</strong> Quack connection;<br>
+                Pro supports <strong>multiple</strong> connections (<code>pro.multi_quack</code>).
+              </p>
+            </li>
+            <li>
+              <h4>Enter URI, Token, and options</h4>
+              <p>
+                Provide a <code>quack:</code> URI, auth token,<br>
+                and an optional display name (e.g. <em>Production</em>).<br>
+                Enable <code>DISABLE_SSL</code> only for non-TLS HTTP endpoints.<br>
+                Enable <strong>DuckLake</strong> mode to list multi-schema catalogs<br>
+                (nested tables are queried server-side).
+              </p>
+            </li>
+            <li>
+              <h4>Query &amp; manage credentials safely</h4>
+              <p>
+                Tokens live exclusively in your OS credential store<br>
+                (macOS Keychain / Windows Credential Manager,<br>
+                under <code>com.tauleap.tausql</code>) via <code>CREATE SECRET</code>—<br>
+                never saved in plaintext inside DuckDB.<br>
+                Use <strong>Re-enter token</strong> to rotate tokens,<br>
+                or remove a connection without touching remote data.
+              </p>
+            </li>
+          </ol>
+          <div class="callout">
+            <div class="callout-title">Note on Quack server-side function DEFAULTs</div>
+            <p>
+              A known DuckDB Quack limitation can raise<br>
+              <code>Binder Error: Catalog "&lt;alias&gt;" does not exist!</code><br>
+              if server tables use function-based <code>DEFAULT</code>s<br>
+              (such as <code>CURRENT_TIMESTAMP</code> or <code>nextval</code>).<br>
+              TauSQL pinpoints the offending column(s)<br>
+              and cleans up any legacy <code>_pw_*</code> tables automatically.
+            </p>
+          </div>
+        </section>

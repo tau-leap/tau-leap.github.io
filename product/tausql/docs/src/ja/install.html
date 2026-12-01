@@ -1,0 +1,61 @@
+<section class="doc-section" id="install" data-keywords="macos windows apple silicon dmg nsis msi gatekeeper 更新 インストール">
+          <h2>対応 OS・インストール・初回起動 <a class="heading-anchor" href="#install" aria-label="対応 OS・インストールへのリンク">#</a></h2>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>OS</th>
+                  <th>配布形式・アーキテクチャ</th>
+                  <th>補足</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>macOS</strong></td>
+                  <td>Apple Silicon（<code>aarch64-apple-darwin</code>）<br>署名・公証済み <code>TauSQL-v{version}.dmg</code></td>
+                  <td>Developer ID 署名・Apple 公証済みで<br>Gatekeeper を通過します。<br><code>latest.json</code> の自動更新や、<br>Finder / Dock 関連付けに対応。</td>
+                </tr>
+                <tr>
+                  <td><strong>Windows</strong> <span class="badge badge-upcoming">次期版</span></td>
+                  <td>Windows x64（<code>x86_64</code>）<br>NSIS <code>.exe</code> / MSI <code>.msi</code></td>
+                  <td>Static VC Runtime 同梱。<br>macOS / Windows の自動リリースを<br>GitHub Actions（PR #23）で整備中。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="install-macos">macOS でのインストール手順 <a class="heading-anchor" href="#install-macos" aria-label="macOS でのインストール手順へのリンク">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>最新の DMG をダウンロード</h4>
+              <p><a href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> から、<br>最新の <code>TauSQL-v{version}.dmg</code> を<br>ダウンロードします。</p>
+            </li>
+            <li>
+              <h4>Applications へコピー</h4>
+              <p>DMG を開き、<strong>TauSQL.app</strong> を<br><code>/Applications</code> フォルダへドラッグします。</p>
+            </li>
+            <li>
+              <h4>初回起動</h4>
+              <p>Applications または Spotlight から起動します。<br>初回起動で <strong>10 日間の全機能トライアル</strong>が開始。<br>ログインやカード登録は不要です。</p>
+            </li>
+          </ol>
+
+          <h3 id="in-app-updates">アプリ内アップデート <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#in-app-updates" aria-label="アプリ内アップデートへのリンク">#</a></h3>
+          <p>
+            初回を DMG からインストールすれば、<br>
+            以降は Tauri updater で自動更新できます。<br>
+            参照先フィード:<br>
+            <code>https://github.com/tau-leap/tausql/releases/latest/download/latest.json</code>
+          </p>
+          <ul>
+            <li><strong>macOS メニューバー</strong>: <code>TauSQL → 更新を確認…</code></li>
+            <li><strong>Windows メニューバー</strong>: <code>Help → 更新を確認…</code></li>
+            <li><strong>設定画面</strong>: <code>設定 → About → 更新を確認</code></li>
+          </ul>
+          <p>
+            新バージョンがある場合は、<br>
+            次の 3 つから選択できます。<br>
+            <strong>インストール</strong>（ダウンロード後、再起動で適用）<br>
+            <strong>このバージョンはスキップ</strong> / <strong>あとで</strong>
+          </p>
+        </section>

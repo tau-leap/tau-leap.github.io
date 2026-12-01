@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-doc-page="plans-licensing" data-docs-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Core vs Pro, 10-Day Trial &amp; Licensing — TauSQL Documentation</title>
+  <meta name="description" content="Compare TauSQL Core (free forever) and Pro (Monthly, Yearly, Lifetime), learn how the 10-day full trial works with no data loss, and review the SQL editor policy.">
+  <link rel="canonical" href="https://tauleap.com/product/tausql/docs/plans-licensing/">
+  <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/plans-licensing/">
+  <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/plans-licensing/">
+  <link rel="alternate" hreflang="x-default" href="https://tauleap.com/product/tausql/docs/plans-licensing/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:url" content="https://tauleap.com/product/tausql/docs/plans-licensing/">
+  <meta property="og:title" content="Core vs Pro, 10-Day Trial &amp; Licensing — TauSQL Documentation">
+  <meta property="og:description" content="Compare TauSQL Core (free forever) and Pro (Monthly, Yearly, Lifetime), learn how the 10-day full trial works with no data loss, and review the SQL editor policy.">
+  <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Core vs Pro, 10-Day Trial &amp; Licensing — TauSQL Documentation">
+  <meta name="twitter:description" content="Compare TauSQL Core (free forever) and Pro (Monthly, Yearly, Lifetime), learn how the 10-day full trial works with no data loss, and review the SQL editor policy.">
+  <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tausql-docs-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Core vs Pro, 10-Day Trial & Licensing",
+    "description": "Compare TauSQL Core (free forever) and Pro (Monthly, Yearly, Lifetime), learn how the 10-day full trial works with no data loss, and review the SQL editor policy.",
+    "inLanguage": "en",
+    "dateModified": "2026-12-01",
+    "url": "https://tauleap.com/product/tausql/docs/plans-licensing/",
+    "author": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "TauSQL",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows",
+      "url": "https://tauleap.com/product/tausql/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TauLeap",
+        "item": "https://tauleap.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TauSQL",
+        "item": "https://tauleap.com/product/tausql/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Documentation",
+        "item": "https://tauleap.com/product/tausql/docs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Core vs Pro & Trial",
+        "item": "https://tauleap.com/product/tausql/docs/plans-licensing/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#docsMain">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="docsSidebar" aria-label="Open navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="24" height="24" alt="">
+          <span>TauSQL</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+      </div>
+
+      <div class="header-search-wrap">
+        <button type="button" class="search-trigger" id="searchTrigger" aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">Search documentation…</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <a class="header-nav-link" href="../../">Product</a>
+        <div class="lang-switch" role="navigation" aria-label="Language switcher">
+          <span class="is-current" aria-current="page">EN</span>
+          <a href="../ja/plans-licensing/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語</a>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="header-cta" href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation navigation">
+      <div class="sidebar-mobile-head">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="22" height="22" alt="">
+          <span>TauSQL Docs</span>
+        </a>
+        <button type="button" class="icon-btn" id="sidebarClose" aria-label="Close navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav>
+        <div class="nav-group">
+          <p class="nav-group-title">Getting Started</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../">Overview</a></li>
+            <li><a class="nav-link" href="../getting-started/">Install &amp; Quick Start</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Data Import</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../data-import/">File Import &amp; Formats</a></li>
+            <li><a class="nav-link" href="../url-cli/">URL &amp; CLI Import</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">SQL &amp; Results</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../sql-analysis/">SQL Editor &amp; Analysis</a></li>
+            <li><a class="nav-link" href="../results-export/">Results, Charts &amp; Export</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Data Sources</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../tables-duckdb/">Tables &amp; .duckdb Files</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack, DuckLake &amp; Cloud</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-title">Architecture &amp; Plans</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../architecture-privacy/">Privacy, Storage &amp; WAL</a></li>
+            <li><a class="nav-link is-active" href="./" aria-current="page">Core vs Pro &amp; Trial</a></li>
+            <li><a class="nav-link" href="../shortcuts/">Keyboard Shortcuts</a></li>
+            <li><a class="nav-link" href="../troubleshooting/">Troubleshooting &amp; FAQ</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="docsMain">
+      <article class="docs-article" id="docsArticle">
+        <div class="breadcrumb">
+          <a href="../../../../">TauLeap</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../">TauSQL</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">Documentation</a>
+          <span aria-hidden="true">/</span>
+          <span>Core vs Pro &amp; Trial</span>
+          <span class="version-pill">v0.9.6 · Updated 2026-12-01</span>
+        </div>
+
+<section class="doc-section is-single-page" id="plans-licensing" data-keywords="pricing core free pro trial 10 days polar license key offline grace 7 days devices">
+          <h1>Core vs Pro, 10-Day Trial &amp; Licensing <a class="heading-anchor" href="#plans-licensing" aria-label="Link to Core vs Pro, 10-Day Trial &amp; Licensing">#</a></h1>
+          <p>
+            TauSQL starts with a <strong>10-day full trial</strong> from first launch—<br>
+            every Pro feature is unlocked automatically.
+          </p>
+          <p>
+            After 10 days, TauSQL transitions cleanly to <strong>Core (Free)</strong>:<br>
+            no app lock, no permanent "FREE" banner,<br>
+            and <strong>nothing is ever deleted or detached</strong>.<br>
+            All existing tables, history, and previously added<br>
+            external DuckDB or Quack connections remain usable.
+          </p>
+
+          <div class="plan-strip">
+            <div class="plan-card">
+              <p class="plan-name">Pro Monthly</p>
+              <p class="plan-price">$2.99<span>/mo</span></p>
+              <p class="plan-note">Cancel anytime via Polar Portal</p>
+            </div>
+            <div class="plan-card is-featured">
+              <p class="plan-name">Pro Yearly</p>
+              <p class="plan-price">$24.99<span>/yr</span></p>
+              <p class="plan-note">About 8 months of Monthly</p>
+            </div>
+            <div class="plan-card">
+              <p class="plan-name">Pro Lifetime</p>
+              <p class="plan-price">$49.99</p>
+              <p class="plan-note">One payment, yours to keep</p>
+            </div>
+          </div>
+
+          <p>
+            Every paid plan unlocks the exact same Pro feature set<br>
+            on up to <strong>2 devices</strong>.<br>
+            License keys are delivered by <strong>Polar.sh</strong><br>
+            after checkout on the <a href="../../#pricing">Pricing page</a>.
+          </p>
+          <p>
+            Activate or deactivate anytime in <code>Settings → License</code><br>
+            (<code>TauSQL → License Management…</code> on macOS /<br>
+            <code>Help → License Management…</code> on Windows).<br>
+            When moving machines, click <strong>Deactivate on this device</strong>.<br>
+            Paid licenses include a <strong>7-day offline grace period</strong><br>
+            from the last validation—outages never erase your key.
+          </p>
+
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Core (Free)</th>
+                  <th>Pro (Paid / 10-Day Trial)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CSV (Shift_JIS auto-convert) / TSV / Parquet /<br>JSON / Excel (<code>.xlsx</code>) &amp; <code>.gz</code> import, preview,<br>type override &amp; append</td>
+                  <td>Up to <strong>10 files</strong><br>per import</td>
+                  <td><strong>11+ files</strong> allowed</td>
+                </tr>
+                <tr>
+                  <td>Bulk merge import<br>(11+ uniform CSV/TSV files)</td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>HTTP(S) URL import, Finder/Dock open &amp; CLI<br>(<code>tausql import</code> / <code>.sql</code> launch)</td>
+                  <td><span class="cmp-yes">Included</span><br>(10-file CLI cap)</td>
+                  <td><span class="cmp-yes">Included</span><br>(11+ files)</td>
+                </tr>
+                <tr>
+                  <td>SQL editor, autocomplete, Format SQL, <code>.sql</code> files,<br>multi-statement tabs, cancel &amp; <code>EXPLAIN</code></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>Column Filter/Sort &amp; Simple Charts<br>(<code>GRAPH</code> — Bar / Line SVG)</td>
+                  <td><span class="cmp-yes">Included</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>Copy as TSV / with headers /<br>GFM Markdown table</td>
+                  <td><span class="cmp-yes">Included</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>Export to CSV / TSV (encoding, delimiter,<br>CRLF/LF, quotes, all/selected) &amp; Excel (<code>.xlsx</code>)</td>
+                  <td><span class="cmp-yes">Included</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>Export to Parquet (<code>.parquet</code>) &amp;<br>JSON / NDJSON</td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>Export query results to a table<br>(create / append)</td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>Column Profile (<code>SUMMARIZE</code> tab,<br>row TSV copy, 10M+ row cache)</td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>Table rename, delete, reorder, schema view,<br>unlimited SQL &amp; import history</td>
+                  <td><span class="cmp-yes">Included</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>Change column type<br>(<code>ALTER COLUMN TYPE</code> / <code>TRY_CAST</code>)</td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>Built-in DuckDB (<code>main.duckdb</code>) &amp;<br>Local Quack server (<code>quack:localhost</code>)</td>
+                  <td><span class="cmp-yes">Included</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>External <code>.duckdb</code> file connections</td>
+                  <td><strong>1</strong> file</td>
+                  <td><strong>Multiple</strong> files</td>
+                </tr>
+                <tr>
+                  <td>Remote Quack / DuckLake connections</td>
+                  <td><strong>1</strong> connection</td>
+                  <td><strong>Multiple</strong> connections</td>
+                </tr>
+                <tr>
+                  <td>S3 / GCS direct query &amp; import<br>(Keychain auth)</td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+                <tr>
+                  <td>UI languages (EN / JA, auto-detect),<br>Light/Dark theme &amp; in-app updates</td>
+                  <td><span class="cmp-yes">Included</span></td>
+                  <td><span class="cmp-yes">Included</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <div class="callout-title">SQL Editor Policy</div>
+            <p>
+              Standard DuckDB SQL run in the SQL editor<br>
+              (such as <code>COPY TO</code>, <code>CREATE TABLE AS</code>, or local <code>ATTACH</code>)<br>
+              is never artificially blocked on Core.<br>
+              Pro gates apply to dedicated UI workflows<br>
+              and cloud storage (<code>s3://</code> / <code>gs://</code>) integration.
+            </p>
+          </div>
+        </section>
+
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link is-prev" href="../architecture-privacy/">
+            <span class="pager-dir">← Previous</span>
+            <span class="pager-title">Privacy, Storage &amp; WAL</span>
+          </a>
+          <a class="pager-link is-next" href="../shortcuts/">
+            <span class="pager-dir">Next →</span>
+            <span class="pager-title">Keyboard Shortcuts</span>
+          </a>
+        </nav>
+
+        <footer class="docs-footer">
+          <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
+          <div class="docs-footer-links">
+            <a href="../../">Product Page</a>
+            <a href="../ja/plans-licensing/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語ドキュメント</a>
+            <a href="../../privacy-policy.html">Privacy Policy</a>
+            <a href="../../terms-of-service.html">Terms of Service</a>
+            <a href="mailto:support@tauleap.com">support@tauleap.com</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <p class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        On this page
+      </p>
+      <ul class="toc-list" id="tocList"></ul>
+      <a class="toc-top-btn" href="#top">↑ Back to top</a>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (⌘K / /) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. Excel, Shift_JIS, Quack, GRAPH, shortcuts)…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults" role="listbox"></ul>
+      <div class="search-footer">
+        <div class="search-hints">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+          <span><kbd>↵</kbd> jump</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+        <span>TauSQL Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/docs-search-en.js" defer></script>
+  <script src="../assets/docs.js" defer></script>
+</body>
+</html>

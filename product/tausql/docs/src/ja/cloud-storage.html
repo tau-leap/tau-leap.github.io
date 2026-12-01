@@ -1,0 +1,53 @@
+<section class="doc-section" id="cloud-storage" data-keywords="s3 gcs クラウドストレージ r2 minio httpfs aws credential_chain hmac キーチェーン pro">
+          <h2>S3 / GCS クラウドストレージ連携 <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#cloud-storage" aria-label="S3 / GCS クラウドストレージ連携へのリンク">#</a></h2>
+          <p>
+            Amazon S3（MinIO・R2 等を含む）と<br>
+            Google Cloud Storage 上のファイルを扱える<br>
+            Pro 機能（<code>pro.cloud_storage</code>）です。<br>
+            SQL エディタから直接クエリしたり、<br>
+            ローカルテーブルへ取り込んだりできます。
+          </p>
+          <ul>
+            <li>
+              <strong>認証設定</strong>:<br>
+              <code>設定 → クラウドストレージ</code> で<br>
+              S3 アクセスキー／シークレットを設定します<br>
+              （セッショントークン・リージョン・<br>
+              カスタムエンドポイント・URL スタイル可）。<br>
+              AWS <code>credential_chain</code>（プロファイル可）や<br>
+              GCS HMAC キーにも対応しています。
+            </li>
+            <li>
+              <strong>直接クエリ＆クラウド URL 取り込み</strong>:<br>
+              SQL エディタから <code>s3://</code> / <code>gs://</code> を<br>
+              直接クエリできます。<br>
+              <strong>クラウド URL から取り込む</strong> ダイアログから<br>
+              新規作成・追記も可能<br>
+              （形式自動判定・ヘッダ有無指定に対応）。
+            </li>
+            <li>
+              <strong>セキュリティ</strong>:<br>
+              秘密鍵・シークレットは OS キーチェーンのみに保存<br>
+              （非秘密メタのみ <code>cloud_storage.json</code> へ保存）。<br>
+              エラーメッセージからもシークレット値をマスクします。
+            </li>
+            <li>
+              <strong>ランタイム拡張</strong>:<br>
+              初回実行時に DuckDB の <code>httpfs</code> 拡張を<br>
+              ランタイムで <code>INSTALL / LOAD</code> します<br>
+              （<code>credential_chain</code> 利用時は <code>aws</code> 拡張も取得）。<br>
+              以降はローカルキャッシュを利用します。
+            </li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — S3 / GCS の直接クエリ例（Pro）</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- Amazon S3 / R2 / MinIO 上の Parquet を直接クエリ</span>
+<span class="tok-kw">SELECT</span> * <span class="tok-kw">FROM</span> <span class="tok-str">'s3://my-analytics-bucket/events/2026/*.parquet'</span> <span class="tok-kw">LIMIT</span> <span class="tok-num">100</span>;
+
+<span class="tok-cmt">-- Google Cloud Storage 上のファイルを直接クエリ</span>
+<span class="tok-kw">SELECT</span> <span class="tok-fn">count</span>(*) <span class="tok-kw">FROM</span> <span class="tok-str">'gs://my-gcs-bucket/exports/orders.csv'</span>;</code></pre>
+          </div>
+        </section>

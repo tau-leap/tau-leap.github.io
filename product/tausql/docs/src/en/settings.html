@@ -1,0 +1,41 @@
+<section class="doc-section" id="settings" data-keywords="settings language locale auto detect theme dark light system limit display rows">
+          <h2>Settings &amp; Appearance <a class="heading-anchor" href="#settings" aria-label="Link to Settings &amp; Appearance">#</a></h2>
+          <p>
+            Open Settings via the gear icon, the app menu,<br>
+            or <kbd>⌘,</kbd> (macOS) / <kbd>Ctrl+,</kbd> (Windows).<br>
+            Settings are saved to <code>settings.json</code> in the app data directory.
+          </p>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Setting</th>
+                  <th>Options / Default</th>
+                  <th>Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Language</strong></td>
+                  <td><code>English</code> / <code>日本語</code><br>(auto-detected from OS locale)</td>
+                  <td>Before <code>settings.json</code> exists on first launch,<br>TauSQL detects your OS locale<br>(<code>ja*</code> → Japanese; all others → English).<br>Switching updates the UI and menu immediately. Always free.</td>
+                </tr>
+                <tr>
+                  <td><strong>Theme</strong></td>
+                  <td><code>Follow system</code> (default)<br><code>Light</code> / <code>Dark</code></td>
+                  <td>Applies to both the app chrome and<br>the CodeMirror SQL editor (<code>oneDark</code> in dark mode).</td>
+                </tr>
+                <tr>
+                  <td><strong>LIMIT when selecting a table</strong></td>
+                  <td>Default: <code>100</code><br>(<code>0</code> = no LIMIT)</td>
+                  <td>Row limit inserted into the auto-generated query<br>when clicking a table in the sidebar.</td>
+                </tr>
+                <tr>
+                  <td><strong>Result display rows</strong></td>
+                  <td>Default: <code>10000</code><br>(<code>0</code> = no cap)</td>
+                  <td>Maximum rows kept in the result grid for responsiveness.<br>Setting <code>0</code> disables the cap (may slow huge sets).<br><strong>Exports always include all rows.</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>

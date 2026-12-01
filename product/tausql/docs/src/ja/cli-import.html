@@ -1,0 +1,110 @@
+<section class="doc-section" id="cli-import" data-keywords="cli コマンドライン tausql import ワイルドカード glob sql 起動 終了コード import-history.jsonl xlsx">
+          <h2>CLI インポート＆<code>.sql</code> 起動（<code>tausql import</code>） <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#cli-import" aria-label="CLI インポート＆.sql 起動へのリンク">#</a></h2>
+          <p>
+            バッチ処理やシェルスクリプトからの取込と、<br>
+            <code>.sql</code> の GUI エディタ起動を行う<br>
+            <code>tausql import</code> コマンドです。<br>
+            データ取り込みは GUI と同じ Rust 処理を<br>
+            単独プロセスで実行して終了します<br>
+            （Shift_JIS 自動変換・<code>.xlsx</code>・<code>.gz</code> 含む）。
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — CLI インポート・.sql 起動の使用例</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt"># テーブル名はファイル名から自動決定（GUI プレビュー初期値と同じ規則）</span>
+tausql import ./sales.csv
+tausql import ./report.xlsx
+
+<span class="tok-cmt"># テーブル名を明示して取り込む</span>
+tausql import ./sales.csv --table monthly_sales
+tausql import ./sales.csv -t monthly_sales
+
+<span class="tok-cmt"># 既存テーブルへ追記（テーブルが無ければ新規作成）</span>
+tausql import ./more.csv -t monthly_sales --append
+
+<span class="tok-cmt"># ヘッダなし CSV/TSV や、追記時の新規カラム自動追加</span>
+tausql import ./raw.csv -t raw_logs --no-header
+tausql import ./more.csv -t monthly_sales --append --allow-add-columns
+
+<span class="tok-cmt"># ワイルドカードは必ず引用符で囲む（名前順で 1 テーブルへ取り込み）</span>
+tausql import <span class="tok-str">'./part*.csv'</span> -t combined_parts
+
+<span class="tok-cmt"># .sql を渡すと取り込まず GUI エディタで開く（起動中なら既存ウィンドウを再利用・即終了 0）</span>
+tausql import ./query.sql</code></pre>
+          </div>
+
+          <h3 id="cli-flags">オプション・<code>.sql</code> 委譲・終了コード <a class="heading-anchor" href="#cli-flags" aria-label="オプション・.sql 委譲・終了コードへのリンク">#</a></h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>オプション / 終了コード</th>
+                  <th>説明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>&lt;file&gt;</code></td>
+                  <td>ローカルファイルまたは <code>.sql</code> パス、<br>引用符付きワイルドカード（<code>*</code> / <code>?</code> / <code>[...]</code>）。<br>複数引数の展開時は終了コード <code>2</code>。</td>
+                </tr>
+                <tr>
+                  <td><code>-t, --table &lt;name&gt;</code></td>
+                  <td>取り込み先テーブル名。<br>既定（Create）で同名テーブルがある場合は<br>上書きせずエラー（<code>.sql</code> 起動時は無視）。</td>
+                </tr>
+                <tr>
+                  <td><code>-a, --append</code></td>
+                  <td>テーブルがあれば追記、無ければ新規作成します。</td>
+                </tr>
+                <tr>
+                  <td><code>--no-header</code></td>
+                  <td>CSV / TSV をヘッダなしとして取り込みます<br>（既定はヘッダあり）。</td>
+                </tr>
+                <tr>
+                  <td><code>--allow-add-columns</code></td>
+                  <td>追記時にファイル側の新規カラムを<br>自動で <code>ADD COLUMN</code> します。</td>
+                </tr>
+                <tr>
+                  <td>単独の <code>.sql</code> パス</td>
+                  <td>テーブルへ取り込まず、SQL エディタへ渡します<br>（起動中なら既存ウィンドウを前面化）。<br>即座に終了コード <code>0</code> で終了します。<br>glob に <code>.sql</code> が混ざった場合は<br>終了コード <code>2</code> で安全に中断します。</td>
+                </tr>
+                <tr>
+                  <td>終了コード <code>0</code> / <code>1</code> / <code>2</code> / <code>3</code></td>
+                  <td>
+                    <code>0</code>: 全件成功（または <code>.sql</code> 起動成功）<br>
+                    <code>1</code>: エラー（一致なし・DB ロック・全失敗）<br>
+                    <code>2</code>: 引数エラー<br>
+                    <code>3</code>: 一部失敗（または Core 上限でスキップ）
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">ヒント: JSONL 形式の実行履歴を DuckDB で集計する</div>
+            <p>
+              DuckDB の同時ロックを避けるため、<br>
+              データ取り込みの <code>tausql import</code> 実行時は<br>
+              GUI を閉じてください<br>
+              （<code>.sql</code> 起動時は起動中ウィンドウを再利用）。<br>
+              CLI と GUI の取り込み履歴は、<br>
+              <code>import-history.jsonl</code> に追記され、<br>
+              TauSQL の SQL エディタからそのまま検索できます。
+            </p>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — import-history.jsonl を確認</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-kw">SELECT</span> executed_at, source, table_name, mode, status, rows_imported
+<span class="tok-kw">FROM</span> <span class="tok-fn">read_json</span>(
+  <span class="tok-str">'~/Library/Application Support/com.tauleap.tausql/import-history.jsonl'</span>,
+  format = <span class="tok-str">'newline_delimited'</span>
+)
+<span class="tok-kw">ORDER BY</span> executed_at <span class="tok-kw">DESC</span>;</code></pre>
+          </div>
+        </section>

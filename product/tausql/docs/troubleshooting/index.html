@@ -45,7 +45,7 @@
     "headline": "Troubleshooting & FAQ",
     "description": "Answers to common TauSQL questions: database lock conflicts, multi-sheet Excel imports, WAL recovery files, Excel export limits, Shift_JIS exports, Quack SSL/tokens, and trial expiration.",
     "inLanguage": "en",
-    "dateModified": "2026-12-01",
+    "dateModified": "2026-12-02",
     "url": "https://tauleap.com/product/tausql/docs/troubleshooting/",
     "author": {
       "@type": "Organization",
@@ -181,7 +181,7 @@
           <p class="nav-group-title">Data Sources</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="../tables-duckdb/">Tables &amp; .duckdb Files</a></li>
-            <li><a class="nav-link" href="../quack-cloud/">Quack, DuckLake &amp; Cloud</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack, DuckDB UI &amp; Cloud</a></li>
           </ul>
         </div>
 
@@ -207,10 +207,10 @@
           <a href="../">Documentation</a>
           <span aria-hidden="true">/</span>
           <span>Troubleshooting &amp; FAQ</span>
-          <span class="version-pill">v0.9.6 · Updated 2026-12-01</span>
+          <span class="version-pill">v0.9.6 · Updated 2026-12-02</span>
         </div>
 
-<section class="doc-section is-single-page" id="troubleshooting" data-keywords="troubleshooting faq lock error wal excel xlsx limit shift_jis quack scope trial support email">
+<section class="doc-section is-single-page" id="troubleshooting" data-keywords="troubleshooting faq lock error wal excel xlsx limit shift_jis quack duckdb ui 4213 ui.duckdb.org scope trial support email">
           <h1>Troubleshooting &amp; FAQ <a class="heading-anchor" href="#troubleshooting" aria-label="Link to Troubleshooting &amp; FAQ">#</a></h1>
           <div class="faq-stack">
             <details class="faq-item" open>
@@ -271,6 +271,21 @@
                 <p>
                   If the keychain entry is missing after migration, use <strong>Re-enter token</strong> on the connection in the sidebar.<br>
                   For internal non-HTTPS Quack servers, enable <strong>DISABLE_SSL</strong> when adding the connection.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>DuckDB UI fails to start or render in the browser</summary>
+              <div class="faq-item-body">
+                <p>
+                  Starting <a href="../quack-cloud/#duckdb-ui">DuckDB UI</a> requires an internet connection<br>
+                  to install the DuckDB <code>ui</code> extension on first use<br>
+                  and to load the browser interface assets from <code>ui.duckdb.org</code><br>
+                  (your queries and data still stay local at <code>http://localhost:4213</code>).
+                </p>
+                <p>
+                  Also check that port <code>4213</code> is not already in use by another DuckDB process,<br>
+                  and click <strong>Open details…</strong> in the status bar popover to inspect any error details.
                 </p>
               </div>
             </details>
@@ -345,7 +360,7 @@
     <div class="search-dialog">
       <div class="search-input-row">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. Excel, Shift_JIS, Quack, GRAPH, shortcuts)…" autocomplete="off" spellcheck="false">
+        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. DuckDB UI, Excel, Quack, GRAPH, shortcuts)…" autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <ul class="search-results" id="searchResults" role="listbox"></ul>

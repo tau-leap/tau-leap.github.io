@@ -1,4 +1,4 @@
-<section class="doc-section" id="architecture-privacy" data-keywords="privacy storage path main.duckdb wal recovery wal.broken keychain local">
+<section class="doc-section" id="architecture-privacy" data-keywords="privacy storage path main.duckdb wal recovery wal.broken keychain local duckdb ui ui.duckdb.org">
           <h2>Local-First Architecture, Privacy &amp; WAL Recovery <a class="heading-anchor" href="#architecture-privacy" aria-label="Link to Local-First Architecture, Privacy &amp; WAL Recovery">#</a></h2>
           <h3 id="storage-paths">Where Your Data Lives <a class="heading-anchor" href="#storage-paths" aria-label="Link to Where Your Data Lives">#</a></h3>
           <div class="table-wrap">
@@ -57,6 +57,11 @@
           <h3 id="privacy-boundaries">Network &amp; Privacy Guarantees <a class="heading-anchor" href="#privacy-boundaries" aria-label="Link to Network &amp; Privacy Guarantees">#</a></h3>
           <ul>
             <li>Your files, tables, queries, and results <strong>never leave your machine</strong> unless you connect to remote Quack, DuckLake, or S3 / GCS.</li>
+            <li>
+              When you explicitly start <a href="#duckdb-ui">DuckDB UI</a>,<br>
+              DuckDB installs the <code>ui</code> extension and your browser loads UI assets from <code>ui.duckdb.org</code>—<br>
+              queries and data remain local on <code>http://localhost:4213</code> (MotherDuck is opt-in).
+            </li>
             <li>Zero behavioral telemetry, crash auto-uploads, or accounts.</li>
             <li>See the full <a href="../privacy-policy.html">Privacy Policy</a> and <a href="../terms-of-service.html">Terms of Service</a>.</li>
           </ul>

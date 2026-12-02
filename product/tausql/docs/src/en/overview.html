@@ -1,4 +1,4 @@
-<section class="doc-section" id="overview" data-keywords="duckdb tauri overview architecture diagram local offline analytics quack server python jupyter cli s3 gcs export">
+<section class="doc-section" id="overview" data-keywords="duckdb tauri overview architecture diagram local offline analytics quack server duckdb ui localhost 4213 python jupyter cli s3 gcs export">
           <h2>Overview <a class="heading-anchor" href="#overview" aria-label="Link to Overview">#</a></h2>
           <p>
             TauSQL embeds <strong>DuckDB 2.0</strong> directly inside a native desktop app built with Tauri 2, Rust, React, and TypeScript.<br>
@@ -26,13 +26,15 @@
           <h3 id="architecture-overview">Architecture Overview <a class="heading-anchor" href="#architecture-overview" aria-label="Link to Architecture Overview">#</a></h3>
           <p>
             Everything runs inside your <strong>Local PC</strong> by default, ingesting local files or cloud sources into in-process DuckDB.<br>
-            Optionally connect to a <a href="#quack-remote">remote Quack server</a>, expose local tables to Python / Jupyter and DuckDB CLI via the <a href="#quack-local">local Quack server</a>, and cover export to files, table copy, and charts end to end.
+            Optionally connect to a <a href="#quack-remote">remote Quack server</a>,<br>
+            expose local tables to Python / Jupyter, DuckDB CLI, and AI agents via the <a href="#quack-local">local Quack server</a>,<br>
+            or launch the built-in <a href="#duckdb-ui">DuckDB UI</a> in your browser, covering export to files, table copy, and charts end to end.
           </p>
           <figure class="arch-diagram-card">
             <div class="arch-diagram-canvas">
               <svg class="arch-diagram-svg" viewBox="0 0 840 520" role="img" aria-labelledby="archDiagramTitleEn archDiagramDescEn" xmlns="http://www.w3.org/2000/svg">
                 <title id="archDiagramTitleEn">TauSQL Architecture Diagram</title>
-                <desc id="archDiagramDescEn">Data sources including Local Files (CSV, TSV, Parquet, JSON, Excel) and S3/GCS (HTTP(S) URL) flow into TauSQL inside Local PC. TauSQL runs SQL Query against in-process DuckDB integrated with a localhost Quack Server. Local Python/Jupyter and DuckDB CLI connect bidirectionally to the local Quack Server, while a remote Quack Server connects bidirectionally from above. TauSQL exports results to CSV, TSV, Parquet, JSON, Excel, table copy, and SVG charts.</desc>
+                <desc id="archDiagramDescEn">Data sources including Local Files (CSV, TSV, Parquet, JSON, Excel) and S3/GCS (HTTP(S) URL) flow into TauSQL inside Local PC. TauSQL runs SQL Query against in-process DuckDB integrated with a localhost Quack Server and optional built-in DuckDB UI on http://localhost:4213. Local Python/Jupyter, DuckDB CLI, and AI agents connect bidirectionally to the local Quack Server, while a remote Quack Server connects bidirectionally from above. TauSQL exports results to CSV, TSV, Parquet, JSON, Excel, table copy, and SVG charts.</desc>
                 <defs>
                   <marker id="arch-head-flow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                     <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" class="arch-head-flow"/>
@@ -169,7 +171,10 @@
             </div>
             <figcaption class="arch-diagram-caption">
               TauSQL runs DuckDB 2.0 in-process on your Local PC.<br>
-              Ingest local files and S3/GCS, query remote Quack / DuckLake servers, expose local tables to Python / Jupyter and DuckDB CLI via <code>quack:localhost</code>, with end-to-end support through every export path.
+              Ingest local files and S3/GCS, query remote Quack / DuckLake servers,<br>
+              expose local tables to Python / Jupyter, DuckDB CLI, and AI agents via <code>quack:localhost</code>,<br>
+              or open built-in <a href="#duckdb-ui">DuckDB UI</a> (<code>http://localhost:4213</code>),<br>
+              with end-to-end support through every export path.
             </figcaption>
           </figure>
         </section>

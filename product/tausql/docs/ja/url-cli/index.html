@@ -45,7 +45,7 @@
     "headline": "URL・CLI 取り込み",
     "description": "HTTP(S) URL からの直接取り込みと、ターミナルからテーブル作成・追記・.sql 起動ができる tausql import CLI の使い方を解説します。",
     "inLanguage": "ja",
-    "dateModified": "2026-12-01",
+    "dateModified": "2026-12-02",
     "url": "https://tauleap.com/product/tausql/docs/ja/url-cli/",
     "author": {
       "@type": "Organization",
@@ -181,7 +181,7 @@
           <p class="nav-group-title">テーブル・外部接続</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="../tables-duckdb/">テーブル管理・外部 .duckdb</a></li>
-            <li><a class="nav-link" href="../quack-cloud/">Quack・DuckLake・S3 / GCS</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack・DuckDB UI・S3 / GCS</a></li>
           </ul>
         </div>
 
@@ -207,7 +207,7 @@
           <a href="../">ドキュメント</a>
           <span aria-hidden="true">/</span>
           <span>URL・CLI 取り込み</span>
-          <span class="version-pill">v0.9.6 · 更新 2026-12-01</span>
+          <span class="version-pill">v0.9.6 · 更新 2026-12-02</span>
         </div>
 
         <h1 class="docs-hero-title">URL・CLI 取り込み</h1>
@@ -216,21 +216,26 @@
 <section class="doc-section" id="url-import" data-keywords="http https url 取り込み ダウンロード csv tsv parquet json xlsx">
           <h2>HTTP(S) URL からの取り込み <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#url-import" aria-label="HTTP(S) URL からの取り込みへのリンク">#</a></h2>
           <p>
-            サイドバーのドロップ領域下にある <strong>URL から取り込む</strong> をクリックし、<br>
+            サイドバーのドロップ領域下にある<br>
+            <strong>URL から取り込む</strong> をクリックし、<br>
             公開されている <code>http://</code> / <code>https://</code> を指定。<br>
             手動ダウンロードなしで取り込めます。
           </p>
           <ul>
             <li>
-              CSV / TSV / Parquet / JSON / NDJSON / Excel（<code>.xlsx</code>）と、<code>.gz</code> 圧縮
+              CSV / TSV / Parquet / JSON / NDJSON /<br>
+              Excel（<code>.xlsx</code>）と、<code>.gz</code> 圧縮<br>
               （<code>.csv.gz</code>・<code>.tsv.gz</code>・<code>.json.gz</code> 等）に対応。<br>
-              URL に拡張子がない場合は、形式（CSV / TSV / Parquet / JSON）を明示指定できます。
+              URL に拡張子がない場合は、<br>
+              形式（CSV / TSV / Parquet / JSON）を<br>
+              明示指定できます。
             </li>
             <li>
-              Rust 側でチャンクストリーミングにより<
+              Rust 側でチャンクストリーミングにより<br>
               安全な一時ファイルへ取得します<br>
               （パストラバーサル防止・複合拡張子を保持）。<br>
-              通常の <strong>インポートプレビュー</strong> へ渡すため、ヘッダ確認や列型変更も同じ操作感です。<br>
+              通常の <strong>インポートプレビュー</strong> へ渡すため、<br>
+              ヘッダ確認や列型変更も同じ操作感です。<br>
               完了後やキャンセル後は自動で削除されます。
             </li>
             <li>
@@ -244,9 +249,11 @@
 <section class="doc-section" id="cli-import" data-keywords="cli コマンドライン tausql import ワイルドカード glob sql 起動 終了コード import-history.jsonl xlsx">
           <h2>CLI インポート＆<code>.sql</code> 起動（<code>tausql import</code>） <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#cli-import" aria-label="CLI インポート＆.sql 起動へのリンク">#</a></h2>
           <p>
-            バッチ処理やシェルスクリプトからの取込と、 <code>.sql</code> の GUI エディタ起動を行う<br>
+            バッチ処理やシェルスクリプトからの取込と、<br>
+            <code>.sql</code> の GUI エディタ起動を行う<br>
             <code>tausql import</code> コマンドです。<br>
-            データ取り込みは GUI と同じ Rust 処理を単独プロセスで実行して終了します<br>
+            データ取り込みは GUI と同じ Rust 処理を<br>
+            単独プロセスで実行して終了します<br>
             （Shift_JIS 自動変換・<code>.xlsx</code>・<code>.gz</code> 含む）。
           </p>
 
@@ -327,9 +334,12 @@ tausql import ./query.sql</code></pre>
           <div class="callout callout-tip">
             <div class="callout-title">ヒント: JSONL 形式の実行履歴を DuckDB で集計する</div>
             <p>
-              DuckDB の同時ロックを避けるため、データ取り込みの <code>tausql import</code> 実行時はGUI を閉じてください<br>
-              （<code>.sql</code> 起動時は起動中ウィンドウを再利用）。
-              CLI と GUI の取り込み履歴は、<code>import-history.jsonl</code> に追記され、<br>
+              DuckDB の同時ロックを避けるため、<br>
+              データ取り込みの <code>tausql import</code> 実行時は<br>
+              GUI を閉じてください<br>
+              （<code>.sql</code> 起動時は起動中ウィンドウを再利用）。<br>
+              CLI と GUI の取り込み履歴は、<br>
+              <code>import-history.jsonl</code> に追記され、<br>
               TauSQL の SQL エディタからそのまま検索できます。
             </p>
           </div>
@@ -387,7 +397,7 @@ tausql import ./query.sql</code></pre>
     <div class="search-dialog">
       <div class="search-input-row">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: Excel, Shift_JIS, Quack, GRAPH, ショートカット）…" autocomplete="off" spellcheck="false">
+        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: DuckDB UI, Excel, Quack, GRAPH, ショートカット）…" autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <ul class="search-results" id="searchResults" role="listbox"></ul>

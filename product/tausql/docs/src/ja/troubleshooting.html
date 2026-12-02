@@ -1,4 +1,4 @@
-<section class="doc-section" id="troubleshooting" data-keywords="トラブルシューティング faq ロックエラー wal excel xlsx 上限 shift_jis quack 対応範囲 試用 問い合わせ">
+<section class="doc-section" id="troubleshooting" data-keywords="トラブルシューティング faq ロックエラー wal excel xlsx 上限 shift_jis quack duckdb ui 4213 ui.duckdb.org 対応範囲 試用 問い合わせ">
           <h2>トラブルシューティング・FAQ <a class="heading-anchor" href="#troubleshooting" aria-label="トラブルシューティング・FAQへのリンク">#</a></h2>
           <div class="faq-stack">
             <details class="faq-item" open>
@@ -76,6 +76,21 @@
                   <strong>トークンを入れ直す</strong> を実行してください。<br>
                   非 TLS（HTTP）サーバーへ接続する場合は、<br>
                   接続設定の <strong>DISABLE_SSL</strong> をオンにしてください。
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>DuckDB UI が起動できない／ブラウザで表示されない</summary>
+              <div class="faq-item-body">
+                <p>
+                  <a href="#duckdb-ui">DuckDB UI</a> の初回起動時の <code>ui</code> 拡張インストールと<br>
+                  ブラウザ画面の表示（<code>ui.duckdb.org</code> からの資産読み込み）には<br>
+                  インターネット接続が必要です<br>
+                  （クエリとデータは <code>http://localhost:4213</code> のローカルに留まります）。
+                </p>
+                <p>
+                  また、別の DuckDB プロセスがポート <code>4213</code> を使用していないか確認し、<br>
+                  ステータスバーのポップオーバーから <strong>詳細を開く…</strong> でエラー内容を確認してください。
                 </p>
               </div>
             </details>

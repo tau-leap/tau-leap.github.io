@@ -26,9 +26,9 @@ ASSETS_DIR = DOCS_DIR / "assets"
 
 SITE_ORIGIN = "https://tauleap.com"
 DOCS_BASE_URL = f"{SITE_ORIGIN}/product/tausql/docs"
-UPDATED_DATE = "2026-12-01"
-VERSION_EN = "v0.9.6 · Updated 2026-12-01"
-VERSION_JA = "v0.9.6 · 更新 2026-12-01"
+UPDATED_DATE = "2026-12-02"
+VERSION_EN = "v0.9.6 · Updated 2026-12-02"
+VERSION_JA = "v0.9.6 · 更新 2026-12-02"
 
 GROUPS = [
     {"id": "getting-started", "en": "Getting Started", "ja": "はじめに"},
@@ -48,14 +48,14 @@ PAGES: list[dict[str, Any]] = [
             "nav": "Overview",
             "title": "TauSQL Documentation — Local-First DuckDB SQL Desktop App",
             "h1": "TauSQL Documentation",
-            "description": "Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter, remote Quack / DuckLake, S3/GCS, and Core vs Pro.",
+            "description": "Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter/AI agents, built-in DuckDB UI, remote Quack / DuckLake, S3/GCS, and Core vs Pro.",
             "lead": "",
         },
         "ja": {
             "nav": "概要",
             "title": "TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ",
             "h1": "TauSQL ドキュメント",
-            "description": "TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel（.xlsx）のオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter 接続）、S3/GCS、Core と Pro の違いを網羅解説します。",
+            "description": "TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel（.xlsx）のオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。",
             "lead": "",
         },
     },
@@ -176,20 +176,20 @@ PAGES: list[dict[str, Any]] = [
     {
         "slug": "quack-cloud",
         "group": "data-sources",
-        "sections": ["quack-local", "quack-ai-agents", "quack-remote", "cloud-storage"],
+        "sections": ["quack-local", "quack-ai-agents", "duckdb-ui", "quack-remote", "cloud-storage"],
         "en": {
-            "nav": "Quack, DuckLake & Cloud",
-            "title": "Local & Remote Quack, DuckLake & S3 / GCS — TauSQL Documentation",
-            "h1": "Quack, DuckLake & S3 / GCS",
-            "description": "Expose your local TauSQL database to Python, Jupyter, DuckDB CLI, and Claude Code / Codex via the built-in Local Quack server, connect to remote Quack / DuckLake, and query S3 or GCS buckets.",
-            "lead": "Connect Python, Jupyter, DuckDB CLI, and AI coding agents (Claude Code & Codex) to TauSQL via localhost Quack, query remote Quack / DuckLake servers, or read directly from S3 and GCS.",
+            "nav": "Quack, DuckDB UI & Cloud",
+            "title": "Local & Remote Quack, DuckDB UI, DuckLake & S3 / GCS — TauSQL Documentation",
+            "h1": "Quack, DuckDB UI, DuckLake & S3 / GCS",
+            "description": "Expose your local TauSQL database to Python, Jupyter, DuckDB CLI, and Claude Code / Codex via the built-in Local Quack server, launch built-in DuckDB UI in your browser (http://localhost:4213), connect to remote Quack / DuckLake, and query S3 or GCS buckets.",
+            "lead": "Connect Python, Jupyter, DuckDB CLI, and AI coding agents (Claude Code & Codex) via localhost Quack, launch built-in DuckDB UI in your browser, query remote Quack / DuckLake servers, or read directly from S3 and GCS.",
         },
         "ja": {
-            "nav": "Quack・DuckLake・S3 / GCS",
-            "title": "ローカル＆リモート Quack・DuckLake・S3 / GCS 連携 — TauSQL ドキュメント",
-            "h1": "Quack・DuckLake・S3 / GCS",
-            "description": "Python / Jupyter / CLI や Claude Code・Codex から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。",
-            "lead": "ローカル Quack サーバーによる Python / Jupyter / CLI・Claude Code / Codex 連携、リモート Quack / DuckLake 接続、S3 / GCS からの直接クエリと取り込みを解説します。",
+            "nav": "Quack・DuckDB UI・S3 / GCS",
+            "title": "ローカル＆リモート Quack・DuckDB UI・DuckLake・S3 / GCS 連携 — TauSQL ドキュメント",
+            "h1": "Quack・DuckDB UI・DuckLake・S3 / GCS",
+            "description": "Python / Jupyter / CLI や Claude Code・Codex から接続できるローカル Quack サーバー、ブラウザで使える内蔵 DuckDB UI（http://localhost:4213）、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。",
+            "lead": "ローカル Quack サーバーによる Python / Jupyter / CLI・Claude Code / Codex 連携、ステータスバーから起動できる DuckDB UI、リモート Quack / DuckLake 接続、S3 / GCS からの直接クエリと取り込みを解説します。",
         },
     },
     {
@@ -277,7 +277,7 @@ UI_STRINGS = {
         "close_nav": "Close navigation",
         "search_aria": "Search documentation",
         "search_label": "Search documentation…",
-        "search_placeholder": "Search TauSQL docs (e.g. Excel, Shift_JIS, Quack, GRAPH, shortcuts)…",
+        "search_placeholder": "Search TauSQL docs (e.g. DuckDB UI, Excel, Quack, GRAPH, shortcuts)…",
         "product": "Product",
         "product_footer": "Product Page",
         "lang_aria": "Language switcher",
@@ -306,7 +306,7 @@ UI_STRINGS = {
         "close_nav": "ナビゲーションを閉じる",
         "search_aria": "ドキュメントを検索",
         "search_label": "ドキュメントを検索…",
-        "search_placeholder": "TauSQL ドキュメントを検索（例: Excel, Shift_JIS, Quack, GRAPH, ショートカット）…",
+        "search_placeholder": "TauSQL ドキュメントを検索（例: DuckDB UI, Excel, Quack, GRAPH, ショートカット）…",
         "product": "製品ページ",
         "product_footer": "製品ページ",
         "lang_aria": "言語切替",

@@ -1,4 +1,4 @@
-<section class="doc-section" id="overview" data-keywords="概要 アーキテクチャ 構成図 duckdb tauri ローカル オフライン 分析 quack サーバー python jupyter cli s3 gcs 出力">
+<section class="doc-section" id="overview" data-keywords="概要 アーキテクチャ 構成図 duckdb tauri ローカル オフライン 分析 quack サーバー duckdb ui localhost 4213 python jupyter cli s3 gcs 出力">
           <h2>概要 <a class="heading-anchor" href="#overview" aria-label="概要へのリンク">#</a></h2>
           <p>
             TauSQL は <strong>DuckDB 2.0</strong> を内蔵した、<br>
@@ -30,15 +30,15 @@
             TauSQL は <strong>Local PC</strong> 内で完結して動作します。<br>
             ローカルファイルや S3 / GCS を取り込み、<br>
             必要なら<a href="#quack-remote">リモート Quack サーバー</a>へ接続。<br>
-            <a href="#quack-local">ローカル Quack サーバー</a>経由で<br>
-            Python / Jupyter や CLI とも連携し、<br>
+            <a href="#quack-local">ローカル Quack サーバー</a>経由で Python / Jupyter や CLI・AI エージェントと連携でき、<br>
+            ブラウザ上で使える <a href="#duckdb-ui">DuckDB UI</a> や<br>
             ファイル・表コピー・グラフ出力までつなぎます。
           </p>
           <figure class="arch-diagram-card">
             <div class="arch-diagram-canvas">
               <svg class="arch-diagram-svg" viewBox="0 0 840 520" role="img" aria-labelledby="archDiagramTitleJa archDiagramDescJa" xmlns="http://www.w3.org/2000/svg">
                 <title id="archDiagramTitleJa">TauSQL アーキテクチャ図</title>
-                <desc id="archDiagramDescJa">データソースのファイル（CSV / TSV / Parquet / JSON / Excel 等）と S3 / GCS（HTTP(S) URL 等）から Local PC 内の TauSQL へ取り込みます。TauSQL 内部ではクエリとインプロセス DuckDB が双方向連携し、DuckDB と一体化したローカル Quack Server に Local PC 内の Python / Jupyter および CLI（DuckDB CLI）が双方向接続します。上部からはリモートの Quack Server と双方向接続し、右側へファイル・表コピー・グラフとして出力します。</desc>
+                <desc id="archDiagramDescJa">データソースのファイル（CSV / TSV / Parquet / JSON / Excel 等）と S3 / GCS（HTTP(S) URL 等）から Local PC 内の TauSQL へ取り込みます。TauSQL 内部ではクエリとインプロセス DuckDB が双方向連携し、DuckDB と一体化したローカル Quack Server に Local PC 内の Python / Jupyter・CLI（DuckDB CLI）・AI エージェントが双方向接続するほか、ステータスバーからブラウザ版の DuckDB UI（http://localhost:4213）も起動できます。上部からはリモートの Quack Server と双方向接続し、右側へファイル・表コピー・グラフとして出力します。</desc>
                 <defs>
                   <marker id="arch-head-flow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                     <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" class="arch-head-flow"/>
@@ -177,7 +177,8 @@
               Local PC 上で DuckDB 2.0 を内蔵実行します。<br>
               ローカルファイルや S3 / GCS を取り込み、<br>
               リモート Quack / DuckLake へも接続可能。<br>
-              <code>quack:localhost</code> 経由で Python や CLI とも連携し、<br>
+              <code>quack:localhost</code> 経由で Python・CLI・AI エージェントと連携し、<br>
+              ブラウザで使える <a href="#duckdb-ui">DuckDB UI</a>（<code>http://localhost:4213</code>）や<br>
               各種出力まで一貫対応します。
             </figcaption>
           </figure>

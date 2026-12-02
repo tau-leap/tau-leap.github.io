@@ -45,7 +45,7 @@
     "headline": "Local-First Architecture, Privacy & WAL Recovery",
     "description": "Where TauSQL stores main.duckdb, settings, and history locally, how automatic WAL recovery protects your data, and strict network and privacy boundaries.",
     "inLanguage": "en",
-    "dateModified": "2026-12-01",
+    "dateModified": "2026-12-02",
     "url": "https://tauleap.com/product/tausql/docs/architecture-privacy/",
     "author": {
       "@type": "Organization",
@@ -181,7 +181,7 @@
           <p class="nav-group-title">Data Sources</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="../tables-duckdb/">Tables &amp; .duckdb Files</a></li>
-            <li><a class="nav-link" href="../quack-cloud/">Quack, DuckLake &amp; Cloud</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack, DuckDB UI &amp; Cloud</a></li>
           </ul>
         </div>
 
@@ -207,10 +207,10 @@
           <a href="../">Documentation</a>
           <span aria-hidden="true">/</span>
           <span>Privacy, Storage &amp; WAL</span>
-          <span class="version-pill">v0.9.6 · Updated 2026-12-01</span>
+          <span class="version-pill">v0.9.6 · Updated 2026-12-02</span>
         </div>
 
-<section class="doc-section is-single-page" id="architecture-privacy" data-keywords="privacy storage path main.duckdb wal recovery wal.broken keychain local">
+<section class="doc-section is-single-page" id="architecture-privacy" data-keywords="privacy storage path main.duckdb wal recovery wal.broken keychain local duckdb ui ui.duckdb.org">
           <h1>Local-First Architecture, Privacy &amp; WAL Recovery <a class="heading-anchor" href="#architecture-privacy" aria-label="Link to Local-First Architecture, Privacy &amp; WAL Recovery">#</a></h1>
           <h3 id="storage-paths">Where Your Data Lives <a class="heading-anchor" href="#storage-paths" aria-label="Link to Where Your Data Lives">#</a></h3>
           <div class="table-wrap">
@@ -269,6 +269,11 @@
           <h3 id="privacy-boundaries">Network &amp; Privacy Guarantees <a class="heading-anchor" href="#privacy-boundaries" aria-label="Link to Network &amp; Privacy Guarantees">#</a></h3>
           <ul>
             <li>Your files, tables, queries, and results <strong>never leave your machine</strong> unless you connect to remote Quack, DuckLake, or S3 / GCS.</li>
+            <li>
+              When you explicitly start <a href="../quack-cloud/#duckdb-ui">DuckDB UI</a>,<br>
+              DuckDB installs the <code>ui</code> extension and your browser loads UI assets from <code>ui.duckdb.org</code>—<br>
+              queries and data remain local on <code>http://localhost:4213</code> (MotherDuck is opt-in).
+            </li>
             <li>Zero behavioral telemetry, crash auto-uploads, or accounts.</li>
             <li>See the full <a href="../../privacy-policy.html">Privacy Policy</a> and <a href="../../terms-of-service.html">Terms of Service</a>.</li>
           </ul>
@@ -277,7 +282,7 @@
         <nav class="docs-pager" aria-label="Page navigation">
           <a class="pager-link is-prev" href="../quack-cloud/">
             <span class="pager-dir">← Previous</span>
-            <span class="pager-title">Quack, DuckLake &amp; Cloud</span>
+            <span class="pager-title">Quack, DuckDB UI &amp; Cloud</span>
           </a>
           <a class="pager-link is-next" href="../plans-licensing/">
             <span class="pager-dir">Next →</span>
@@ -314,7 +319,7 @@
     <div class="search-dialog">
       <div class="search-input-row">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. Excel, Shift_JIS, Quack, GRAPH, shortcuts)…" autocomplete="off" spellcheck="false">
+        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. DuckDB UI, Excel, Quack, GRAPH, shortcuts)…" autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <ul class="search-results" id="searchResults" role="listbox"></ul>

@@ -7,16 +7,20 @@
           </p>
           <ul>
             <li>
-              <strong>Open from the sidebar</strong>:<br>
-              Click <strong><code>Quack</code></strong> on the <strong>DuckDB in this app</strong> header to open the <strong>Local Quack server</strong> modal.
+              <strong>Open from the bottom status bar</strong>:<br>
+              Click <strong><code>Quack: Stopped</code></strong> or <strong><code>Quack: Running</code></strong><br>
+              in the persistent status bar at the bottom of the window<br>
+              to open the <strong>Local Quack server</strong> modal.
             </li>
             <li>
               <strong>Always-visible running indicator</strong>:<br>
-              While active, the sidebar <code>Quack</code> button shows a pulsing green dot and a <strong>Running</strong> badge.
+              While active, the status bar indicator turns green (<strong><code>Quack: Running</code></strong>)<br>
+              and displays the active <code>quack:localhost</code> URI on the right<br>
+              (clicking either opens the management modal).
             </li>
             <li>
               <strong>Start, Stop &amp; Token Rotation</strong>:<br>
-              Binds strictly to <code>quack:localhost</code> and generates a random auth token with an issue timestamp.<br>
+              Binds strictly to <code>quack:localhost</code> and generates a persisted auth token with an issue timestamp.<br>
               Copy with one click, or click <strong>Rotate token</strong> to invalidate the previous token and issue a new one.
             </li>
             <li>

@@ -45,7 +45,7 @@
     "headline": "インストール・クイックスタート・設定",
     "description": "TauSQL の対応 OS、macOS でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。",
     "inLanguage": "ja",
-    "dateModified": "2026-12-01",
+    "dateModified": "2026-12-02",
     "url": "https://tauleap.com/product/tausql/docs/ja/getting-started/",
     "author": {
       "@type": "Organization",
@@ -181,7 +181,7 @@
           <p class="nav-group-title">テーブル・外部接続</p>
           <ul class="nav-list">
             <li><a class="nav-link" href="../tables-duckdb/">テーブル管理・外部 .duckdb</a></li>
-            <li><a class="nav-link" href="../quack-cloud/">Quack・DuckLake・S3 / GCS</a></li>
+            <li><a class="nav-link" href="../quack-cloud/">Quack・DuckDB UI・S3 / GCS</a></li>
           </ul>
         </div>
 
@@ -207,11 +207,11 @@
           <a href="../">ドキュメント</a>
           <span aria-hidden="true">/</span>
           <span>インストール・クイックスタート</span>
-          <span class="version-pill">v0.9.6 · 更新 2026-12-01</span>
+          <span class="version-pill">v0.9.6 · 更新 2026-12-02</span>
         </div>
 
         <h1 class="docs-hero-title">インストール・クイックスタート・設定</h1>
-        <p class="docs-page-lead">対応 OS の確認からインストール、最初のデータ取り込み・SQL 実行までの流れと、<br>言語・外観・表示行数の設定をまとめています。</p>
+        <p class="docs-page-lead">対応 OS の確認からインストール、最初のデータ取り込み・SQL 実行までの流れと、言語・外観・表示行数の設定をまとめています。</p>
 
 <section class="doc-section" id="install" data-keywords="macos windows apple silicon dmg nsis msi gatekeeper 更新 インストール">
           <h2>対応 OS・インストール・初回起動 <a class="heading-anchor" href="#install" aria-label="対応 OS・インストールへのリンク">#</a></h2>
@@ -243,21 +243,22 @@
           <ol class="steps">
             <li>
               <h4>最新の DMG をダウンロード</h4>
-              <p><a href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> から、最新の <code>TauSQL-v{version}.dmg</code> をダウンロードします。</p>
+              <p><a href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> から、<br>最新の <code>TauSQL-v{version}.dmg</code> を<br>ダウンロードします。</p>
             </li>
             <li>
               <h4>Applications へコピー</h4>
-              <p>DMG を開き、<strong>TauSQL.app</strong> を<code>/Applications</code> フォルダへドラッグします。</p>
+              <p>DMG を開き、<strong>TauSQL.app</strong> を<br><code>/Applications</code> フォルダへドラッグします。</p>
             </li>
             <li>
               <h4>初回起動</h4>
-              <p>Applications から起動します。<br>初回起動で <strong>10 日間の全機能トライアル</strong>が開始。<br>ログインやカード登録は不要です。</p>
+              <p>Applications または Spotlight から起動します。<br>初回起動で <strong>10 日間の全機能トライアル</strong>が開始。<br>ログインやカード登録は不要です。</p>
             </li>
           </ol>
 
           <h3 id="in-app-updates">アプリ内アップデート <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#in-app-updates" aria-label="アプリ内アップデートへのリンク">#</a></h3>
           <p>
-            初回を DMG からインストールすれば、以降は Tauri updater で自動更新できます。<br>
+            初回を DMG からインストールすれば、<br>
+            以降は Tauri updater で自動更新できます。<br>
             参照先フィード:<br>
             <code>https://github.com/tau-leap/tausql/releases/latest/download/latest.json</code>
           </p>
@@ -266,45 +267,59 @@
             <li><strong>Windows メニューバー</strong>: <code>Help → 更新を確認…</code></li>
             <li><strong>設定画面</strong>: <code>設定 → About → 更新を確認</code></li>
           </ul>
+          <p>
+            新バージョンがある場合は、<br>
+            次の 3 つから選択できます。<br>
+            <strong>インストール</strong>（ダウンロード後、再起動で適用）<br>
+            <strong>このバージョンはスキップ</strong> / <strong>あとで</strong>
+          </p>
         </section>
 
 <section class="doc-section" id="quickstart" data-keywords="クイックスタート 使い方 チュートリアル ドロップ csv excel parquet sql 実行">
           <h2>クイックスタート <a class="heading-anchor" href="#quickstart" aria-label="クイックスタートへのリンク">#</a></h2>
-          <p>ファイルの取り込みから分析・書き出しまで、4 ステップですぐに始められます。</p>
+          <p>ファイルの取り込みから分析・書き出しまで、<br>4 ステップですぐに始められます。</p>
           <ol class="steps">
             <li>
               <h4>ファイルをドロップして取り込む</h4>
               <p>
                 左サイドバー下部のドロップ領域へファイルをドラッグ＆ドロップします。<br>
                 CSV / TSV / Parquet / JSON / Excel（<code>.xlsx</code>）と <code>.gz</code> 圧縮に対応。<br>
-                Dock へのドロップやクリック選択、 <strong>URL から取り込む</strong> も利用可能です。
+                Dock へのドロップやクリック選択、<br>
+                <strong>URL から取り込む</strong> も利用可能です。
               </p>
             </li>
             <li>
               <h4>プレビュー・ヘッダ・列型を確認</h4>
               <p>
-                確認ダイアログでヘッダ有無や列数、推論された列型を確認します。<br>
-                Shift_JIS の CSV / TSV は自動で UTF-8 に変換されます。<br>
-                <strong>新規作成</strong> または <strong>既存へ追記</strong> を選び、
+                確認ダイアログでヘッダ有無や列数、<br>
+                推論された列型を確認します。<br>
+                Shift_JIS の CSV / TSV は<br>
+                自動で UTF-8 に変換されます。<br>
+                <strong>新規作成</strong> または <strong>既存へ追記</strong> を選び、<br>
                 <strong>インポート</strong> を押します。
               </p>
             </li>
             <li>
               <h4>SQL を入力して <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> で実行</h4>
               <p>
-                左一覧からテーブルを選ぶか、エディタで SQL を記述します。<br>
+                左一覧からテーブルを選ぶか、<br>
+                エディタで SQL を記述します。<br>
                 入力補完や SQL 整形（<kbd>⇧⌥F</kbd>）も利用可能。<br>
-                セミコロン（<code>;</code>）区切りで複数文を実行すると、結果ごとにタブが分かれます。<br>
-                <strong>グラフ</strong>（<code>GRAPH</code>）や <strong><code>SUMMARIZE</code></strong> タブも
+                セミコロン（<code>;</code>）区切りで複数文を実行すると、<br>
+                結果ごとにタブが分かれます。<br>
+                <strong>グラフ</strong>（<code>GRAPH</code>）や <strong><code>SUMMARIZE</code></strong> タブも<br>
                 すぐ開けます。
               </p>
             </li>
             <li>
               <h4>結果をコピーまたはエクスポート</h4>
               <p>
-                結果表で行を選び、<kbd>⌘C</kbd> で TSV コピー、<kbd>⌘⇧C</kbd> で Markdown 表コピーが可能。<br>
-                <strong>ファイルにエクスポート</strong> から全行／選択行を書き出せます。<br>
-                CSV / TSV / Excel（<code>.xlsx</code>）/ Parquet / JSON に対応しています。
+                結果表で行を選び、<kbd>⌘C</kbd> で TSV コピー、<br>
+                <kbd>⌘⇧C</kbd> で Markdown 表コピーが可能。<br>
+                <strong>ファイルにエクスポート</strong> から<br>
+                全行／選択行を書き出せます。<br>
+                CSV / TSV / Excel（<code>.xlsx</code>）/<br>
+                Parquet / JSON に対応しています。
               </p>
             </li>
           </ol>
@@ -329,8 +344,10 @@
           <h2>設定・外観・表示上限 <a class="heading-anchor" href="#settings" aria-label="設定・外観・表示上限へのリンク">#</a></h2>
           <p>
             設定は歯車アイコンやアプリメニュー、<br>
-            または <kbd>⌘,</kbd>（macOS）/ <kbd>Ctrl+,</kbd>（Windows）から開けます。<br>
-            設定内容はデータディレクトリ内の<code>settings.json</code> に保存されます。
+            または <kbd>⌘,</kbd>（macOS）/<br>
+            <kbd>Ctrl+,</kbd>（Windows）から開けます。<br>
+            設定内容はデータディレクトリ内の<br>
+            <code>settings.json</code> に保存されます。
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -344,25 +361,23 @@
               <tbody>
                 <tr>
                   <td><strong>言語</strong></td>
-                  <td><code>日本語</code> / <code>English</code></td>
-                  <td><code>settings.json</code> OS ロケールから初期言語を自動判定（<code>ja</code> 系は日本語、それ以外は英語）。設定から即時切替。</td>
+                  <td><code>日本語</code> / <code>English</code><br>（初回は OS ロケールで判定）</td>
+                  <td><code>settings.json</code> 未作成の初回起動時は、<br>OS ロケールから初期言語を自動判定<br>（<code>ja</code> 系は日本語、それ以外は英語）。<br>設定から即時切替でき、常に無料です。</td>
                 </tr>
                 <tr>
                   <td><strong>テーマ</strong></td>
-                  <td><code>システム設定に合わせる</code>（既定）<code>ライト</code> / <code>ダーク</code></td>
-                  <td>画面全体と SQL エディタに反映。</td>
+                  <td><code>システム設定に合わせる</code>（既定）<br><code>ライト</code> / <code>ダーク</code></td>
+                  <td>画面全体と SQL エディタに反映。<br>ダーク時は <code>oneDark</code> を適用します。</td>
                 </tr>
                 <tr>
                   <td><strong>テーブル選択時の LIMIT 数</strong></td>
-                  <td>既定 <code>100</code>（<code>0</code> = LIMIT なし）</td>
-                  <td>左サイドバーでテーブル選択時に自動生成される <code>SELECT</code> の <code>LIMIT</code> 件数。</td>
+                  <td>既定 <code>100</code><br>（<code>0</code> = LIMIT なし）</td>
+                  <td>左サイドバーでテーブル選択時に<br>自動生成される <code>SELECT</code> の <code>LIMIT</code> 件数。</td>
                 </tr>
                 <tr>
                   <td><strong>結果表示の行数</strong></td>
-                  <td>既定 <code>10000</code>（<code>0</code> = 上限なし）</td>
-                  <td>結果グリッドに保持する最大行数。<br>
-                    <code>0</code> で上限なし（大量行では遅くなる場合あり）。<br>
-                    <strong>エクスポートは常に全行出力されます。</strong></td>
+                  <td>既定 <code>10000</code><br>（<code>0</code> = 上限なし）</td>
+                  <td>結果グリッドに保持する最大行数。<br><code>0</code> で上限なし（大量行では遅くなる場合あり）。<br><strong>エクスポートは常に全行出力されます。</strong></td>
                 </tr>
               </tbody>
             </table>
@@ -409,7 +424,7 @@
     <div class="search-dialog">
       <div class="search-input-row">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: Excel, Shift_JIS, Quack, GRAPH, ショートカット）…" autocomplete="off" spellcheck="false">
+        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: DuckDB UI, Excel, Quack, GRAPH, ショートカット）…" autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <ul class="search-results" id="searchResults" role="listbox"></ul>

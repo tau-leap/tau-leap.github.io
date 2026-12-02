@@ -1,4 +1,4 @@
-<section class="doc-section" id="architecture-privacy" data-keywords="プライバシー 保存場所 main.duckdb wal 復旧 wal.broken キーチェーン ローカル完結">
+<section class="doc-section" id="architecture-privacy" data-keywords="プライバシー 保存場所 main.duckdb wal 復旧 wal.broken キーチェーン ローカル完結 duckdb ui ui.duckdb.org">
           <h2>ローカル完結・プライバシー・WAL 自動復旧 <a class="heading-anchor" href="#architecture-privacy" aria-label="ローカル完結・プライバシー・WAL 自動復旧へのリンク">#</a></h2>
           <h3 id="storage-paths">データと設定の保存場所 <a class="heading-anchor" href="#storage-paths" aria-label="データと設定の保存場所へのリンク">#</a></h3>
           <div class="table-wrap">
@@ -64,6 +64,12 @@
           <h3 id="privacy-boundaries">プライバシー方針 <a class="heading-anchor" href="#privacy-boundaries" aria-label="プライバシー方針へのリンク">#</a></h3>
           <ul>
             <li>取り込んだファイル・データ・SQL・結果は、<br>明示的なリモート接続以外で<br>端末外へ送信されることはありません。</li>
+            <li>
+              <a href="#duckdb-ui">DuckDB UI</a> を明示的に起動した場合のみ、<br>
+              <code>ui</code> 拡張の取得と <code>ui.duckdb.org</code> からの画面資産読み込みが発生します。<br>
+              クエリとデータはローカル（<code>http://localhost:4213</code>）に留まり、<br>
+              MotherDuck 連携はオプトインです。
+            </li>
             <li>行動解析・テレメトリ・必須アカウントは一切ありません。</li>
             <li>詳細は <a href="../../privacy-policy.html">プライバシーポリシー</a> および<br><a href="../../terms-of-service.html">利用規約</a> をご確認ください。</li>
           </ul>

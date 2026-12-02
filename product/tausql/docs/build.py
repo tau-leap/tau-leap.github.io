@@ -176,20 +176,20 @@ PAGES: list[dict[str, Any]] = [
     {
         "slug": "quack-cloud",
         "group": "data-sources",
-        "sections": ["quack-local", "quack-remote", "cloud-storage"],
+        "sections": ["quack-local", "quack-ai-agents", "quack-remote", "cloud-storage"],
         "en": {
             "nav": "Quack, DuckLake & Cloud",
             "title": "Local & Remote Quack, DuckLake & S3 / GCS — TauSQL Documentation",
             "h1": "Quack, DuckLake & S3 / GCS",
-            "description": "Expose your local TauSQL database to Python, Jupyter, and DuckDB CLI via the built-in Local Quack server, connect to remote Quack / DuckLake, and query S3 or GCS buckets.",
-            "lead": "Connect Python, Jupyter, and the DuckDB CLI to TauSQL via localhost Quack, query remote Quack / DuckLake servers, or read directly from S3 and GCS.",
+            "description": "Expose your local TauSQL database to Python, Jupyter, DuckDB CLI, and Claude Code / Codex via the built-in Local Quack server, connect to remote Quack / DuckLake, and query S3 or GCS buckets.",
+            "lead": "Connect Python, Jupyter, DuckDB CLI, and AI coding agents (Claude Code & Codex) to TauSQL via localhost Quack, query remote Quack / DuckLake servers, or read directly from S3 and GCS.",
         },
         "ja": {
             "nav": "Quack・DuckLake・S3 / GCS",
             "title": "ローカル＆リモート Quack・DuckLake・S3 / GCS 連携 — TauSQL ドキュメント",
             "h1": "Quack・DuckLake・S3 / GCS",
-            "description": "Python / Jupyter / CLI から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。",
-            "lead": "ローカル Quack サーバーによる Python / Jupyter / CLI 連携、リモート Quack / DuckLake 接続、S3 / GCS からの直接クエリと取り込みを解説します。",
+            "description": "Python / Jupyter / CLI や Claude Code・Codex から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。",
+            "lead": "ローカル Quack サーバーによる Python / Jupyter / CLI・Claude Code / Codex 連携、リモート Quack / DuckLake 接続、S3 / GCS からの直接クエリと取り込みを解説します。",
         },
     },
     {

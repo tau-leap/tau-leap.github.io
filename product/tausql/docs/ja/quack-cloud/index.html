@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ローカル＆リモート Quack・DuckLake・S3 / GCS 連携 — TauSQL ドキュメント</title>
-  <meta name="description" content="Python / Jupyter / CLI から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。">
+  <meta name="description" content="Python / Jupyter / CLI や Claude Code・Codex から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。">
   <link rel="canonical" href="https://tauleap.com/product/tausql/docs/ja/quack-cloud/">
   <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/quack-cloud/">
   <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/quack-cloud/">
@@ -14,11 +14,11 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://tauleap.com/product/tausql/docs/ja/quack-cloud/">
   <meta property="og:title" content="ローカル＆リモート Quack・DuckLake・S3 / GCS 連携 — TauSQL ドキュメント">
-  <meta property="og:description" content="Python / Jupyter / CLI から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。">
+  <meta property="og:description" content="Python / Jupyter / CLI や Claude Code・Codex から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。">
   <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ローカル＆リモート Quack・DuckLake・S3 / GCS 連携 — TauSQL ドキュメント">
-  <meta name="twitter:description" content="Python / Jupyter / CLI から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。">
+  <meta name="twitter:description" content="Python / Jupyter / CLI や Claude Code・Codex から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。">
   <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <link rel="icon" href="../../../assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../../../assets/icon.png">
@@ -43,7 +43,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Quack・DuckLake・S3 / GCS",
-    "description": "Python / Jupyter / CLI から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。",
+    "description": "Python / Jupyter / CLI や Claude Code・Codex から接続できるローカル Quack サーバー、リモート Quack / DuckLake 接続、S3 / GCS クラウドストレージ連携を解説します。",
     "inLanguage": "ja",
     "dateModified": "2026-12-01",
     "url": "https://tauleap.com/product/tausql/docs/ja/quack-cloud/",
@@ -211,7 +211,7 @@
         </div>
 
         <h1 class="docs-hero-title">Quack・DuckLake・S3 / GCS</h1>
-        <p class="docs-page-lead">ローカル Quack サーバーによる Python / Jupyter / CLI 連携、<br>リモート Quack / DuckLake 接続、S3 / GCS からの直接クエリと取り込みを解説します。</p>
+        <p class="docs-page-lead">ローカル Quack サーバーによる Python / Jupyter / CLI・Claude Code / Codex 連携、<br>リモート Quack / DuckLake 接続、S3 / GCS からの直接クエリと取り込みを解説します。</p>
 
 <section class="doc-section" id="quack-local" data-keywords="ローカル quack サーバー localhost jupyter python duckdb cli トークン 再発行 稼働中 インジケーター">
           <h2>ローカル Quack サーバー（Jupyter / Python / CLI 接続） <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-local" aria-label="ローカル Quack サーバーへのリンク">#</a></h2>
@@ -275,6 +275,136 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
               ローカル Quack サーバーは <code>quack:localhost</code> のみに待ち受けを固定しており、<br>
               外部ネットワークへ公開されることはありません。<br>
               接続には発行済みトークンが必須です。
+            </p>
+          </div>
+        </section>
+
+<section class="doc-section" id="quack-ai-agents" data-keywords="claude code codex ai エージェント agents.md claude.md quack localhost duckdb cli mcp llm sql">
+          <h2>Claude Code / Codex から接続する <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-ai-agents" aria-label="Claude Code / Codex から接続するへのリンク">#</a></h2>
+          <p>
+            ターミナル上の <strong>Claude Code</strong> や <strong>Codex</strong><br>
+            （シェル実行できる AI エージェント）から、<br>
+            <code>quack:localhost</code> 経由で TauSQL の永続 DB<br>
+            （<code>main.duckdb</code>）へ直接クエリできます。<br>
+            ローカル MCP サーバーの追加構築や<br>
+            クラウドへのデータ送信は不要で、<br>
+            TauSQL を開いたまま競合なく分析できます。
+          </p>
+
+          <h3 id="ai-agents-prerequisites">前提条件 <a class="heading-anchor" href="#ai-agents-prerequisites" aria-label="前提条件へのリンク">#</a></h3>
+          <ul>
+            <li>
+              <strong>TauSQL でローカル Quack サーバーを有効化</strong>:<br>
+              <a href="#quack-local">ローカル Quack サーバー</a>の手順で<br>
+              サイドバーの <code>Quack</code> ボタンから<br>
+              <code>quack:localhost</code> を開始し、トークンをコピーします。
+            </li>
+            <li>
+              <strong>ターミナル側に DuckDB 2.0 を用意</strong>:<br>
+              エージェントが動作するシェル環境で<br>
+              <strong>DuckDB CLI（v2.0 以降）</strong>（<code>duckdb</code>）<br>
+              または <strong>Python <code>duckdb</code>（v2.0 以降）</strong>が<br>
+              実行できる状態にしておきます。
+            </li>
+            <li>
+              <strong>トークンを環境変数にセット</strong>:<br>
+              エージェント起動前に <code>TAUSQL_QUACK_TOKEN</code> 等の<br>
+              シェル環境変数へトークンを設定しておくと、<br>
+              プロジェクトファイルへ直書きせず安全に使えます。
+            </li>
+          </ul>
+
+          <h3 id="ai-agents-commands">エージェントが使う基本コマンド例 <a class="heading-anchor" href="#ai-agents-commands" aria-label="エージェントが使う基本コマンド例へのリンク">#</a></h3>
+          <p>
+            <code>-markdown</code> や <code>-json</code> で構造化出力し、<br>
+            スキーマ確認と <code>LIMIT</code> 付きクエリを組み合わせると<br>
+            AI エージェントが正確に結果を読み取れます。<br>
+            接続構文は<a href="#local-quack-connect">DuckDB CLI の接続例</a>と共通です<br>
+            （同じ <code>CREATE SECRET</code>・<code>ATTACH</code> は Python <code>duckdb</code> でも利用可能）：
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — quack:localhost のスキーマ確認・クエリ実行例</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt"># 1. TauSQL のローカル Quack モーダルからコピーしたトークンを設定</span>
+<span class="tok-kw">export</span> TAUSQL_QUACK_TOKEN=<span class="tok-str">'&lt;TOKEN&gt;'</span>
+
+<span class="tok-cmt"># 2. テーブル一覧を Markdown 形式で取得</span>
+duckdb -markdown -c <span class="tok-str">"
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  SHOW ALL TABLES;
+"</span>
+
+<span class="tok-cmt"># 3. 指定テーブルのカラム名・型を確認</span>
+duckdb -markdown -c <span class="tok-str">"
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  DESCRIBE tausql.main.&lt;table_name&gt;;
+"</span>
+
+<span class="tok-cmt"># 4. LIMIT 付きで JSON 出力（エージェントが解析しやすい形式）</span>
+duckdb -json -c <span class="tok-str">"
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  SELECT * FROM tausql.main.&lt;table_name&gt; LIMIT 20;
+"</span></code></pre>
+          </div>
+
+          <h3 id="ai-agents-prompt-template"><code>CLAUDE.md</code> / <code>AGENTS.md</code> 用プロンプトテンプレート <a class="heading-anchor" href="#ai-agents-prompt-template" aria-label="CLAUDE.md / AGENTS.md 用プロンプトテンプレートへのリンク">#</a></h3>
+          <p>
+            以下のスニペットを <code>CLAUDE.md</code>（Claude Code）や<br>
+            <code>AGENTS.md</code>（Codex）に貼るだけで、<br>
+            「スキーマ確認 → 集計や <code>LIMIT</code> 付きの安全な参照 →<br>
+            破壊的操作の事前確認」をエージェントへ自然に指示できます：
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">markdown — CLAUDE.md / AGENTS.md テンプレート</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code>## ローカル TauSQL データベース（quack:localhost）
+
+TauSQL 内のローカルデータを分析する際は、環境変数 `$TAUSQL_QUACK_TOKEN` の
+トークンを使って `duckdb` CLI 経由でクエリすること:
+
+```bash
+duckdb -markdown -c "
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  &lt;SQL&gt;
+"
+```
+
+ルール:
+1. 最初に `SHOW ALL TABLES;` と `DESCRIBE tausql.main.&lt;table&gt;;` でスキーマを確認する。
+2. 大量行をそのまま出さず、集計（`GROUP BY`・`SUMMARIZE`）
+   または `LIMIT`（例: `LIMIT 20`）を必ず付ける。
+3. 出力形式は `-markdown` または `-json` を使い、
+   `$TAUSQL_QUACK_TOKEN` の値は標準出力へ表示しない。
+4. 既定は読み取り専用（`SELECT` / `SHOW` / `DESCRIBE` / `SUMMARIZE`）とする。
+   `INSERT` / `UPDATE` / `DELETE` / `DROP` / `ALTER` / `CREATE` / `TRUNCATE`
+   などの変更・破壊的操作は実行前に必ず確認する。</code></pre>
+          </div>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">安全な運用の注意点</div>
+            <p>
+              <strong>localhost 固定・トークン必須</strong>:<br>
+              ローカル Quack サーバーは <code>quack:localhost</code> のみに待ち受けを固定しており、<br>
+              外部ネットワークへ公開されることはありません。<br>
+              トークンは <code>CLAUDE.md</code> / <code>AGENTS.md</code> に直書きせず<br>
+              シェルの環境変数で渡し、作業後は TauSQL 側で<br>
+              <strong>トークン再発行</strong>または<strong>停止</strong>を行ってください。
+            </p>
+            <p>
+              <strong>書き込み・削除 SQL の事前確認</strong>:<br>
+              <code>quack:localhost</code> はアプリ内蔵の永続 DB（<code>main.duckdb</code>）へ直接つながります。<br>
+              <code>INSERT</code> / <code>UPDATE</code> / <code>DELETE</code> / <code>DROP</code> /<br>
+              <code>ALTER</code> / <code>TRUNCATE</code> 等の変更 SQL は必ず実行前に確認し、<br>
+              参照時も集計や <code>LIMIT</code> で必要最小限の結果だけを<br>
+              ターミナル出力するよう運用してください。
             </p>
           </div>
         </section>

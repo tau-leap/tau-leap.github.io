@@ -1,0 +1,128 @@
+<section class="doc-section" id="quack-ai-agents" data-keywords="claude code codex ai agent agents.md claude.md quack localhost duckdb cli mcp llm sql">
+          <h2>Connect from Claude Code &amp; Codex <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-ai-agents" aria-label="Link to Connect from Claude Code &amp; Codex">#</a></h2>
+          <p>
+            Query TauSQL's persistent local database (<code>main.duckdb</code>)<br>
+            directly from terminal-based AI coding agents<br>
+            such as <strong>Claude Code</strong>, <strong>Codex</strong>,<br>
+            or any shell-capable agent over <code>quack:localhost</code>.<br>
+            No MCP server or cloud upload is needed—<br>
+            agents run SQL locally against your open TauSQL<br>
+            database with zero file-lock conflicts.
+          </p>
+
+          <h3 id="ai-agents-prerequisites">Prerequisites <a class="heading-anchor" href="#ai-agents-prerequisites" aria-label="Link to Prerequisites">#</a></h3>
+          <ul>
+            <li>
+              <strong>Enable TauSQL's Local Quack server</strong>:<br>
+              Follow <a href="#quack-local">Local Quack Server</a> to start<br>
+              <code>quack:localhost</code> from the sidebar <code>Quack</code> button<br>
+              and copy the issued token.
+            </li>
+            <li>
+              <strong>Install DuckDB 2.0 in your terminal</strong>:<br>
+              Make sure <strong>DuckDB CLI (v2.0+)</strong> (<code>duckdb</code>)<br>
+              or <strong>Python <code>duckdb</code> (v2.0+)</strong> is available<br>
+              in the shell where your agent runs.
+            </li>
+            <li>
+              <strong>Export the token as a shell variable</strong>:<br>
+              Set <code>TAUSQL_QUACK_TOKEN</code> in your terminal<br>
+              before launching the agent so the token<br>
+              never needs to be written into project files.
+            </li>
+          </ul>
+
+          <h3 id="ai-agents-commands">Basic Commands for AI Agents <a class="heading-anchor" href="#ai-agents-commands" aria-label="Link to Basic Commands for AI Agents">#</a></h3>
+          <p>
+            Agents parse structured output reliably when you combine<br>
+            <code>-markdown</code> or <code>-json</code> with bounded queries (<code>LIMIT</code>)<br>
+            and inspect schemas before selecting rows.<br>
+            The connection SQL matches the <a href="#local-quack-connect">DuckDB CLI snippet</a><br>
+            (the same <code>CREATE SECRET</code> and <code>ATTACH</code> statements also work via Python <code>duckdb</code>):
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — inspect schema &amp; query via quack:localhost</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt"># 1. Export the session token copied from TauSQL's Local Quack modal</span>
+<span class="tok-kw">export</span> TAUSQL_QUACK_TOKEN=<span class="tok-str">'&lt;TOKEN&gt;'</span>
+
+<span class="tok-cmt"># 2. List all tables in Markdown format</span>
+duckdb -markdown -c <span class="tok-str">"
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  SHOW ALL TABLES;
+"</span>
+
+<span class="tok-cmt"># 3. Inspect columns and types for a table</span>
+duckdb -markdown -c <span class="tok-str">"
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  DESCRIBE tausql.main.&lt;table_name&gt;;
+"</span>
+
+<span class="tok-cmt"># 4. Run a bounded query as JSON for structured parsing</span>
+duckdb -json -c <span class="tok-str">"
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  SELECT * FROM tausql.main.&lt;table_name&gt; LIMIT 20;
+"</span></code></pre>
+          </div>
+
+          <h3 id="ai-agents-prompt-template">Prompt Template for <code>CLAUDE.md</code> &amp; <code>AGENTS.md</code> <a class="heading-anchor" href="#ai-agents-prompt-template" aria-label="Link to Prompt Template for CLAUDE.md &amp; AGENTS.md">#</a></h3>
+          <p>
+            Paste this short snippet into your project's <code>CLAUDE.md</code> (Claude Code)<br>
+            or <code>AGENTS.md</code> (Codex).<br>
+            It guides the agent to inspect schemas first,<br>
+            keep queries aggregated or bounded with <code>LIMIT</code>,<br>
+            and ask before running any write or destructive SQL:
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">markdown — CLAUDE.md / AGENTS.md snippet</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code>## Local TauSQL Database (quack:localhost)
+
+When analyzing local datasets stored in TauSQL, query via `duckdb` CLI
+using the session token in `$TAUSQL_QUACK_TOKEN`:
+
+```bash
+duckdb -markdown -c "
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  &lt;SQL&gt;
+"
+```
+
+Rules:
+1. Check schemas first with `SHOW ALL TABLES;` and `DESCRIBE tausql.main.&lt;table&gt;;`.
+2. Prefer aggregations (`GROUP BY`, `SUMMARIZE`) or add `LIMIT`
+   (e.g. `LIMIT 20`) to keep output compact.
+3. Use `-markdown` or `-json` output, and never print `$TAUSQL_QUACK_TOKEN` to stdout.
+4. Default to read-only queries (`SELECT`, `SHOW`, `DESCRIBE`, `SUMMARIZE`).
+   Ask for confirmation before running write or destructive SQL
+   (`INSERT`, `UPDATE`, `DELETE`, `DROP`, `ALTER`, `CREATE`, `TRUNCATE`).</code></pre>
+          </div>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">Safe operation notes</div>
+            <p>
+              <strong>Localhost-only, token-protected</strong>:<br>
+              TauSQL binds the Local Quack server strictly to <code>quack:localhost</code><br>
+              and never exposes it to external networks.<br>
+              Keep the token in a shell environment variable rather than committing it<br>
+              to <code>CLAUDE.md</code> or <code>AGENTS.md</code>,<br>
+              and click <strong>Rotate token</strong> or <strong>Stop</strong> in TauSQL when done.
+            </p>
+            <p>
+              <strong>Confirm write or destructive SQL</strong>:<br>
+              <code>quack:localhost</code> connects directly to your persistent <code>main.duckdb</code>.<br>
+              Review and confirm any <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>,<br>
+              <code>DROP</code>, <code>ALTER</code>, or <code>TRUNCATE</code> statement before an agent runs it,<br>
+              and keep query output scoped with <code>LIMIT</code> or aggregations<br>
+              so only the rows you intend to share enter the agent's terminal output.
+            </p>
+          </div>
+        </section>

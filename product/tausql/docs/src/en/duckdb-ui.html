@@ -1,69 +1,51 @@
 <section class="doc-section" id="duckdb-ui" data-keywords="duckdb ui browser notebook localhost 4213 start_ui_server stop_ui_server ui extension ui.duckdb.org status bar footer experimental">
           <h2>DuckDB UI (Browser Notebook) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#duckdb-ui" aria-label="Link to DuckDB UI">#</a></h2>
           <p>
-            Launch DuckDB's official local browser UI (<strong>DuckDB UI</strong>)<br>
-            directly against TauSQL's in-app DuckDB process (<code>main.duckdb</code>)<br>
-            and your attached <code>.duckdb</code> files.<br>
-            Available as an <strong>experimental</strong> feature in both Core and Pro,<br>
-            with zero file-lock conflicts and no separate DuckDB setup.
+            Launch DuckDB's official local browser UI (<strong>DuckDB UI</strong>) directly against TauSQL's in-app DuckDB process (<code>main.duckdb</code>) and your attached <code>.duckdb</code> files.<br>
+            Available as an <strong>experimental</strong> feature in both Core and Pro, with zero file-lock conflicts and no separate DuckDB setup.
           </p>
 
           <h3 id="duckdb-ui-start">Start &amp; Open from the Status Bar <a class="heading-anchor" href="#duckdb-ui-start" aria-label="Link to Start &amp; Open from the Status Bar">#</a></h3>
           <p>
-            Control DuckDB UI anytime from the persistent status bar<br>
-            at the bottom of the TauSQL window<br>
-            (right next to the <strong>Quack</strong> indicator):
+            Control DuckDB UI anytime from the persistent status bar at the bottom of the TauSQL window (right next to the <strong>Quack</strong> indicator):
           </p>
           <ol>
             <li>
-              Click <strong><code>DuckDB UI: Stopped</code></strong> in the bottom status bar<br>
-              to open the quick control popover.
+              Click <strong><code>DuckDB UI: Stopped</code></strong> in the bottom status bar to open the quick control popover.
             </li>
             <li>
               Click <strong>Start</strong>.<br>
-              TauSQL installs and loads the DuckDB <code>ui</code> extension,<br>
-              starts the local server on <code>http://localhost:4213</code>,<br>
-              and turns the status dot green (<strong><code>DuckDB UI: Running</code></strong>).
+              TauSQL installs and loads the DuckDB <code>ui</code> extension, starts the local server on <code>http://localhost:4213</code>, and turns the status dot green (<strong><code>DuckDB UI: Running</code></strong>).
             </li>
             <li>
-              Click <strong>Open in browser</strong> in the popover—or click the<br>
-              one-click <strong><code>localhost:4213 ↗</code></strong> button in the status bar—<br>
-              to open DuckDB UI in your default browser.<br>
+              Click <strong>Open in browser</strong> in the popover—or click the one-click <strong><code>localhost:4213 ↗</code></strong> button in the status bar— to open DuckDB UI in your default browser.<br>
               You can also click <strong>Copy URL</strong> to paste it into any browser tab.
             </li>
             <li>
-              Click <strong>Stop</strong> in the popover when you are done<br>
-              (runs <code>CALL stop_ui_server();</code>).<br>
+              Click <strong>Stop</strong> in the popover when you are done (runs <code>CALL stop_ui_server();</code>).<br>
               Exiting TauSQL also stops the DuckDB UI server automatically.
             </li>
           </ol>
           <p>
             Need full status details or error output?<br>
-            Click <strong>Open details…</strong> at the bottom of the popover<br>
-            to open the dedicated <strong>DuckDB UI</strong> dialog<br>
-            (with Start, Stop, Open in browser, and Copy URL controls).
+            Click <strong>Open details…</strong> at the bottom of the popover to open the dedicated <strong>DuckDB UI</strong> dialog (with Start, Stop, Open in browser, and Copy URL controls).
           </p>
 
           <h3 id="duckdb-ui-how-it-works">How It Connects to Your Databases <a class="heading-anchor" href="#duckdb-ui-how-it-works" aria-label="Link to How It Connects to Your Databases">#</a></h3>
           <ul>
             <li>
               <strong>Same DuckDB process as TauSQL</strong>:<br>
-              Runs <code>INSTALL ui; LOAD ui;</code> and <code>CALL start_ui_server();</code><br>
-              inside TauSQL's active DuckDB engine.<br>
-              Starting the server does not auto-open a browser window,<br>
-              so you open it only when ready.
+              Runs <code>INSTALL ui; LOAD ui;</code> and <code>CALL start_ui_server();</code> inside TauSQL's active DuckDB engine.<br>
+              Starting the server does not auto-open a browser window, so you open it only when ready.
             </li>
             <li>
               <strong>Automatic re-ATTACH for external <code>.duckdb</code> files</strong>:<br>
-              On every start, TauSQL refreshes every attached local <code>.duckdb</code> file<br>
-              so both <strong>TauSQL local DB</strong> (<code>main.duckdb</code>) and<br>
-              your <strong>Attached .duckdb</strong> files appear in DuckDB UI.<br>
+              On every start, TauSQL refreshes every attached local <code>.duckdb</code> file so both <strong>TauSQL local DB</strong> (<code>main.duckdb</code>) and your <strong>Attached .duckdb</strong> files appear in DuckDB UI.<br>
               (External file count follows your plan: Core 1 file / Pro multiple files.)
             </li>
             <li>
               <strong>Independent of the Local Quack server</strong>:<br>
-              Use DuckDB UI on <code>http://localhost:4213</code> for interactive browser notebooks,<br>
-              or <a href="#quack-local">Local Quack Server</a> (<code>quack:localhost</code>) for Python, CLI, and AI agents.<br>
+              Use DuckDB UI on <code>http://localhost:4213</code> for interactive browser notebooks, or <a href="#quack-local">Local Quack Server</a> (<code>quack:localhost</code>) for Python, CLI, and AI agents.<br>
               Each can be started or stopped independently—or run side by side.
             </li>
           </ul>
@@ -72,8 +54,7 @@
           <div class="callout callout-tip">
             <div class="callout-title">Queries and data stay local</div>
             <p>
-              SQL execution and table data stay inside your local TauSQL process<br>
-              at <code>http://localhost:4213</code>.<br>
+              SQL execution and table data stay inside your local TauSQL process at <code>http://localhost:4213</code>.<br>
               MotherDuck sign-in inside DuckDB UI is strictly opt-in.
             </p>
           </div>
@@ -81,15 +62,13 @@
             <div class="callout-title">Internet access &amp; experimental status</div>
             <p>
               <strong>Internet connection required</strong>:<br>
-              An internet connection is needed on first start to install the DuckDB <code>ui</code> extension,<br>
-              and to load browser UI assets from <code>ui.duckdb.org</code> when rendering the page.
+              An internet connection is needed on first start to install the DuckDB <code>ui</code> extension, and to load browser UI assets from <code>ui.duckdb.org</code> when rendering the page.
             </p>
             <p>
               <strong>Experimental feature</strong>:<br>
               DuckDB UI is offered as an experimental integration.<br>
               Make sure port <code>4213</code> is not already in use by another DuckDB process.<br>
-              If an attached <code>.duckdb</code> file was moved or unavailable,<br>
-              TauSQL reports a warning without blocking the UI server.
+              If an attached <code>.duckdb</code> file was moved or unavailable, TauSQL reports a warning without blocking the UI server.
             </p>
           </div>
         </section>

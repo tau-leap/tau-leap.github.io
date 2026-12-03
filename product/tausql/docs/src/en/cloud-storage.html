@@ -6,9 +6,7 @@
           <ul>
             <li>
               <strong>Configure credentials</strong> in <code>Settings → Cloud Storage</code>:<br>
-              Choose S3 Access Key / Secret (plus optional Session Token,<br>
-              Region, Custom Endpoint, and URL style),<br>
-              AWS <code>credential_chain</code>, or GCS HMAC keys.
+              Choose S3 Access Key / Secret (plus optional Session Token, Region, Custom Endpoint, and URL style), AWS <code>credential_chain</code>, or GCS HMAC keys.
             </li>
             <li>
               <strong>Direct query &amp; Cloud URL import</strong>:<br>
@@ -16,13 +14,11 @@
             </li>
             <li>
               <strong>Security</strong>:<br>
-              Secrets stay solely in the OS Keychain / Credential Manager<br>
-              (region/endpoint metadata lives in <code>cloud_storage.json</code>), and secret values are masked in error output.
+              Secrets stay solely in the OS Keychain / Credential Manager (region/endpoint metadata lives in <code>cloud_storage.json</code>), and secret values are masked in error output.
             </li>
             <li>
               <strong>Runtime extensions</strong>:<br>
-              Loads DuckDB's <code>httpfs</code> extension at runtime<br>
-              (plus <code>aws</code> for <code>credential_chain</code>) and caches it locally after the first download.
+              Loads DuckDB's <code>httpfs</code> extension at runtime (plus <code>aws</code> for <code>credential_chain</code>) and caches it locally after the first download.
             </li>
           </ul>
           <div class="code-block">

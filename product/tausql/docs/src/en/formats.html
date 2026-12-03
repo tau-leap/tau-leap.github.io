@@ -1,8 +1,7 @@
 <section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 encoding gz gzip finder dock open file associations import formats">
           <h2>Supported Import Formats <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#formats" aria-label="Link to Supported Import Formats">#</a></h2>
           <p>
-            Import local tabular, spreadsheet, and semi-structured files<br>
-            (including gzip-compressed variants) completely offline via drag-and-drop, file picker, Finder/Dock, or CLI:
+            Import local tabular, spreadsheet, and semi-structured files (including gzip-compressed variants) completely offline via drag-and-drop, file picker, Finder/Dock, or CLI:
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -29,7 +28,7 @@
                 </tr>
                 <tr>
                   <td><strong>Excel</strong></td>
-                  <td><code>.xlsx</code></td>
+                  <td>—</td>
                   <td>Built-in ZIP container</td>
                   <td>Parsed offline in Rust (<code>calamine</code>)— no DuckDB extension download required.<br>Imports the <strong>first worksheet</strong> with preview, header toggle, and type overrides.<br>Included in <strong>Core (Free)</strong>.</td>
                 </tr>
@@ -41,8 +40,8 @@
                 </tr>
                 <tr>
                   <td><strong>JSON / NDJSON</strong></td>
-                  <td><code>.json</code>, <code>.jsonl</code>,<br><code>.ndjson</code></td>
-                  <td><code>.json.gz</code>, <code>.jsonl.gz</code>,<br><code>.ndjson.gz</code></td>
+                  <td><code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code></td>
+                  <td><code>.json.gz</code>, <code>.jsonl.gz</code>, <code>.ndjson.gz</code></td>
                   <td>Supports JSON arrays and newline-delimited JSON.</td>
                 </tr>
               </tbody>
@@ -54,8 +53,7 @@
             Japanese business CSV/TSV files encoded in <strong>Shift_JIS (CP932)</strong> can be imported directly without pre-converting them.
           </p>
           <p>
-            For uncompressed <code>.csv</code> and <code>.tsv</code> files,<br>
-            TauSQL streams and checks UTF-8 (with optional BOM) first.<br>
+            For uncompressed <code>.csv</code> and <code>.tsv</code> files, TauSQL streams and checks UTF-8 (with optional BOM) first.<br>
             If invalid UTF-8, it verifies strict Shift_JIS (CP932) round-trip validity in 64 KiB chunks (rejecting control/binary false positives) and transparently converts to a temporary UTF-8 file.<br>
             Your source file is never modified.<br>
             Works consistently across GUI drop, Finder/Dock, and CLI <code>tausql import</code>.
@@ -63,21 +61,16 @@
 
           <h3 id="finder-dock-open">Opening Files from Finder, Dock &amp; OS Associations <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Link to Opening Files from Finder, Dock &amp; OS Associations">#</a></h3>
           <p>
-            TauSQL registers OS file associations for <code>.csv</code>, <code>.tsv</code>,<br>
-            <code>.parquet</code>, <code>.pq</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, <code>.xlsx</code>, <code>.duckdb</code>, and <code>.sql</code>.<br>
-            Double-clicking, <strong>Open With → TauSQL</strong>, dropping on Dock, or <code>open -a TauSQL &lt;file&gt;</code> routes each file automatically<br>
-            (reusing the running window when already open):
+            TauSQL registers OS file associations for <code>.csv</code>, <code>.tsv</code>, <code>.parquet</code>, <code>.pq</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, Excel, <code>.duckdb</code>, and <code>.sql</code>.<br>
+            Double-clicking, <strong>Open With → TauSQL</strong>, dropping on Dock, or <code>open -a TauSQL &lt;file&gt;</code> routes each file automatically (reusing the running window when already open):
           </p>
           <ul>
             <li>
-              <strong>Data files</strong> (<code>.csv</code>, <code>.tsv</code>, <code>.parquet</code>, <code>.pq</code>,<br>
-              <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, <code>.xlsx</code>, and <code>.gz</code>)<br>
-              → opens the <strong>Import Preview</strong> dialog.
+              <strong>Data files</strong> (<code>.csv</code>, <code>.tsv</code>, <code>.parquet</code>, <code>.pq</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, Excel, and <code>.gz</code>) → opens the <strong>Import Preview</strong> dialog.
             </li>
             <li><strong><code>.duckdb</code> files</strong> → attaches under <em>DuckDB on this device</em>.</li>
             <li>
-              <strong><code>.sql</code> files</strong> → opens directly in the SQL editor<br>
-              (prompting if you have unsaved edits).
+              <strong><code>.sql</code> files</strong> → opens directly in the SQL editor (prompting if you have unsaved edits).
             </li>
           </ul>
         </section>

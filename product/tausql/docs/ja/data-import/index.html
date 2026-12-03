@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>対応ファイル形式・プレビュー・大量取り込み — TauSQL ドキュメント</title>
-  <meta name="description" content="CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel（.xlsx）・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。">
+  <meta name="description" content="CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。">
   <link rel="canonical" href="https://tauleap.com/product/tausql/docs/ja/data-import/">
   <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/data-import/">
   <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/data-import/">
@@ -14,11 +14,11 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://tauleap.com/product/tausql/docs/ja/data-import/">
   <meta property="og:title" content="対応ファイル形式・プレビュー・大量取り込み — TauSQL ドキュメント">
-  <meta property="og:description" content="CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel（.xlsx）・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。">
+  <meta property="og:description" content="CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。">
   <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="対応ファイル形式・プレビュー・大量取り込み — TauSQL ドキュメント">
-  <meta name="twitter:description" content="CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel（.xlsx）・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。">
+  <meta name="twitter:description" content="CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。">
   <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <link rel="icon" href="../../../assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../../../assets/icon.png">
@@ -43,7 +43,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "ファイル形式・インポート",
-    "description": "CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel（.xlsx）・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。",
+    "description": "CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。",
     "inLanguage": "ja",
     "dateModified": "2026-12-02",
     "url": "https://tauleap.com/product/tausql/docs/ja/data-import/",
@@ -211,15 +211,13 @@
         </div>
 
         <h1 class="docs-hero-title">ファイル形式・インポート</h1>
-        <p class="docs-page-lead">CSV / TSV・Parquet・JSON・Excel（.xlsx）の対応仕様、プレビューでの列型変更や追記、Pro の大量マージ取り込みを解説します。</p>
+        <p class="docs-page-lead">CSV / TSV・Parquet・JSON・Excel の対応仕様、プレビューでの列型変更や追記、Pro の大量マージ取り込みを解説します。</p>
 
 <section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 文字コード gz gzip finder dock ファイル関連付け インポート 対応形式">
           <h2>対応ファイル形式 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#formats" aria-label="対応ファイル形式へのリンク">#</a></h2>
           <p>
-            ドラッグ＆ドロップ、ファイル選択ダイアログ、<br>
-            Finder / Dock、CLI から取り込めます。<br>
-            以下のローカル形式（gzip 圧縮を含む）に<br>
-            完全オフラインで対応しています。
+            ドラッグ＆ドロップ、ファイル選択ダイアログ、Finder / Dock、CLI から取り込めます。<br>
+            以下のローカル形式（gzip 圧縮を含む）に完全オフラインで対応しています。
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -236,19 +234,19 @@
                   <td><strong>CSV</strong></td>
                   <td><code>.csv</code></td>
                   <td><code>.csv.gz</code></td>
-                  <td>ヘッダ自動判定・切替・列型上書きに対応。<br>非圧縮時は <strong>Shift_JIS（CP932）</strong>を<br>自動で UTF-8 変換します。</td>
+                  <td>ヘッダ自動判定・切替・列型上書きに対応。<br>非圧縮時は <strong>Shift_JIS（CP932）</strong>を自動で UTF-8 変換します。</td>
                 </tr>
                 <tr>
                   <td><strong>TSV</strong></td>
                   <td><code>.tsv</code></td>
                   <td><code>.tsv.gz</code></td>
-                  <td>タブ区切りテキスト。<br>ヘッダ切替・列型上書きに対応。<br>非圧縮時は <strong>Shift_JIS（CP932）</strong>を<br>自動で UTF-8 変換します。</td>
+                  <td>タブ区切りテキスト。<br>ヘッダ切替・列型上書きに対応。<br>非圧縮時は <strong>Shift_JIS（CP932）</strong>を自動で UTF-8 変換します。</td>
                 </tr>
                 <tr>
                   <td><strong>Excel</strong></td>
-                  <td><code>.xlsx</code></td>
+                  <td>—</td>
                   <td>ZIP 内蔵圧縮</td>
-                  <td>Rust（<code>calamine</code>）で完全オフライン読込。<br>DuckDB 拡張のダウンロードは不要です。<br><strong>先頭シート</strong>をプレビュー・ヘッダ切替・<br>列型上書き付きで取り込みます。<br><strong>Core（無料）</strong>で利用可能。</td>
+                  <td>Rust（<code>calamine</code>）で完全オフライン読込。<br>DuckDB 拡張のダウンロードは不要です。<br><strong>先頭シート</strong>をプレビュー・ヘッダ切替・列型上書き付きで取り込みます。</td>
                 </tr>
                 <tr>
                   <td><strong>Parquet</strong></td>
@@ -258,9 +256,9 @@
                 </tr>
                 <tr>
                   <td><strong>JSON / NDJSON</strong></td>
-                  <td><code>.json</code>, <code>.jsonl</code>,<br><code>.ndjson</code></td>
-                  <td><code>.json.gz</code>, <code>.jsonl.gz</code>,<br><code>.ndjson.gz</code></td>
-                  <td>JSON 配列および改行区切り JSON<br>（JSONL / NDJSON）に対応。</td>
+                  <td><code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code></td>
+                  <td><code>.json.gz</code>, <code>.jsonl.gz</code>, <code>.ndjson.gz</code></td>
+                  <td>JSON 配列および改行区切り JSON （JSONL / NDJSON）に対応。</td>
                 </tr>
               </tbody>
             </table>
@@ -268,38 +266,24 @@
 
           <h3 id="shift-jis-auto">Shift_JIS（CP932）CSV / TSV の自動 UTF-8 変換 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#shift-jis-auto" aria-label="Shift_JIS 自動 UTF-8 変換へのリンク">#</a></h3>
           <p>
-            業務システムや日本の Excel が出力した<br>
-            <strong>Shift_JIS（CP932）</strong> の CSV / TSV を、<br>
-            事前の文字コード変換なしで取り込めます。
+            業務システムや日本の Excel が出力した<strong>Shift_JIS（CP932）</strong> の CSV / TSV を、事前の文字コード変換なしで取り込めます。
           </p>
           <p>
-            非圧縮の <code>.csv</code> / <code>.tsv</code> は、<br>
-            まず UTF-8（BOM 付き可）を検証します。<br>
-            UTF-8 でない場合は 64 KiB チャンク単位で<br>
-            Shift_JIS 往復一致と制御文字を検査。<br>
-            安全な一時 UTF-8 ファイルへ自動変換して<br>
-            取り込みます（元ファイルは不変）。<br>
-            GUI・Finder / Dock・CLI（<code>tausql import</code>）で<br>
-            すべて同じように動作します。
+            非圧縮の <code>.csv</code> / <code>.tsv</code> は、まず UTF-8（BOM 付き可）を検証します。<br>
+            UTF-8 でない場合は 64 KiB チャンク単位でShift_JIS 往復一致と制御文字を検査。<br>
+            安全な一時 UTF-8 ファイルへ自動変換して取り込みます（元ファイルは不変）。<br>
+            GUI・Finder / Dock・CLI（<code>tausql import</code>）ですべて同じように動作します。
           </p>
 
           <h3 id="finder-dock-open">Finder / Dock ドロップ・OS ファイル関連付け <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Finder / Dock ドロップへのリンク">#</a></h3>
           <p>
-            <code>.csv</code>・<code>.tsv</code>・<code>.parquet</code>・<code>.pq</code>・<br>
-            <code>.json</code>・<code>.jsonl</code>・<code>.ndjson</code>・<br>
-            <code>.xlsx</code>・<code>.duckdb</code>・<code>.sql</code> の<br>
-            OS ファイル関連付けに対応しています。<br>
-            ダブルクリック、「このアプリケーションで開く」、<br>
-            Dock へのドロップ、<code>open -a TauSQL &lt;file&gt;</code> で<br>
-            種別ごとに自動振り分けされます<br>
-            （起動中は既存ウィンドウを再利用）：
+            <code>.csv</code>・<code>.tsv</code>・<code>.parquet</code>・<code>.pq</code>・<code>.json</code>・<code>.jsonl</code>・<code>.ndjson</code>・Excel・<code>.duckdb</code>・<code>.sql</code> の OS ファイル関連付けに対応しています。<br>
+            ダブルクリック、「このアプリケーションで開く」、Dock へのドロップ、<code>open -a TauSQL &lt;file&gt;</code> で種別ごとに自動振り分けされます（起動中は既存ウィンドウを再利用）：
           </p>
           <ul>
             <li>
               <strong>データファイル</strong>:<br>
-              <code>.csv</code> / <code>.tsv</code> / <code>.parquet</code> / <code>.pq</code> /<br>
-              <code>.json</code> / <code>.jsonl</code> / <code>.ndjson</code> / <code>.xlsx</code>（<code>.gz</code> 含）<br>
-              → <strong>インポートプレビュー</strong> を開きます。
+              <code>.csv</code> / <code>.tsv</code> / <code>.parquet</code> / <code>.pq</code> / <code>.json</code> / <code>.jsonl</code> / <code>.ndjson</code> / Excel（<code>.gz</code> 含） → <strong>インポートプレビュー</strong> を開きます。
             </li>
             <li><strong><code>.duckdb</code> ファイル</strong>:<br><em>端末内の DuckDB</em> 接続として追加します。</li>
             <li>
@@ -313,70 +297,52 @@
 <section class="doc-section" id="import-preview" data-keywords="プレビュー ヘッダ 列型 推論 追記 新規カラム バックグラウンド xlsx">
           <h2>インポートプレビュー・列型・追記 <a class="heading-anchor" href="#import-preview" aria-label="インポートプレビュー・列型・追記へのリンク">#</a></h2>
           <p>
-            ファイルを選択・ドロップすると、<br>
-            先頭ファイルを基準に全ファイルを解析。<br>
+            ファイルを選択・ドロップすると、先頭ファイルを基準に全ファイルを解析。<br>
             <strong>インポート内容の確認</strong>ダイアログが表示されます。
           </p>
           <ul>
             <li>
               <strong>ファイルごとの検証</strong>:<br>
-              ファイル名・ヘッダ有無・列数・拡張子・<br>
-              行数・一致状態を一覧表示します。<br>
-              不一致行は赤く強調表示され、<br>
-              <strong>エラー行のみ</strong>・<strong>エラーなしを全選択</strong>・<br>
-              <strong>全解除</strong> で対象を絞り込めます。
+              ファイル名・ヘッダ有無・列数・拡張子・行数・一致状態を一覧表示します。<br>
+              不一致行は赤く強調表示され、<strong>エラー行のみ</strong>・<strong>エラーなしを全選択</strong>・<strong>全解除</strong> で対象を絞り込めます。
             </li>
             <li>
               <strong>ヘッダ設定の調整</strong>:<br>
               ヘッダ列をクリックして個別にあり／なしを切替。<br>
-              <strong>ヘッダをすべてあり</strong>／<strong>すべてなし</strong>の<br>
-              一括操作も可能です。
+              <strong>ヘッダをすべてあり</strong>／<strong>すべてなし</strong>の一括操作も可能です。
             </li>
             <li>
               <strong>バックグラウンド処理</strong>:<br>
-              巨大ファイルもバックグラウンドで取り込み、<br>
-              進行中オーバーレイを表示します。<br>
-              完了後はファイル一覧・行数・<br>
-              スキップ件数・失敗詳細を結果表示します。
+              巨大ファイルもバックグラウンドで取り込み、進行中オーバーレイを表示します。<br>
+              完了後はファイル一覧・行数・スキップ件数・失敗詳細を結果表示します。
             </li>
           </ul>
 
           <h3 id="column-type-override">列型の自動推論と事前変更 <a class="heading-anchor" href="#column-type-override" aria-label="列型の自動推論と事前変更へのリンク">#</a></h3>
           <p>
-            先頭ファイルから DuckDB が推論した<br>
-            列型を一覧表示します。<br>
-            CSV / TSV / Excel（<code>.xlsx</code>）/ JSON では<br>
-            取り込み前に任意の型へ変更でき、<br>
+            先頭ファイルから DuckDB が推論した列型を一覧表示します。<br>
+            CSV / TSV / Excel / JSON では取り込み前に任意の型へ変更できます。<br>
             <strong>推論型に戻す</strong> でリセットも可能です。<br>
             選択できる主な DuckDB 型:
           </p>
           <p>
-            <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>,<br>
-            <code>FLOAT</code>, <code>DECIMAL</code>, <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>,<br>
-            <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>,<br>
-            <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>,<br>
-            <code>TINYINT</code>, <code>BLOB</code>
+            <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>, <code>FLOAT</code>, <code>DECIMAL</code>, <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>, <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, <code>BLOB</code>
           </p>
           <div class="callout">
             <div class="callout-title">型変換に関する注意</div>
             <p>
-              指定した型へ変換できない値が含まれる場合、<br>
-              インポートは安全に失敗します。<br>
+              指定した型へ変換できない値が含まれる場合、インポートはエラーで失敗します。<br>
               Parquet は本来のスキーマ型をそのまま使います。
             </p>
           </div>
 
           <h3 id="append-new-columns">既存テーブルへの追記と新規カラム追加 <a class="heading-anchor" href="#append-new-columns" aria-label="既存テーブルへの追記と新規カラム追加へのリンク">#</a></h3>
           <p>
-            モードを <strong>既存テーブルに追記</strong> に切り替えるか、<br>
-            テーブル管理の <strong>ファイル追加</strong> を使うと、<br>
-            既存テーブルへ追記できます。
+            モードを <strong>既存テーブルに追記</strong> に切り替えるか、テーブル管理の <strong>ファイル追加</strong> を使うと、既存テーブルへ追記できます。
           </p>
           <p>
-            既存テーブルにない列が含まれる場合、<br>
-            <strong>新規カラムの追加確認</strong>ダイアログを表示。<br>
-            承認すると自動で <code>ADD COLUMN</code> を実行し<br>
-            追記します（既存行は <code>NULL</code>）。<br>
+            既存テーブルにない列が含まれる場合、<strong>新規カラムの追加確認</strong>ダイアログを表示。<br>
+            承認すると自動で <code>ADD COLUMN</code> を実行し追記します（既存行は <code>NULL</code>）。<br>
             なお、ビューにはファイルを追加できません。
           </p>
         </section>
@@ -385,24 +351,18 @@
           <h2>大量ファイル＆マージ取り込み <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#bulk-merge" aria-label="大量ファイル＆マージ取り込みへのリンク">#</a></h2>
           <p>
             <strong>Core（無料）</strong>でも 11 件以上をプレビュー可能。<br>
-            確定時に選択しているファイルが<br>
-            <strong>10 ファイル以下</strong> なら無料で取り込めます。
+            確定時に選択しているファイルが<strong>10 ファイル以下</strong> なら無料で取り込めます。
           </p>
           <ul>
             <li>
               <strong>11 ファイル以上の一括取り込み</strong>（<code>pro.bulk_import</code>）:<br>
-              確定時に 11 件以上のファイルを<br>
-              一度に取り込めます。
+              確定時に 11 件以上のファイルを一度に取り込めます。
             </li>
             <li>
               <strong>マージしてからインポート</strong>（<code>pro.merge_import</code>）:<br>
-              11 件以上がすべて同一形式の非圧縮 CSV<br>
-              （または非圧縮 TSV）で、<br>
-              ヘッダ有無が揃っている場合に選択可能。<br>
-              元ファイルを変えず内部で結合して<br>
-              1 回で取り込むため高速化します。<br>
-              ヘッダあり時は 2 件目以降の<br>
-              ヘッダ行を自動で除去します。
+              11 件以上がすべて同一形式の非圧縮 CSV（または非圧縮 TSV）で、ヘッダ有無が揃っている場合に選択可能。<br>
+              元ファイルを変えず内部で結合して1 回で取り込むため高速化します。<br>
+              ヘッダあり時は 2 件目以降のヘッダ行を自動で除去します。
             </li>
           </ul>
         </section>

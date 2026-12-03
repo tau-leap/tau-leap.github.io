@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>File Import, Formats &amp; Bulk Merge — TauSQL Documentation</title>
-  <meta name="description" content="Import CSV (with Shift_JIS auto UTF-8 conversion), TSV, Parquet, JSON/NDJSON, offline Excel (.xlsx), and .gz files with preview, column type overrides, append, and bulk merge.">
+  <meta name="description" content="Import CSV (with Shift_JIS auto UTF-8 conversion), TSV, Parquet, JSON/NDJSON, offline Excel, and .gz files with preview, column type overrides, append, and bulk merge.">
   <link rel="canonical" href="https://tauleap.com/product/tausql/docs/data-import/">
   <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/data-import/">
   <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/data-import/">
@@ -14,11 +14,11 @@
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:url" content="https://tauleap.com/product/tausql/docs/data-import/">
   <meta property="og:title" content="File Import, Formats &amp; Bulk Merge — TauSQL Documentation">
-  <meta property="og:description" content="Import CSV (with Shift_JIS auto UTF-8 conversion), TSV, Parquet, JSON/NDJSON, offline Excel (.xlsx), and .gz files with preview, column type overrides, append, and bulk merge.">
+  <meta property="og:description" content="Import CSV (with Shift_JIS auto UTF-8 conversion), TSV, Parquet, JSON/NDJSON, offline Excel, and .gz files with preview, column type overrides, append, and bulk merge.">
   <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="File Import, Formats &amp; Bulk Merge — TauSQL Documentation">
-  <meta name="twitter:description" content="Import CSV (with Shift_JIS auto UTF-8 conversion), TSV, Parquet, JSON/NDJSON, offline Excel (.xlsx), and .gz files with preview, column type overrides, append, and bulk merge.">
+  <meta name="twitter:description" content="Import CSV (with Shift_JIS auto UTF-8 conversion), TSV, Parquet, JSON/NDJSON, offline Excel, and .gz files with preview, column type overrides, append, and bulk merge.">
   <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/icon.png">
@@ -43,7 +43,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "File Import & Formats",
-    "description": "Import CSV (with Shift_JIS auto UTF-8 conversion), TSV, Parquet, JSON/NDJSON, offline Excel (.xlsx), and .gz files with preview, column type overrides, append, and bulk merge.",
+    "description": "Import CSV (with Shift_JIS auto UTF-8 conversion), TSV, Parquet, JSON/NDJSON, offline Excel, and .gz files with preview, column type overrides, append, and bulk merge.",
     "inLanguage": "en",
     "dateModified": "2026-12-02",
     "url": "https://tauleap.com/product/tausql/docs/data-import/",
@@ -211,13 +211,12 @@
         </div>
 
         <h1 class="docs-hero-title">File Import &amp; Formats</h1>
-        <p class="docs-page-lead">Import CSV, TSV, Parquet, JSON, and offline Excel (.xlsx) files with automatic Shift_JIS detection, preview, column type overrides, append, and Pro bulk merge.</p>
+        <p class="docs-page-lead">Import CSV, TSV, Parquet, JSON, and offline Excel files with automatic Shift_JIS detection, preview, column type overrides, append, and Pro bulk merge.</p>
 
 <section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 encoding gz gzip finder dock open file associations import formats">
           <h2>Supported Import Formats <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#formats" aria-label="Link to Supported Import Formats">#</a></h2>
           <p>
-            Import local tabular, spreadsheet, and semi-structured files<br>
-            (including gzip-compressed variants) completely offline via drag-and-drop, file picker, Finder/Dock, or CLI:
+            Import local tabular, spreadsheet, and semi-structured files (including gzip-compressed variants) completely offline via drag-and-drop, file picker, Finder/Dock, or CLI:
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -244,7 +243,7 @@
                 </tr>
                 <tr>
                   <td><strong>Excel</strong></td>
-                  <td><code>.xlsx</code></td>
+                  <td>—</td>
                   <td>Built-in ZIP container</td>
                   <td>Parsed offline in Rust (<code>calamine</code>)— no DuckDB extension download required.<br>Imports the <strong>first worksheet</strong> with preview, header toggle, and type overrides.<br>Included in <strong>Core (Free)</strong>.</td>
                 </tr>
@@ -256,8 +255,8 @@
                 </tr>
                 <tr>
                   <td><strong>JSON / NDJSON</strong></td>
-                  <td><code>.json</code>, <code>.jsonl</code>,<br><code>.ndjson</code></td>
-                  <td><code>.json.gz</code>, <code>.jsonl.gz</code>,<br><code>.ndjson.gz</code></td>
+                  <td><code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code></td>
+                  <td><code>.json.gz</code>, <code>.jsonl.gz</code>, <code>.ndjson.gz</code></td>
                   <td>Supports JSON arrays and newline-delimited JSON.</td>
                 </tr>
               </tbody>
@@ -269,8 +268,7 @@
             Japanese business CSV/TSV files encoded in <strong>Shift_JIS (CP932)</strong> can be imported directly without pre-converting them.
           </p>
           <p>
-            For uncompressed <code>.csv</code> and <code>.tsv</code> files,<br>
-            TauSQL streams and checks UTF-8 (with optional BOM) first.<br>
+            For uncompressed <code>.csv</code> and <code>.tsv</code> files, TauSQL streams and checks UTF-8 (with optional BOM) first.<br>
             If invalid UTF-8, it verifies strict Shift_JIS (CP932) round-trip validity in 64 KiB chunks (rejecting control/binary false positives) and transparently converts to a temporary UTF-8 file.<br>
             Your source file is never modified.<br>
             Works consistently across GUI drop, Finder/Dock, and CLI <code>tausql import</code>.
@@ -278,21 +276,16 @@
 
           <h3 id="finder-dock-open">Opening Files from Finder, Dock &amp; OS Associations <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Link to Opening Files from Finder, Dock &amp; OS Associations">#</a></h3>
           <p>
-            TauSQL registers OS file associations for <code>.csv</code>, <code>.tsv</code>,<br>
-            <code>.parquet</code>, <code>.pq</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, <code>.xlsx</code>, <code>.duckdb</code>, and <code>.sql</code>.<br>
-            Double-clicking, <strong>Open With → TauSQL</strong>, dropping on Dock, or <code>open -a TauSQL &lt;file&gt;</code> routes each file automatically<br>
-            (reusing the running window when already open):
+            TauSQL registers OS file associations for <code>.csv</code>, <code>.tsv</code>, <code>.parquet</code>, <code>.pq</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, Excel, <code>.duckdb</code>, and <code>.sql</code>.<br>
+            Double-clicking, <strong>Open With → TauSQL</strong>, dropping on Dock, or <code>open -a TauSQL &lt;file&gt;</code> routes each file automatically (reusing the running window when already open):
           </p>
           <ul>
             <li>
-              <strong>Data files</strong> (<code>.csv</code>, <code>.tsv</code>, <code>.parquet</code>, <code>.pq</code>,<br>
-              <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, <code>.xlsx</code>, and <code>.gz</code>)<br>
-              → opens the <strong>Import Preview</strong> dialog.
+              <strong>Data files</strong> (<code>.csv</code>, <code>.tsv</code>, <code>.parquet</code>, <code>.pq</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, Excel, and <code>.gz</code>) → opens the <strong>Import Preview</strong> dialog.
             </li>
             <li><strong><code>.duckdb</code> files</strong> → attaches under <em>DuckDB on this device</em>.</li>
             <li>
-              <strong><code>.sql</code> files</strong> → opens directly in the SQL editor<br>
-              (prompting if you have unsaved edits).
+              <strong><code>.sql</code> files</strong> → opens directly in the SQL editor (prompting if you have unsaved edits).
             </li>
           </ul>
         </section>
@@ -306,8 +299,7 @@
             <li>
               <strong>Per-file validation</strong>:<br>
               Shows file name, header status, column count, extension, rows, and Match status.<br>
-              Mismatched files appear in red; use <strong>Errors only</strong>,<br>
-              <strong>Select all without errors</strong>, or <strong>Clear all</strong> to filter imports.
+              Mismatched files appear in red; use <strong>Errors only</strong>, <strong>Select all without errors</strong>, or <strong>Clear all</strong> to filter imports.
             </li>
             <li>
               <strong>Header controls</strong>:<br>
@@ -323,13 +315,11 @@
           <h3 id="column-type-override">Column Type Inference &amp; Overrides <a class="heading-anchor" href="#column-type-override" aria-label="Link to Column Type Inference &amp; Overrides">#</a></h3>
           <p>
             DuckDB infers column types from the first file.<br>
-            For CSV, TSV, Excel (<code>.xlsx</code>), and JSON, you can override any column's target type (or click <strong>Reset to inferred</strong>).<br>
+            For CSV, TSV, Excel, and JSON, you can override any column's target type (or click <strong>Reset to inferred</strong>).<br>
             Supported type choices include:
           </p>
           <p>
-            <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>, <code>FLOAT</code>, <code>DECIMAL</code>,<br>
-            <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>,<br>
-            <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, <code>BLOB</code>.
+            <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>, <code>FLOAT</code>, <code>DECIMAL</code>, <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>, <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, <code>BLOB</code>.
           </p>
           <div class="callout">
             <div class="callout-title">Note on type conversion</div>
@@ -344,10 +334,8 @@
             Switch to <strong>Append to existing table</strong> (or click <strong>Add files</strong> in Table Management) to load more files into an existing table.
           </p>
           <p>
-            If incoming files include columns missing from the target table,<br>
-            TauSQL shows a <strong>Confirm new columns</strong> dialog with inferred types.<br>
-            Confirming runs <code>ADD COLUMN</code> before appending<br>
-            (existing rows get <code>NULL</code>). Views do not accept file appends.
+            If incoming files include columns missing from the target table, TauSQL shows a <strong>Confirm new columns</strong> dialog with inferred types.<br>
+            Confirming runs <code>ADD COLUMN</code> before appending (existing rows get <code>NULL</code>). Views do not accept file appends.
           </p>
         </section>
 
@@ -364,8 +352,7 @@
             </li>
             <li>
               <strong>Merge Then Import</strong> (<code>pro.merge_import</code>):<br>
-              Available when 11+ checked files are all uncompressed <code>.csv</code><br>
-              (or all uncompressed <code>.tsv</code>) with matching header settings.<br>
+              Available when 11+ checked files are all uncompressed <code>.csv</code> (or all uncompressed <code>.tsv</code>) with matching header settings.<br>
               Streams files into a single import pass for faster ingestion without modifying source files (auto-stripping extra headers).
             </li>
           </ul>

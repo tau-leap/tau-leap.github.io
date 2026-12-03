@@ -7,8 +7,7 @@
             <li>
               <strong>Per-file validation</strong>:<br>
               Shows file name, header status, column count, extension, rows, and Match status.<br>
-              Mismatched files appear in red; use <strong>Errors only</strong>,<br>
-              <strong>Select all without errors</strong>, or <strong>Clear all</strong> to filter imports.
+              Mismatched files appear in red; use <strong>Errors only</strong>, <strong>Select all without errors</strong>, or <strong>Clear all</strong> to filter imports.
             </li>
             <li>
               <strong>Header controls</strong>:<br>
@@ -24,13 +23,11 @@
           <h3 id="column-type-override">Column Type Inference &amp; Overrides <a class="heading-anchor" href="#column-type-override" aria-label="Link to Column Type Inference &amp; Overrides">#</a></h3>
           <p>
             DuckDB infers column types from the first file.<br>
-            For CSV, TSV, Excel (<code>.xlsx</code>), and JSON, you can override any column's target type (or click <strong>Reset to inferred</strong>).<br>
+            For CSV, TSV, Excel, and JSON, you can override any column's target type (or click <strong>Reset to inferred</strong>).<br>
             Supported type choices include:
           </p>
           <p>
-            <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>, <code>FLOAT</code>, <code>DECIMAL</code>,<br>
-            <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>,<br>
-            <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, <code>BLOB</code>.
+            <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>, <code>FLOAT</code>, <code>DECIMAL</code>, <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>, <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, <code>BLOB</code>.
           </p>
           <div class="callout">
             <div class="callout-title">Note on type conversion</div>
@@ -45,9 +42,7 @@
             Switch to <strong>Append to existing table</strong> (or click <strong>Add files</strong> in Table Management) to load more files into an existing table.
           </p>
           <p>
-            If incoming files include columns missing from the target table,<br>
-            TauSQL shows a <strong>Confirm new columns</strong> dialog with inferred types.<br>
-            Confirming runs <code>ADD COLUMN</code> before appending<br>
-            (existing rows get <code>NULL</code>). Views do not accept file appends.
+            If incoming files include columns missing from the target table, TauSQL shows a <strong>Confirm new columns</strong> dialog with inferred types.<br>
+            Confirming runs <code>ADD COLUMN</code> before appending (existing rows get <code>NULL</code>). Views do not accept file appends.
           </p>
         </section>

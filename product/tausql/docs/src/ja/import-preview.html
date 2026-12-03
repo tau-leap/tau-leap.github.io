@@ -1,70 +1,52 @@
 <section class="doc-section" id="import-preview" data-keywords="プレビュー ヘッダ 列型 推論 追記 新規カラム バックグラウンド xlsx">
           <h2>インポートプレビュー・列型・追記 <a class="heading-anchor" href="#import-preview" aria-label="インポートプレビュー・列型・追記へのリンク">#</a></h2>
           <p>
-            ファイルを選択・ドロップすると、<br>
-            先頭ファイルを基準に全ファイルを解析。<br>
+            ファイルを選択・ドロップすると、先頭ファイルを基準に全ファイルを解析。<br>
             <strong>インポート内容の確認</strong>ダイアログが表示されます。
           </p>
           <ul>
             <li>
               <strong>ファイルごとの検証</strong>:<br>
-              ファイル名・ヘッダ有無・列数・拡張子・<br>
-              行数・一致状態を一覧表示します。<br>
-              不一致行は赤く強調表示され、<br>
-              <strong>エラー行のみ</strong>・<strong>エラーなしを全選択</strong>・<br>
-              <strong>全解除</strong> で対象を絞り込めます。
+              ファイル名・ヘッダ有無・列数・拡張子・行数・一致状態を一覧表示します。<br>
+              不一致行は赤く強調表示され、<strong>エラー行のみ</strong>・<strong>エラーなしを全選択</strong>・<strong>全解除</strong> で対象を絞り込めます。
             </li>
             <li>
               <strong>ヘッダ設定の調整</strong>:<br>
               ヘッダ列をクリックして個別にあり／なしを切替。<br>
-              <strong>ヘッダをすべてあり</strong>／<strong>すべてなし</strong>の<br>
-              一括操作も可能です。
+              <strong>ヘッダをすべてあり</strong>／<strong>すべてなし</strong>の一括操作も可能です。
             </li>
             <li>
               <strong>バックグラウンド処理</strong>:<br>
-              巨大ファイルもバックグラウンドで取り込み、<br>
-              進行中オーバーレイを表示します。<br>
-              完了後はファイル一覧・行数・<br>
-              スキップ件数・失敗詳細を結果表示します。
+              巨大ファイルもバックグラウンドで取り込み、進行中オーバーレイを表示します。<br>
+              完了後はファイル一覧・行数・スキップ件数・失敗詳細を結果表示します。
             </li>
           </ul>
 
           <h3 id="column-type-override">列型の自動推論と事前変更 <a class="heading-anchor" href="#column-type-override" aria-label="列型の自動推論と事前変更へのリンク">#</a></h3>
           <p>
-            先頭ファイルから DuckDB が推論した<br>
-            列型を一覧表示します。<br>
-            CSV / TSV / Excel（<code>.xlsx</code>）/ JSON では<br>
-            取り込み前に任意の型へ変更でき、<br>
+            先頭ファイルから DuckDB が推論した列型を一覧表示します。<br>
+            CSV / TSV / Excel / JSON では取り込み前に任意の型へ変更できます。<br>
             <strong>推論型に戻す</strong> でリセットも可能です。<br>
             選択できる主な DuckDB 型:
           </p>
           <p>
-            <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>,<br>
-            <code>FLOAT</code>, <code>DECIMAL</code>, <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>,<br>
-            <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>,<br>
-            <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>,<br>
-            <code>TINYINT</code>, <code>BLOB</code>
+            <code>VARCHAR</code>, <code>BIGINT</code>, <code>INTEGER</code>, <code>DOUBLE</code>, <code>FLOAT</code>, <code>DECIMAL</code>, <code>DECIMAL(18,3)</code>, <code>BOOLEAN</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code>, <code>TIME</code>, <code>JSON</code>, <code>UUID</code>, <code>HUGEINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, <code>BLOB</code>
           </p>
           <div class="callout">
             <div class="callout-title">型変換に関する注意</div>
             <p>
-              指定した型へ変換できない値が含まれる場合、<br>
-              インポートは安全に失敗します。<br>
+              指定した型へ変換できない値が含まれる場合、インポートは安全に失敗します。<br>
               Parquet は本来のスキーマ型をそのまま使います。
             </p>
           </div>
 
           <h3 id="append-new-columns">既存テーブルへの追記と新規カラム追加 <a class="heading-anchor" href="#append-new-columns" aria-label="既存テーブルへの追記と新規カラム追加へのリンク">#</a></h3>
           <p>
-            モードを <strong>既存テーブルに追記</strong> に切り替えるか、<br>
-            テーブル管理の <strong>ファイル追加</strong> を使うと、<br>
-            既存テーブルへ追記できます。
+            モードを <strong>既存テーブルに追記</strong> に切り替えるか、テーブル管理の <strong>ファイル追加</strong> を使うと、既存テーブルへ追記できます。
           </p>
           <p>
-            既存テーブルにない列が含まれる場合、<br>
-            <strong>新規カラムの追加確認</strong>ダイアログを表示。<br>
-            承認すると自動で <code>ADD COLUMN</code> を実行し<br>
-            追記します（既存行は <code>NULL</code>）。<br>
+            既存テーブルにない列が含まれる場合、<strong>新規カラムの追加確認</strong>ダイアログを表示。<br>
+            承認すると自動で <code>ADD COLUMN</code> を実行し追記します（既存行は <code>NULL</code>）。<br>
             なお、ビューにはファイルを追加できません。
           </p>
         </section>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ</title>
-  <meta name="description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel（.xlsx）のオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
+  <meta name="description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excelのオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
   <link rel="canonical" href="https://tauleap.com/product/tausql/docs/ja/">
   <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/">
   <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/">
@@ -14,11 +14,11 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://tauleap.com/product/tausql/docs/ja/">
   <meta property="og:title" content="TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ">
-  <meta property="og:description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel（.xlsx）のオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
+  <meta property="og:description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excelのオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
   <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ">
-  <meta name="twitter:description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel（.xlsx）のオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
+  <meta name="twitter:description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excelのオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
   <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/icon.png">
@@ -43,7 +43,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "TauSQL ドキュメント",
-    "description": "TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel（.xlsx）のオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。",
+    "description": "TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excelのオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。",
     "inLanguage": "ja",
     "dateModified": "2026-12-02",
     "url": "https://tauleap.com/product/tausql/docs/ja/",
@@ -204,17 +204,12 @@
 
 <h1 class="docs-hero-title">TauSQL ドキュメント</h1>
         <p class="docs-lead">
-          TauSQL は <strong>DuckDB 2.0</strong> を内蔵した、<br>
-          ローカル完結型の SQL デスクトップアプリです。<br><br>
-          CSV・TSV・Parquet・JSON・Excel 形式を<br>
-          永続化された DuckDB に取り込めます。<br>
-          S3 / GCS からのファイル取得や、<br>
-          リモート Quack / DuckLake 連携にも対応。<br>
-          オフラインのまま SQL 分析や簡易チャート、<br>
-          <code>SUMMARIZE</code> の確認ができます。<br>
-          ローカル Quack サーバーとして起動すれば、<br>
-          Python / Jupyter / CLI / AI エージェントからも接続可能。<br>
-          ステータスバーから <strong>DuckDB UI</strong> をブラウザ起動して分析もできます。
+          TauSQL は <strong>DuckDB 2.0</strong> を内蔵した、ローカル完結型の SQL デスクトップアプリです。<br>
+          CSV・TSV・Parquet・JSON・Excel 形式を永続化された DuckDB に取り込めます。<br>
+          ローカル環境での高速な SQL 分析が可能です。<br>
+
+          S3 / GCS からのファイル取得や、リモート Quack / DuckLake 連携にも対応。<br>
+          ローカル Quack サーバーとして起動し、Python / Jupyter / CLI / AI エージェントでの分析が可能。
         </p>
 
         <div class="quick-cards">
@@ -226,7 +221,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>クイックスタート</h3>
-            <p>インストールから最初の取り込み、<br>SQL 実行・書き出しまでの流れ。</p>
+            <p>インストールから最初の取り込み、SQL 実行・書き出しまでの流れ。</p>
           </a>
           <a class="quick-card" href="data-import/#formats">
             <div class="quick-card-head">
@@ -236,7 +231,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>データインポート</h3>
-            <p>CSV・TSV・Parquet・JSON・Excel、<br>URL・Finder / Dock・CLI 取り込み。</p>
+            <p>CSV・TSV・Parquet・JSON・Excel、URL・Finder / Dock・CLI 取り込み。</p>
           </a>
           <a class="quick-card" href="sql-analysis/#sql-editor">
             <div class="quick-card-head">
@@ -246,7 +241,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>SQL エディタ・グラフ・SUMMARIZE</h3>
-            <p>補完・整形・複数文タブ・フィルタ、<br>SVG グラフ・EXPLAIN・SUMMARIZE。</p>
+            <p>補完・整形・複数文タブ・フィルタ、SVG グラフ・EXPLAIN・SUMMARIZE。</p>
           </a>
           <a class="quick-card" href="quack-cloud/#quack-local">
             <div class="quick-card-head">
@@ -256,55 +251,48 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>Quack・DuckDB UI・S3 / GCS</h3>
-            <p>ローカル Quack サーバーや DuckDB UI、<br>外部 <code>.duckdb</code>・S3 / GCS 連携。</p>
+            <p>ローカル Quack サーバーや DuckDB UI、外部 <code>.duckdb</code>・S3 / GCS 連携。</p>
           </a>
         </div>
 
         <div class="callout">
           <div class="callout-title">ドキュメント内のバッジについて</div>
           <p>
-            <span class="badge badge-pro">Pro</span> 機能は 10 日間の試用期間と<br>
-            Pro プランで利用できます。<br>
-            <span class="badge badge-core">Core</span> 機能および特に記載のない箇所は、<br>
-            すべて無料で利用できます。
+            <span class="badge badge-pro">Pro</span> 機能は 10 日間の試用期間と Pro プランで利用できます。<br>
+            <span class="badge badge-core">Core</span> 機能および特に記載のない箇所は、すべて無料で利用できます。
           </p>
         </div>
 
 <section class="doc-section" id="overview" data-keywords="概要 アーキテクチャ 構成図 duckdb tauri ローカル オフライン 分析 quack サーバー duckdb ui localhost 4213 python jupyter cli s3 gcs 出力">
           <h2>概要 <a class="heading-anchor" href="#overview" aria-label="概要へのリンク">#</a></h2>
           <p>
-            TauSQL は <strong>DuckDB 2.0</strong> を内蔵した、<br>
-            デスクトップ向け SQL 分析ツールです。<br>
-            DB サーバーの構築やファイルのアップロード、<br>
-            クラウドアカウントの登録は不要です。
+            TauSQL は <strong>DuckDB 2.0</strong> を内蔵した、デスクトップ向け SQL 分析ツールです。<br>
+            DB サーバーの構築やファイルのアップロード、クラウドアカウントの登録は不要です。
           </p>
           <div class="info-grid">
             <div class="info-card">
               <h4>ローカル完結＆永続化</h4>
-              <p>テーブル・SQL 履歴・設定は<br><code>main.duckdb</code> に保存。<br>再起動してもそのまま残ります。</p>
+              <p>テーブル・SQL 履歴・設定は<code>main.duckdb</code> に保存。<br>再起動してもそのまま残ります。</p>
             </div>
             <div class="info-card">
               <h4>アカウント不要・解析なし</h4>
-              <p>利用解析やテレメトリはありません。<br>外部通信は更新確認、ライセンス検証、<br>明示したリモート接続時のみです。</p>
+              <p>利用解析やテレメトリはありません。<br>外部通信は更新確認、ライセンス検証、明示したリモート接続時のみです。</p>
             </div>
             <div class="info-card">
               <h4>大規模ファイル対応</h4>
-              <p>バックグラウンド取り込みと仮想表、<br>DuckDB の列指向エンジンにより<br>数千万行でも軽快に動きます。</p>
+              <p>バックグラウンド取り込みと仮想表、 DuckDB の列指向エンジンにより数千万行でも軽快に動きます。</p>
             </div>
             <div class="info-card">
               <h4>Core はずっと無料</h4>
-              <p>初回起動から 10 日間は全機能を試用可。<br>試用後も Core は無料で使え、<br>既存データも消えません。</p>
+              <p>初回起動から 10 日間は全機能を試用可。<br>試用後も Core は無料で使え、既存データも消えません。</p>
             </div>
           </div>
 
           <h3 id="architecture-overview">アーキテクチャ構成 <a class="heading-anchor" href="#architecture-overview" aria-label="アーキテクチャ構成へのリンク">#</a></h3>
           <p>
             TauSQL は <strong>Local PC</strong> 内で完結して動作します。<br>
-            ローカルファイルや S3 / GCS を取り込み、<br>
-            必要なら<a href="quack-cloud/#quack-remote">リモート Quack サーバー</a>へ接続。<br>
-            <a href="quack-cloud/#quack-local">ローカル Quack サーバー</a>経由で Python / Jupyter や CLI・AI エージェントと連携でき、<br>
-            ブラウザ上で使える <a href="quack-cloud/#duckdb-ui">DuckDB UI</a> や<br>
-            ファイル・表コピー・グラフ出力までつなぎます。
+            ローカルファイルや S3 / GCS を取り込み、必要なら<a href="quack-cloud/#quack-remote">リモート Quack サーバー</a>へ接続。<br>
+            <a href="quack-cloud/#quack-local">ローカル Quack サーバー</a>経由で Python / Jupyter や CLI・AI エージェントと連携でき、ブラウザ上で使える <a href="quack-cloud/#duckdb-ui">DuckDB UI</a> やファイル・表コピー・グラフ出力までつなぎます。
           </p>
           <figure class="arch-diagram-card">
             <div class="arch-diagram-canvas">
@@ -348,7 +336,7 @@
                   <rect x="26" y="164" width="152" height="90" rx="9" class="arch-card"/>
                   <text x="102" y="190" text-anchor="middle" class="arch-label-title">ファイル</text>
                   <text x="102" y="210" text-anchor="middle" class="arch-label-sub">CSV · TSV · Parquet</text>
-                  <text x="102" y="226" text-anchor="middle" class="arch-label-sub">JSON · Excel (.xlsx)</text>
+                  <text x="102" y="226" text-anchor="middle" class="arch-label-sub">JSON · Excel</text>
                   <text x="102" y="243" text-anchor="middle" class="arch-label-mono">Shift_JIS · .gz</text>
 
                   <!-- S3 / GCS -->
@@ -447,11 +435,8 @@
             </div>
             <figcaption class="arch-diagram-caption">
               Local PC 上で DuckDB 2.0 を内蔵実行します。<br>
-              ローカルファイルや S3 / GCS を取り込み、<br>
-              リモート Quack / DuckLake へも接続可能。<br>
-              <code>quack:localhost</code> 経由で Python・CLI・AI エージェントと連携し、<br>
-              ブラウザで使える <a href="quack-cloud/#duckdb-ui">DuckDB UI</a>（<code>http://localhost:4213</code>）や<br>
-              各種出力まで一貫対応します。
+              ローカルファイルや S3 / GCS を取り込み、リモート Quack / DuckLake へも接続可能。<br>
+              <code>quack:localhost</code> 経由で Python・CLI・AI エージェントと連携し、ブラウザで使える <a href="quack-cloud/#duckdb-ui">DuckDB UI</a>（<code>http://localhost:4213</code>）や各種出力まで一貫対応します。
             </figcaption>
           </figure>
         </section>

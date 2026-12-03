@@ -1,45 +1,30 @@
 <section class="doc-section" id="quack-ai-agents" data-keywords="claude code codex ai エージェント agents.md claude.md quack localhost duckdb cli mcp llm sql">
           <h2>Claude Code / Codex から接続する <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-ai-agents" aria-label="Claude Code / Codex から接続するへのリンク">#</a></h2>
           <p>
-            ターミナル上の <strong>Claude Code</strong> や <strong>Codex</strong><br>
-            （シェル実行できる AI エージェント）から、<br>
-            <code>quack:localhost</code> 経由で TauSQL の永続 DB<br>
-            （<code>main.duckdb</code>）へ直接クエリできます。<br>
-            ローカル MCP サーバーの追加構築や<br>
-            クラウドへのデータ送信は不要で、<br>
-            TauSQL を開いたまま競合なく分析できます。
+            ターミナル上の <strong>Claude Code</strong> や <strong>Codex</strong> （シェル実行できる AI エージェント）から、 <code>quack:localhost</code> 経由で TauSQL の永続 DB （<code>main.duckdb</code>）へ直接クエリできます。<br>
+            ローカル MCP サーバーの追加構築やクラウドへのデータ送信は不要で、 TauSQL を開いたまま競合なく分析できます。
           </p>
 
           <h3 id="ai-agents-prerequisites">前提条件 <a class="heading-anchor" href="#ai-agents-prerequisites" aria-label="前提条件へのリンク">#</a></h3>
           <ul>
             <li>
               <strong>TauSQL でローカル Quack サーバーを有効化</strong>:<br>
-              <a href="#quack-local">ローカル Quack サーバー</a>の手順で<br>
-              画面下部ステータスバーの <strong><code>Quack</code></strong> インジケーターから<br>
-              <code>quack:localhost</code> を開始し、トークンをコピーします。
+              <a href="#quack-local">ローカル Quack サーバー</a>の手順で画面下部ステータスバーの <strong><code>Quack</code></strong> インジケーターから <code>quack:localhost</code> を開始し、トークンをコピーします。
             </li>
             <li>
               <strong>ターミナル側に DuckDB 2.0 を用意</strong>:<br>
-              エージェントが動作するシェル環境で<br>
-              <strong>DuckDB CLI（v2.0 以降）</strong>（<code>duckdb</code>）<br>
-              または <strong>Python <code>duckdb</code>（v2.0 以降）</strong>が<br>
-              実行できる状態にしておきます。
+              エージェントが動作するシェル環境で <strong>DuckDB CLI（v2.0 以降）</strong>（<code>duckdb</code>）または <strong>Python <code>duckdb</code>（v2.0 以降）</strong>が実行できる状態にしておきます。
             </li>
             <li>
               <strong>トークンを環境変数にセット</strong>:<br>
-              エージェント起動前に <code>TAUSQL_QUACK_TOKEN</code> 等の<br>
-              シェル環境変数へトークンを設定しておくと、<br>
-              プロジェクトファイルへ直書きせず安全に使えます。
+              エージェント起動前に <code>TAUSQL_QUACK_TOKEN</code> 等のシェル環境変数へトークンを設定しておくと、プロジェクトファイルへ直書きせず安全に使えます。
             </li>
           </ul>
 
           <h3 id="ai-agents-commands">エージェントが使う基本コマンド例 <a class="heading-anchor" href="#ai-agents-commands" aria-label="エージェントが使う基本コマンド例へのリンク">#</a></h3>
           <p>
-            <code>-markdown</code> や <code>-json</code> で構造化出力し、<br>
-            スキーマ確認と <code>LIMIT</code> 付きクエリを組み合わせると<br>
-            AI エージェントが正確に結果を読み取れます。<br>
-            接続構文は<a href="#local-quack-connect">DuckDB CLI の接続例</a>と共通です<br>
-            （同じ <code>CREATE SECRET</code>・<code>ATTACH</code> は Python <code>duckdb</code> でも利用可能）：
+            <code>-markdown</code> や <code>-json</code> で構造化出力し、スキーマ確認と <code>LIMIT</code> 付きクエリを組み合わせると AI エージェントが正確に結果を読み取れます。<br>
+            接続構文は<a href="#local-quack-connect">DuckDB CLI の接続例</a>と共通です（同じ <code>CREATE SECRET</code>・<code>ATTACH</code> は Python <code>duckdb</code> でも利用可能）：
           </p>
           <div class="code-block">
             <div class="code-header">
@@ -73,10 +58,7 @@ duckdb -json -c <span class="tok-str">"
 
           <h3 id="ai-agents-prompt-template"><code>CLAUDE.md</code> / <code>AGENTS.md</code> 用プロンプトテンプレート <a class="heading-anchor" href="#ai-agents-prompt-template" aria-label="CLAUDE.md / AGENTS.md 用プロンプトテンプレートへのリンク">#</a></h3>
           <p>
-            以下のスニペットを <code>CLAUDE.md</code>（Claude Code）や<br>
-            <code>AGENTS.md</code>（Codex）に貼るだけで、<br>
-            「スキーマ確認 → 集計や <code>LIMIT</code> 付きの安全な参照 →<br>
-            破壊的操作の事前確認」をエージェントへ自然に指示できます：
+            以下のスニペットを <code>CLAUDE.md</code>（Claude Code）や <code>AGENTS.md</code>（Codex）に貼るだけで、「スキーマ確認 → 集計や <code>LIMIT</code> 付きの安全な参照 → 破壊的操作の事前確認」をエージェントへ自然に指示できます：
           </p>
           <div class="code-block">
             <div class="code-header">
@@ -111,19 +93,13 @@ duckdb -markdown -c "
             <div class="callout-title">安全な運用の注意点</div>
             <p>
               <strong>localhost 固定・トークン必須</strong>:<br>
-              ローカル Quack サーバーは <code>quack:localhost</code> のみに待ち受けを固定しており、<br>
-              外部ネットワークへ公開されることはありません。<br>
-              トークンは <code>CLAUDE.md</code> / <code>AGENTS.md</code> に直書きせず<br>
-              シェルの環境変数で渡し、作業後は TauSQL 側で<br>
-              <strong>トークン再発行</strong>または<strong>停止</strong>を行ってください。
+              ローカル Quack サーバーは <code>quack:localhost</code> のみに待ち受けを固定しており、外部ネットワークへ公開されることはありません。<br>
+              トークンは <code>CLAUDE.md</code> / <code>AGENTS.md</code> に直書きせずシェルの環境変数で渡し、作業後は TauSQL 側で<strong>トークン再発行</strong>または<strong>停止</strong>を行ってください。
             </p>
             <p>
               <strong>書き込み・削除 SQL の事前確認</strong>:<br>
               <code>quack:localhost</code> はアプリ内蔵の永続 DB（<code>main.duckdb</code>）へ直接つながります。<br>
-              <code>INSERT</code> / <code>UPDATE</code> / <code>DELETE</code> / <code>DROP</code> /<br>
-              <code>ALTER</code> / <code>TRUNCATE</code> 等の変更 SQL は必ず実行前に確認し、<br>
-              参照時も集計や <code>LIMIT</code> で必要最小限の結果だけを<br>
-              ターミナル出力するよう運用してください。
+              <code>INSERT</code> / <code>UPDATE</code> / <code>DELETE</code> / <code>DROP</code> / <code>ALTER</code> / <code>TRUNCATE</code> 等の変更 SQL は必ず実行前に確認し、参照時も集計や <code>LIMIT</code> で必要最小限の結果だけをターミナル出力するよう運用してください。
             </p>
           </div>
         </section>

@@ -216,8 +216,7 @@
 <section class="doc-section" id="results-grid" data-keywords="virtual scroll result grid copy tsv markdown table right click context menu">
           <h2>Result Grid &amp; Clipboard Copy <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#results-grid" aria-label="Link to Result Grid &amp; Clipboard Copy">#</a></h2>
           <p>
-            Results render in a virtualized table<br>
-            (<code>@tanstack/react-virtual</code>) with type coloring and auto-measured column widths (64 px–480 px).
+            Results render in a virtualized table (<code>@tanstack/react-virtual</code>) with type coloring and auto-measured column widths (64 px–480 px).
           </p>
           <ul>
             <li>
@@ -227,8 +226,7 @@
             </li>
             <li>
               <strong>TSV &amp; cell copy</strong>:<br>
-              Press <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> to copy as TSV<br>
-              (ready for Excel or spreadsheets).
+              Press <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> to copy as TSV (ready for Excel or spreadsheets).
             </li>
             <li>
               <strong>GFM Markdown table copy</strong>:<br>
@@ -237,8 +235,7 @@
             </li>
             <li>
               <strong>Context menu</strong>:<br>
-              Right-click any row for <strong>Copy</strong>,<br>
-              <strong>Copy with column names</strong>, and <strong>Copy as Markdown table</strong>.
+              Right-click any row for <strong>Copy</strong>, <strong>Copy with column names</strong>, and <strong>Copy as Markdown table</strong>.
             </li>
           </ul>
         </section>
@@ -250,8 +247,7 @@
               <strong>DuckDB-backed Column Filter &amp; Sort</strong>:<br>
               Click a header to cycle <code>ASC → DESC → Clear</code>, or <kbd>Shift</kbd>+Click for priority multi-column sorting.<br>
               Open the filter popover for <code>ILIKE</code> substring search, numeric/date ranges, or <code>NULL</code> / <code>NOT NULL</code>.<br>
-              TauSQL wraps your query and re-runs<br>
-              <code>WHERE</code> / <code>ORDER BY</code> in DuckDB, so filters apply across <strong>all rows</strong>—including charts and exports.
+              TauSQL wraps your query and re-runs <code>WHERE</code> / <code>ORDER BY</code> in DuckDB, so filters apply across <strong>all rows</strong>—including charts and exports.
             </li>
             <li>
               <strong>Simple Chart View (<code>GRAPH</code>)</strong>:<br>
@@ -280,31 +276,28 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>CSV / TSV</strong><br>(<code>.csv</code>, <code>.tsv</code>)</td>
+                  <td><strong>CSV / TSV</strong> (<code>.csv</code>, <code>.tsv</code>)</td>
                   <td><span class="badge badge-core">Core</span></td>
                   <td>
-                    <strong>Encoding</strong>: UTF-8, UTF-8 with BOM, or Shift_JIS (unmappable chars become <code>?</code>)<br>
-                    <strong>Separator</strong>: Comma, Tab, Semicolon, Pipe, or custom single character<br>
-                    <strong>Header</strong>: Include / omit · <strong>Line ending</strong>: LF / CRLF<br>
-                    <strong>Quotes</strong>: <code>"</code> or <code>'</code> · <strong>Frequency</strong>: Minimal / All / None
+                    <strong>Encoding</strong>: UTF-8, UTF-8 with BOM, or Shift_JIS (unmappable chars become <code>?</code>) <strong>Separator</strong>: Comma, Tab, Semicolon, Pipe, or custom single character <strong>Header</strong>: Include / omit · <strong>Line ending</strong>: LF / CRLF <strong>Quotes</strong>: <code>"</code> or <code>'</code> · <strong>Frequency</strong>: Minimal / All / None
                   </td>
                 </tr>
                 <tr>
-                  <td><strong>Excel</strong><br>(<code>.xlsx</code>)</td>
+                  <td><strong>Excel</strong></td>
                   <td><span class="badge badge-core">Core</span></td>
                   <td>
                     Written offline in Rust (<code>rust_xlsxwriter</code>) with bold headers and native Date/Time formats.<br>
                     Integers beyond ±2<sup>53</sup> are stored as text.<br>
-                    Supports up to 1,048,576 rows<br>(1,048,575 data rows) and 16,384 columns.
+                    Supports up to 1,048,576 rows (1,048,575 data rows) and 16,384 columns.
                   </td>
                 </tr>
                 <tr>
-                  <td><strong>Parquet</strong><br>(<code>.parquet</code>)</td>
+                  <td><strong>Parquet</strong> (<code>.parquet</code>)</td>
                   <td><span class="badge badge-pro">Pro</span></td>
                   <td>High-compression columnar output ideal for pipelines and large datasets.</td>
                 </tr>
                 <tr>
-                  <td><strong>JSON / NDJSON</strong><br>(<code>.json</code>, <code>.ndjson</code>,<br><code>.jsonl</code>)</td>
+                  <td><strong>JSON / NDJSON</strong> (<code>.json</code>, <code>.ndjson</code>, <code>.jsonl</code>)</td>
                   <td><span class="badge badge-pro">Pro</span></td>
                   <td>Exports as a JSON array (<code>.json</code>) or newline-delimited JSON (<code>.ndjson</code> / <code>.jsonl</code>).</td>
                 </tr>
@@ -316,8 +309,7 @@
 <section class="doc-section" id="export-table" data-keywords="export to table create append materialize result pro">
           <h2>Export to Table <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#export-table" aria-label="Link to Export to Table">#</a></h2>
           <p>
-            Click <strong>Export to table</strong> (<code>pro.export_to_table</code>) to re-run your query and materialize <strong>all rows</strong><br>
-            (ignoring display caps) into a DuckDB table:
+            Click <strong>Export to table</strong> (<code>pro.export_to_table</code>) to re-run your query and materialize <strong>all rows</strong> (ignoring display caps) into a DuckDB table:
           </p>
           <ul>
             <li>
@@ -326,8 +318,7 @@
             </li>
             <li>
               <strong>Append to existing table</strong>:<br>
-              Review the positional <strong>Column mapping</strong> check—<br>
-              TauSQL validates column count and names first.
+              Review the positional <strong>Column mapping</strong> check— TauSQL validates column count and names first.
             </li>
           </ul>
         </section>

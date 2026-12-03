@@ -48,14 +48,14 @@ PAGES: list[dict[str, Any]] = [
             "nav": "Overview",
             "title": "TauSQL Documentation — Local-First DuckDB SQL Desktop App",
             "h1": "TauSQL Documentation",
-            "description": "Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel (.xlsx) into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter/AI agents, built-in DuckDB UI, remote Quack / DuckLake, S3/GCS, and Core vs Pro.",
+            "description": "Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter/AI agents, built-in DuckDB UI, remote Quack / DuckLake, S3/GCS, and Core vs Pro.",
             "lead": "",
         },
         "ja": {
             "nav": "概要",
             "title": "TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ",
             "h1": "TauSQL ドキュメント",
-            "description": "TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel（.xlsx）のオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。",
+            "description": "TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excelのオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。",
             "lead": "",
         },
     },
@@ -86,15 +86,15 @@ PAGES: list[dict[str, Any]] = [
             "nav": "File Import & Formats",
             "title": "File Import, Formats & Bulk Merge — TauSQL Documentation",
             "h1": "File Import & Formats",
-            "description": "Import CSV (with Shift_JIS auto UTF-8 conversion), TSV, Parquet, JSON/NDJSON, offline Excel (.xlsx), and .gz files with preview, column type overrides, append, and bulk merge.",
-            "lead": "Import CSV, TSV, Parquet, JSON, and offline Excel (.xlsx) files with automatic Shift_JIS detection, preview, column type overrides, append, and Pro bulk merge.",
+            "description": "Import CSV (with Shift_JIS auto UTF-8 conversion), TSV, Parquet, JSON/NDJSON, offline Excel, and .gz files with preview, column type overrides, append, and bulk merge.",
+            "lead": "Import CSV, TSV, Parquet, JSON, and offline Excel files with automatic Shift_JIS detection, preview, column type overrides, append, and Pro bulk merge.",
         },
         "ja": {
             "nav": "ファイル形式・インポート",
             "title": "対応ファイル形式・プレビュー・大量取り込み — TauSQL ドキュメント",
             "h1": "ファイル形式・インポート",
-            "description": "CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel（.xlsx）・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。",
-            "lead": "CSV / TSV・Parquet・JSON・Excel（.xlsx）の対応仕様、プレビューでの列型変更や追記、Pro の大量マージ取り込みを解説します。",
+            "description": "CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。",
+            "lead": "CSV / TSV・Parquet・JSON・Excel の対応仕様、プレビューでの列型変更や追記、Pro の大量マージ取り込みを解説します。",
         },
     },
     {
@@ -543,14 +543,14 @@ def render_sidebar(lang: str, current_slug: str) -> str:
             cls = "nav-link is-active" if is_active else "nav-link"
             aria = ' aria-current="page"' if is_active else ""
             label = html.escape(p[lang]["nav"])
-            items_html.append(f'            <li><a class="{cls}" href="{href}"{aria}>{label}</a></li>')
+            items_html.append(f' <li><a class="{cls}" href="{href}"{aria}>{label}</a></li>')
         blocks.append(
-            f'        <div class="nav-group">\n'
-            f'          <p class="nav-group-title">{html.escape(group[lang])}</p>\n'
-            f'          <ul class="nav-list">\n'
+            f' <div class="nav-group">\n'
+            f' <p class="nav-group-title">{html.escape(group[lang])}</p>\n'
+            f' <ul class="nav-list">\n'
             + "\n".join(items_html)
-            + "\n          </ul>\n"
-            f"        </div>"
+            + "\n </ul>\n"
+            f" </div>"
         )
     return "\n\n".join(blocks)
 
@@ -564,30 +564,30 @@ def render_pager(lang: str, page_index: int) -> str:
     if prev_page:
         prev_href = page_href(current_slug, prev_page["slug"])
         prev_html = (
-            f'          <a class="pager-link is-prev" href="{prev_href}">\n'
-            f'            <span class="pager-dir">{html.escape(ui["prev_label"])}</span>\n'
-            f'            <span class="pager-title">{html.escape(prev_page[lang]["nav"])}</span>\n'
-            f"          </a>"
+            f' <a class="pager-link is-prev" href="{prev_href}">\n'
+            f' <span class="pager-dir">{html.escape(ui["prev_label"])}</span>\n'
+            f' <span class="pager-title">{html.escape(prev_page[lang]["nav"])}</span>\n'
+            f" </a>"
         )
     else:
-        prev_html = '          <div class="pager-spacer" aria-hidden="true"></div>'
+        prev_html = ' <div class="pager-spacer" aria-hidden="true"></div>'
 
     if next_page:
         next_href = page_href(current_slug, next_page["slug"])
         next_html = (
-            f'          <a class="pager-link is-next" href="{next_href}">\n'
-            f'            <span class="pager-dir">{html.escape(ui["next_label"])}</span>\n'
-            f'            <span class="pager-title">{html.escape(next_page[lang]["nav"])}</span>\n'
-            f"          </a>"
+            f' <a class="pager-link is-next" href="{next_href}">\n'
+            f' <span class="pager-dir">{html.escape(ui["next_label"])}</span>\n'
+            f' <span class="pager-title">{html.escape(next_page[lang]["nav"])}</span>\n'
+            f" </a>"
         )
     else:
         next_html = ""
 
     inner = "\n".join(part for part in [prev_html, next_html] if part)
     return (
-        f'        <nav class="docs-pager" aria-label="{html.escape(ui["pager_aria"])}">\n'
+        f' <nav class="docs-pager" aria-label="{html.escape(ui["pager_aria"])}">\n'
         f"{inner}\n"
-        f"        </nav>"
+        f" </nav>"
     )
 
 
@@ -616,14 +616,14 @@ def render_page(lang: str, page_index: int, anchor_map: dict[str, str]) -> str:
     # Breadcrumb HTML & JSON-LD
     if is_overview:
         breadcrumb_html = (
-            f'        <div class="breadcrumb">\n'
-            f'          <a href="{site_prefix}">TauLeap</a>\n'
-            f'          <span aria-hidden="true">/</span>\n'
-            f'          <a href="{product_prefix}">TauSQL</a>\n'
-            f'          <span aria-hidden="true">/</span>\n'
-            f'          <span>{html.escape(ui["docs_crumb"])}</span>\n'
-            f'          <span class="version-pill">{html.escape(ui["version"])}</span>\n'
-            f"        </div>"
+            f' <div class="breadcrumb">\n'
+            f' <a href="{site_prefix}">TauLeap</a>\n'
+            f' <span aria-hidden="true">/</span>\n'
+            f' <a href="{product_prefix}">TauSQL</a>\n'
+            f' <span aria-hidden="true">/</span>\n'
+            f' <span>{html.escape(ui["docs_crumb"])}</span>\n'
+            f' <span class="version-pill">{html.escape(ui["version"])}</span>\n'
+            f" </div>"
         )
         breadcrumb_ld_items = [
             {"@type": "ListItem", "position": 1, "name": "TauLeap", "item": f"{SITE_ORIGIN}/"},
@@ -632,16 +632,16 @@ def render_page(lang: str, page_index: int, anchor_map: dict[str, str]) -> str:
         ]
     else:
         breadcrumb_html = (
-            f'        <div class="breadcrumb">\n'
-            f'          <a href="{site_prefix}">TauLeap</a>\n'
-            f'          <span aria-hidden="true">/</span>\n'
-            f'          <a href="{product_prefix}">TauSQL</a>\n'
-            f'          <span aria-hidden="true">/</span>\n'
-            f'          <a href="{home_docs_href}">{html.escape(ui["docs_crumb"])}</a>\n'
-            f'          <span aria-hidden="true">/</span>\n'
-            f'          <span>{html.escape(meta["nav"])}</span>\n'
-            f'          <span class="version-pill">{html.escape(ui["version"])}</span>\n'
-            f"        </div>"
+            f' <div class="breadcrumb">\n'
+            f' <a href="{site_prefix}">TauLeap</a>\n'
+            f' <span aria-hidden="true">/</span>\n'
+            f' <a href="{product_prefix}">TauSQL</a>\n'
+            f' <span aria-hidden="true">/</span>\n'
+            f' <a href="{home_docs_href}">{html.escape(ui["docs_crumb"])}</a>\n'
+            f' <span aria-hidden="true">/</span>\n'
+            f' <span>{html.escape(meta["nav"])}</span>\n'
+            f' <span class="version-pill">{html.escape(ui["version"])}</span>\n'
+            f" </div>"
         )
         breadcrumb_ld_items = [
             {"@type": "ListItem", "position": 1, "name": "TauLeap", "item": f"{SITE_ORIGIN}/"},
@@ -659,8 +659,8 @@ def render_page(lang: str, page_index: int, anchor_map: dict[str, str]) -> str:
         body_parts.append(hero_html)
     elif not is_single_section:
         body_parts.append(
-            f'        <h1 class="docs-hero-title">{html.escape(meta["h1"])}</h1>\n'
-            f'        <p class="docs-page-lead">{html.escape(meta["lead"])}</p>'
+            f' <h1 class="docs-hero-title">{html.escape(meta["h1"])}</h1>\n'
+            f' <p class="docs-page-lead">{html.escape(meta["lead"])}</p>'
         )
 
     for sec_id in page["sections"]:
@@ -677,13 +677,13 @@ def render_page(lang: str, page_index: int, anchor_map: dict[str, str]) -> str:
     # Language switcher markup
     if lang == "en":
         lang_switch_html = (
-            f'          <span class="is-current" aria-current="page">EN</span>\n'
-            f'          <a href="{other_href}" hreflang="ja" lang="ja" data-lang-switch="ja">日本語</a>'
+            f' <span class="is-current" aria-current="page">EN</span>\n'
+            f' <a href="{other_href}" hreflang="ja" lang="ja" data-lang-switch="ja">日本語</a>'
         )
     else:
         lang_switch_html = (
-            f'          <a href="{other_href}" hreflang="en" lang="en" data-lang-switch="en">EN</a>\n'
-            f'          <span class="is-current" aria-current="page">日本語</span>'
+            f' <a href="{other_href}" hreflang="en" lang="en" data-lang-switch="en">EN</a>\n'
+            f' <span class="is-current" aria-current="page">日本語</span>'
         )
 
     tech_article_ld = json.dumps(

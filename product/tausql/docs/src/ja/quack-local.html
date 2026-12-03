@@ -1,48 +1,33 @@
 <section class="doc-section" id="quack-local" data-keywords="ローカル quack サーバー localhost jupyter python duckdb cli トークン 再発行 稼働中 インジケーター">
           <h2>ローカル Quack サーバー（Jupyter / Python / CLI 接続） <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-local" aria-label="ローカル Quack サーバーへのリンク">#</a></h2>
           <p>
-            アプリ起動中、内蔵 DuckDB（<code>main.duckdb</code>）を<br>
-            <strong>localhost 固定</strong>の DuckDB 2.0 Quack サーバー<br>
-            （<code>quack:localhost</code>）として公開できます。<br>
-            Jupyter Notebook・Python・DuckDB CLI から<br>
-            ロック競合なしでテーブルを参照できます<br>
-            （全体像は<a href="#architecture-overview">アーキテクチャ構成図</a>を参照）。
+            アプリ起動中、内蔵 DuckDB（<code>main.duckdb</code>）を <strong>localhost 固定</strong>の DuckDB 2.0 Quack サーバー（<code>quack:localhost</code>）として公開できます。<br>
+            Jupyter Notebook・Python・DuckDB CLI からロック競合なしでテーブルを参照できます（全体像は<a href="#architecture-overview">アーキテクチャ構成図</a>を参照）。
           </p>
           <ul>
             <li>
               <strong>画面下部のステータスバーから開く</strong>:<br>
-              画面最下部の常設ステータスバーにある<br>
-              <strong><code>Quack: 停止中</code></strong>（または <strong><code>Quack: 起動中</code></strong>）をクリックすると<br>
-              <strong>ローカル Quack サーバー</strong>管理モーダルが開きます。
+              画面最下部の常設ステータスバーにある <strong><code>Quack: 停止中</code></strong>（または <strong><code>Quack: 起動中</code></strong>）をクリックすると<strong>ローカル Quack サーバー</strong>管理モーダルが開きます。
             </li>
             <li>
               <strong>稼働中インジケーターの常時表示</strong>:<br>
-              稼働中はステータスバーのインジケーターが緑ドット（<strong><code>Quack: 起動中</code></strong>）になり、<br>
-              ステータスバー右側にもアクティブな <code>quack:localhost</code> URI が常時表示されます<br>
-              （どちらをクリックしても管理モーダルを開けます）。
+              稼働中はステータスバーのインジケーターが緑ドット（<strong><code>Quack: 起動中</code></strong>）になり、ステータスバー右側にもアクティブな <code>quack:localhost</code> URI が常時表示されます（どちらをクリックしても管理モーダルを開けます）。
             </li>
             <li>
               <strong>開始・停止・トークン再発行</strong>:<br>
-              開始すると <code>quack:localhost</code> で待ち受け、<br>
-              永続化された認証トークンと発行日時を確認できます。<br>
-              ワンクリックコピーや確認付きの<br>
-              <strong>トークン再発行</strong>（旧トークン無効化）に対応。
+              開始すると <code>quack:localhost</code> で待ち受け、永続化された認証トークンと発行日時を確認できます。<br>
+              ワンクリックコピーや確認付きの<strong>トークン再発行</strong>（旧トークン無効化）に対応。
             </li>
             <li>
               <strong>ログ / 接続状況</strong>:<br>
-              モーダル内のログ領域で<br>
-              開始・停止・再発行イベントを確認でき、<br>
-              <strong>更新</strong>・<strong>ログをクリア</strong> 操作を行えます。
+              モーダル内のログ領域で開始・停止・再発行イベントを確認でき、<strong>更新</strong>・<strong>ログをクリア</strong> 操作を行えます。
             </li>
           </ul>
 
           <h3 id="local-quack-connect">Python（Jupyter）・DuckDB CLI からの接続例 <a class="heading-anchor" href="#local-quack-connect" aria-label="Python・DuckDB CLI からの接続例へのリンク">#</a></h3>
           <p>
-            管理モーダル内の <strong>接続コード</strong> タブでは、<br>
-            現在発行中のトークンを埋め込んだコードを<br>
-            ワンクリックコピーできます。<br>
-            <strong>Python</strong>（Jupyter / スクリプト）および<br>
-            <strong>DuckDB CLI</strong>（ワンライナー／対話シェル）に対応。
+            管理モーダル内の <strong>接続コード</strong> タブでは、現在発行中のトークンを埋め込んだコードをワンクリックコピーできます。<br>
+            <strong>Python</strong>（Jupyter / スクリプト）および <strong>DuckDB CLI</strong>（ワンライナー／対話シェル）に対応。
           </p>
           <div class="code-block">
             <div class="code-header">
@@ -66,9 +51,7 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
           <div class="callout callout-tip">
             <div class="callout-title">安全な localhost 固定設計</div>
             <p>
-              ローカル Quack サーバーは <code>quack:localhost</code> のみに<br>
-              待ち受けを固定しており、<br>
-              外部ネットワークへ公開されることはありません。<br>
+              ローカル Quack サーバーは <code>quack:localhost</code> のみに待ち受けを固定しており、外部ネットワークへ公開されることはありません。<br>
               接続には発行済みトークンが必須です。
             </p>
           </div>

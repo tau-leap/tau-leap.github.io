@@ -1,32 +1,23 @@
 <section class="doc-section" id="table-management" data-keywords="テーブル管理 リネーム 削除 並び替え スキーマ カラム型変更 alter column type try_cast ファイル履歴">
           <h2>テーブル管理とカラム型変更 <a class="heading-anchor" href="#table-management" aria-label="テーブル管理とカラム型変更へのリンク">#</a></h2>
           <p>
-            左サイドバーではデータソースごとの一覧表示や、<br>
-            テーブル名でのリアルタイム絞り込み、<br>
-            <strong>ドラッグ＆ドロップによる並び替え</strong> が行えます。<br>
-            各テーブルの管理アイコン（または <strong>テーブル</strong> ビュー）<br>
-            から以下を操作できます。
+            左サイドバーではデータソースごとの一覧表示や、テーブル名でのリアルタイム絞り込み、<strong>ドラッグ＆ドロップによる並び替え</strong> が行えます。<br>
+            各テーブルの管理アイコン（または <strong>テーブル</strong> ビュー）から以下を操作できます。
           </p>
           <ul>
             <li>
               <strong>名前変更・削除・ファイル追加</strong> <span class="badge badge-core">Core</span>:<br>
-              テーブル名の変更（インポート履歴も自動追従）、<br>
-              削除、既存テーブルへのファイル追記が可能。
+              テーブル名の変更（インポート履歴も自動追従）、削除、既存テーブルへのファイル追記が可能。
             </li>
             <li>
               <strong>カラム一覧・ファイル履歴・SQL 履歴</strong> <span class="badge badge-core">Core</span>:<br>
-              カラム名と型、取り込みファイルの履歴<br>
-              （形式・操作・サイズ・行数・日時）、<br>
-              参照した SQL 履歴を確認できます。
+              カラム名と型、取り込みファイルの履歴（形式・操作・サイズ・行数・日時）、参照した SQL 履歴を確認できます。
             </li>
             <li>
               <strong>カラム型変更（<code>ALTER COLUMN TYPE</code>）</strong> <span class="badge badge-pro">Pro</span>:<br>
-              既存テーブルの列型を GUI から変更可能<br>
-              （<code>pro.alter_column_type</code>）。<br>
-              <strong>変換できない値は NULL にする（<code>TRY_CAST</code>）</strong><br>
-              オプションと実行前確認に対応。<br>
-              キャスト失敗や制約がある場合は、<br>
-              データを変更せず安全に中断します。
+              既存テーブルの列型を GUI から変更可能（<code>pro.alter_column_type</code>）。<br>
+              <strong>変換できない値は NULL にする（<code>TRY_CAST</code>）</strong>オプションと実行前確認に対応。<br>
+              キャスト失敗や制約がある場合は、データを変更せず安全に中断します。
             </li>
           </ul>
         </section>

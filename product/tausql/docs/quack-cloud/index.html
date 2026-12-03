@@ -217,21 +217,16 @@
           <h2>Local Quack Server (Jupyter / Python / CLI) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-local" aria-label="Link to Local Quack Server">#</a></h2>
           <p>
             Expose TauSQL's in-app DuckDB (<code>main.duckdb</code>) as a <strong>localhost-only</strong> Quack server (<code>quack:localhost</code>) while TauSQL is running.<br>
-            Jupyter, Python, and DuckDB CLI can query tables directly without file-lock conflicts<br>
-            (see the <a href="../#architecture-overview">Architecture Overview</a> diagram).
+            Jupyter, Python, and DuckDB CLI can query tables directly without file-lock conflicts (see the <a href="../#architecture-overview">Architecture Overview</a> diagram).
           </p>
           <ul>
             <li>
               <strong>Open from the bottom status bar</strong>:<br>
-              Click <strong><code>Quack: Stopped</code></strong> or <strong><code>Quack: Running</code></strong><br>
-              in the persistent status bar at the bottom of the window<br>
-              to open the <strong>Local Quack server</strong> modal.
+              Click <strong><code>Quack: Stopped</code></strong> or <strong><code>Quack: Running</code></strong> in the persistent status bar at the bottom of the window to open the <strong>Local Quack server</strong> modal.
             </li>
             <li>
               <strong>Always-visible running indicator</strong>:<br>
-              While active, the status bar indicator turns green (<strong><code>Quack: Running</code></strong>)<br>
-              and displays the active <code>quack:localhost</code> URI on the right<br>
-              (clicking either opens the management modal).
+              While active, the status bar indicator turns green (<strong><code>Quack: Running</code></strong>) and displays the active <code>quack:localhost</code> URI on the right (clicking either opens the management modal).
             </li>
             <li>
               <strong>Start, Stop &amp; Token Rotation</strong>:<br>
@@ -240,15 +235,13 @@
             </li>
             <li>
               <strong>Activity Logs</strong>:<br>
-              Review start/stop/token events in the modal's<br>
-              <strong>Logs / connection activity</strong> pane with manual <strong>Refresh</strong> and <strong>Clear logs</strong> controls.
+              Review start/stop/token events in the modal's <strong>Logs / connection activity</strong> pane with manual <strong>Refresh</strong> and <strong>Clear logs</strong> controls.
             </li>
           </ul>
 
           <h3 id="local-quack-connect">Connecting from Python (Jupyter) &amp; DuckDB CLI <a class="heading-anchor" href="#local-quack-connect" aria-label="Link to Connecting from Python &amp; DuckDB CLI">#</a></h3>
           <p>
-            The modal generates ready-to-copy snippets with your active token pre-filled for<br>
-            <strong>Python</strong> (Jupyter / scripts) and <strong>DuckDB CLI</strong>:
+            The modal generates ready-to-copy snippets with your active token pre-filled for <strong>Python</strong> (Jupyter / scripts) and <strong>DuckDB CLI</strong>:
           </p>
           <div class="code-block">
             <div class="code-header">
@@ -280,44 +273,30 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
 <section class="doc-section" id="quack-ai-agents" data-keywords="claude code codex ai agent agents.md claude.md quack localhost duckdb cli mcp llm sql">
           <h2>Connect from Claude Code &amp; Codex <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-ai-agents" aria-label="Link to Connect from Claude Code &amp; Codex">#</a></h2>
           <p>
-            Query TauSQL's persistent local database (<code>main.duckdb</code>)<br>
-            directly from terminal-based AI coding agents<br>
-            such as <strong>Claude Code</strong>, <strong>Codex</strong>,<br>
-            or any shell-capable agent over <code>quack:localhost</code>.<br>
-            No MCP server or cloud upload is needed—<br>
-            agents run SQL locally against your open TauSQL<br>
-            database with zero file-lock conflicts.
+            Query TauSQL's persistent local database (<code>main.duckdb</code>) directly from terminal-based AI coding agents such as <strong>Claude Code</strong>, <strong>Codex</strong>, or any shell-capable agent over <code>quack:localhost</code>.<br>
+            No MCP server or cloud upload is needed— agents run SQL locally against your open TauSQL database with zero file-lock conflicts.
           </p>
 
           <h3 id="ai-agents-prerequisites">Prerequisites <a class="heading-anchor" href="#ai-agents-prerequisites" aria-label="Link to Prerequisites">#</a></h3>
           <ul>
             <li>
               <strong>Enable TauSQL's Local Quack server</strong>:<br>
-              Follow <a href="#quack-local">Local Quack Server</a> to start<br>
-              <code>quack:localhost</code> from <strong><code>Quack</code></strong> in the bottom status bar<br>
-              and copy the issued token.
+              Follow <a href="#quack-local">Local Quack Server</a> to start <code>quack:localhost</code> from <strong><code>Quack</code></strong> in the bottom status bar and copy the issued token.
             </li>
             <li>
               <strong>Install DuckDB 2.0 in your terminal</strong>:<br>
-              Make sure <strong>DuckDB CLI (v2.0+)</strong> (<code>duckdb</code>)<br>
-              or <strong>Python <code>duckdb</code> (v2.0+)</strong> is available<br>
-              in the shell where your agent runs.
+              Make sure <strong>DuckDB CLI (v2.0+)</strong> (<code>duckdb</code>) or <strong>Python <code>duckdb</code> (v2.0+)</strong> is available in the shell where your agent runs.
             </li>
             <li>
               <strong>Export the token as a shell variable</strong>:<br>
-              Set <code>TAUSQL_QUACK_TOKEN</code> in your terminal<br>
-              before launching the agent so the token<br>
-              never needs to be written into project files.
+              Set <code>TAUSQL_QUACK_TOKEN</code> in your terminal before launching the agent so the token never needs to be written into project files.
             </li>
           </ul>
 
           <h3 id="ai-agents-commands">Basic Commands for AI Agents <a class="heading-anchor" href="#ai-agents-commands" aria-label="Link to Basic Commands for AI Agents">#</a></h3>
           <p>
-            Agents parse structured output reliably when you combine<br>
-            <code>-markdown</code> or <code>-json</code> with bounded queries (<code>LIMIT</code>)<br>
-            and inspect schemas before selecting rows.<br>
-            The connection SQL matches the <a href="#local-quack-connect">DuckDB CLI snippet</a><br>
-            (the same <code>CREATE SECRET</code> and <code>ATTACH</code> statements also work via Python <code>duckdb</code>):
+            Agents parse structured output reliably when you combine <code>-markdown</code> or <code>-json</code> with bounded queries (<code>LIMIT</code>) and inspect schemas before selecting rows.<br>
+            The connection SQL matches the <a href="#local-quack-connect">DuckDB CLI snippet</a> (the same <code>CREATE SECRET</code> and <code>ATTACH</code> statements also work via Python <code>duckdb</code>):
           </p>
           <div class="code-block">
             <div class="code-header">
@@ -351,11 +330,8 @@ duckdb -json -c <span class="tok-str">"
 
           <h3 id="ai-agents-prompt-template">Prompt Template for <code>CLAUDE.md</code> &amp; <code>AGENTS.md</code> <a class="heading-anchor" href="#ai-agents-prompt-template" aria-label="Link to Prompt Template for CLAUDE.md &amp; AGENTS.md">#</a></h3>
           <p>
-            Paste this short snippet into your project's <code>CLAUDE.md</code> (Claude Code)<br>
-            or <code>AGENTS.md</code> (Codex).<br>
-            It guides the agent to inspect schemas first,<br>
-            keep queries aggregated or bounded with <code>LIMIT</code>,<br>
-            and ask before running any write or destructive SQL:
+            Paste this short snippet into your project's <code>CLAUDE.md</code> (Claude Code) or <code>AGENTS.md</code> (Codex).<br>
+            It guides the agent to inspect schemas first, keep queries aggregated or bounded with <code>LIMIT</code>, and ask before running any write or destructive SQL:
           </p>
           <div class="code-block">
             <div class="code-header">
@@ -389,19 +365,13 @@ Rules:
             <div class="callout-title">Safe operation notes</div>
             <p>
               <strong>Localhost-only, token-protected</strong>:<br>
-              TauSQL binds the Local Quack server strictly to <code>quack:localhost</code><br>
-              and never exposes it to external networks.<br>
-              Keep the token in a shell environment variable rather than committing it<br>
-              to <code>CLAUDE.md</code> or <code>AGENTS.md</code>,<br>
-              and click <strong>Rotate token</strong> or <strong>Stop</strong> in TauSQL when done.
+              TauSQL binds the Local Quack server strictly to <code>quack:localhost</code> and never exposes it to external networks.<br>
+              Keep the token in a shell environment variable rather than committing it to <code>CLAUDE.md</code> or <code>AGENTS.md</code>, and click <strong>Rotate token</strong> or <strong>Stop</strong> in TauSQL when done.
             </p>
             <p>
               <strong>Confirm write or destructive SQL</strong>:<br>
               <code>quack:localhost</code> connects directly to your persistent <code>main.duckdb</code>.<br>
-              Review and confirm any <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>,<br>
-              <code>DROP</code>, <code>ALTER</code>, or <code>TRUNCATE</code> statement before an agent runs it,<br>
-              and keep query output scoped with <code>LIMIT</code> or aggregations<br>
-              so only the rows you intend to share enter the agent's terminal output.
+              Review and confirm any <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>DROP</code>, <code>ALTER</code>, or <code>TRUNCATE</code> statement before an agent runs it, and keep query output scoped with <code>LIMIT</code> or aggregations so only the rows you intend to share enter the agent's terminal output.
             </p>
           </div>
         </section>
@@ -409,69 +379,51 @@ Rules:
 <section class="doc-section" id="duckdb-ui" data-keywords="duckdb ui browser notebook localhost 4213 start_ui_server stop_ui_server ui extension ui.duckdb.org status bar footer experimental">
           <h2>DuckDB UI (Browser Notebook) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#duckdb-ui" aria-label="Link to DuckDB UI">#</a></h2>
           <p>
-            Launch DuckDB's official local browser UI (<strong>DuckDB UI</strong>)<br>
-            directly against TauSQL's in-app DuckDB process (<code>main.duckdb</code>)<br>
-            and your attached <code>.duckdb</code> files.<br>
-            Available as an <strong>experimental</strong> feature in both Core and Pro,<br>
-            with zero file-lock conflicts and no separate DuckDB setup.
+            Launch DuckDB's official local browser UI (<strong>DuckDB UI</strong>) directly against TauSQL's in-app DuckDB process (<code>main.duckdb</code>) and your attached <code>.duckdb</code> files.<br>
+            Available as an <strong>experimental</strong> feature in both Core and Pro, with zero file-lock conflicts and no separate DuckDB setup.
           </p>
 
           <h3 id="duckdb-ui-start">Start &amp; Open from the Status Bar <a class="heading-anchor" href="#duckdb-ui-start" aria-label="Link to Start &amp; Open from the Status Bar">#</a></h3>
           <p>
-            Control DuckDB UI anytime from the persistent status bar<br>
-            at the bottom of the TauSQL window<br>
-            (right next to the <strong>Quack</strong> indicator):
+            Control DuckDB UI anytime from the persistent status bar at the bottom of the TauSQL window (right next to the <strong>Quack</strong> indicator):
           </p>
           <ol>
             <li>
-              Click <strong><code>DuckDB UI: Stopped</code></strong> in the bottom status bar<br>
-              to open the quick control popover.
+              Click <strong><code>DuckDB UI: Stopped</code></strong> in the bottom status bar to open the quick control popover.
             </li>
             <li>
               Click <strong>Start</strong>.<br>
-              TauSQL installs and loads the DuckDB <code>ui</code> extension,<br>
-              starts the local server on <code>http://localhost:4213</code>,<br>
-              and turns the status dot green (<strong><code>DuckDB UI: Running</code></strong>).
+              TauSQL installs and loads the DuckDB <code>ui</code> extension, starts the local server on <code>http://localhost:4213</code>, and turns the status dot green (<strong><code>DuckDB UI: Running</code></strong>).
             </li>
             <li>
-              Click <strong>Open in browser</strong> in the popover—or click the<br>
-              one-click <strong><code>localhost:4213 ↗</code></strong> button in the status bar—<br>
-              to open DuckDB UI in your default browser.<br>
+              Click <strong>Open in browser</strong> in the popover—or click the one-click <strong><code>localhost:4213 ↗</code></strong> button in the status bar— to open DuckDB UI in your default browser.<br>
               You can also click <strong>Copy URL</strong> to paste it into any browser tab.
             </li>
             <li>
-              Click <strong>Stop</strong> in the popover when you are done<br>
-              (runs <code>CALL stop_ui_server();</code>).<br>
+              Click <strong>Stop</strong> in the popover when you are done (runs <code>CALL stop_ui_server();</code>).<br>
               Exiting TauSQL also stops the DuckDB UI server automatically.
             </li>
           </ol>
           <p>
             Need full status details or error output?<br>
-            Click <strong>Open details…</strong> at the bottom of the popover<br>
-            to open the dedicated <strong>DuckDB UI</strong> dialog<br>
-            (with Start, Stop, Open in browser, and Copy URL controls).
+            Click <strong>Open details…</strong> at the bottom of the popover to open the dedicated <strong>DuckDB UI</strong> dialog (with Start, Stop, Open in browser, and Copy URL controls).
           </p>
 
           <h3 id="duckdb-ui-how-it-works">How It Connects to Your Databases <a class="heading-anchor" href="#duckdb-ui-how-it-works" aria-label="Link to How It Connects to Your Databases">#</a></h3>
           <ul>
             <li>
               <strong>Same DuckDB process as TauSQL</strong>:<br>
-              Runs <code>INSTALL ui; LOAD ui;</code> and <code>CALL start_ui_server();</code><br>
-              inside TauSQL's active DuckDB engine.<br>
-              Starting the server does not auto-open a browser window,<br>
-              so you open it only when ready.
+              Runs <code>INSTALL ui; LOAD ui;</code> and <code>CALL start_ui_server();</code> inside TauSQL's active DuckDB engine.<br>
+              Starting the server does not auto-open a browser window, so you open it only when ready.
             </li>
             <li>
               <strong>Automatic re-ATTACH for external <code>.duckdb</code> files</strong>:<br>
-              On every start, TauSQL refreshes every attached local <code>.duckdb</code> file<br>
-              so both <strong>TauSQL local DB</strong> (<code>main.duckdb</code>) and<br>
-              your <strong>Attached .duckdb</strong> files appear in DuckDB UI.<br>
+              On every start, TauSQL refreshes every attached local <code>.duckdb</code> file so both <strong>TauSQL local DB</strong> (<code>main.duckdb</code>) and your <strong>Attached .duckdb</strong> files appear in DuckDB UI.<br>
               (External file count follows your plan: Core 1 file / Pro multiple files.)
             </li>
             <li>
               <strong>Independent of the Local Quack server</strong>:<br>
-              Use DuckDB UI on <code>http://localhost:4213</code> for interactive browser notebooks,<br>
-              or <a href="#quack-local">Local Quack Server</a> (<code>quack:localhost</code>) for Python, CLI, and AI agents.<br>
+              Use DuckDB UI on <code>http://localhost:4213</code> for interactive browser notebooks, or <a href="#quack-local">Local Quack Server</a> (<code>quack:localhost</code>) for Python, CLI, and AI agents.<br>
               Each can be started or stopped independently—or run side by side.
             </li>
           </ul>
@@ -480,8 +432,7 @@ Rules:
           <div class="callout callout-tip">
             <div class="callout-title">Queries and data stay local</div>
             <p>
-              SQL execution and table data stay inside your local TauSQL process<br>
-              at <code>http://localhost:4213</code>.<br>
+              SQL execution and table data stay inside your local TauSQL process at <code>http://localhost:4213</code>.<br>
               MotherDuck sign-in inside DuckDB UI is strictly opt-in.
             </p>
           </div>
@@ -489,15 +440,13 @@ Rules:
             <div class="callout-title">Internet access &amp; experimental status</div>
             <p>
               <strong>Internet connection required</strong>:<br>
-              An internet connection is needed on first start to install the DuckDB <code>ui</code> extension,<br>
-              and to load browser UI assets from <code>ui.duckdb.org</code> when rendering the page.
+              An internet connection is needed on first start to install the DuckDB <code>ui</code> extension, and to load browser UI assets from <code>ui.duckdb.org</code> when rendering the page.
             </p>
             <p>
               <strong>Experimental feature</strong>:<br>
               DuckDB UI is offered as an experimental integration.<br>
               Make sure port <code>4213</code> is not already in use by another DuckDB process.<br>
-              If an attached <code>.duckdb</code> file was moved or unavailable,<br>
-              TauSQL reports a warning without blocking the UI server.
+              If an attached <code>.duckdb</code> file was moved or unavailable, TauSQL reports a warning without blocking the UI server.
             </p>
           </div>
         </section>
@@ -505,17 +454,14 @@ Rules:
 <section class="doc-section" id="quack-remote" data-keywords="quack ducklake remote duckdb 2.0 attach token keychain disable_ssl">
           <h2>Remote Quack &amp; DuckLake Connections <a class="heading-anchor" href="#quack-remote" aria-label="Link to Remote Quack &amp; DuckLake Connections">#</a></h2>
           <p>
-            TauSQL integrates DuckDB 2.0's <code>quack</code> extension<br>
-            (<code>INSTALL quack; LOAD quack;</code>) to connect directly to remote Quack servers and DuckLake catalogs<br>
-            (top of the <a href="../#architecture-overview">Architecture Overview</a> diagram).
+            TauSQL integrates DuckDB 2.0's <code>quack</code> extension (<code>INSTALL quack; LOAD quack;</code>) to connect directly to remote Quack servers and DuckLake catalogs (top of the <a href="../#architecture-overview">Architecture Overview</a> diagram).
           </p>
           <ol class="steps">
             <li>
               <h4>Add a Quack connection</h4>
               <p>
                 Click <strong>+ Add</strong> under <strong>Remote (Quack)</strong> in the sidebar.<br>
-                Core allows <strong>1</strong> Quack connection;<br>
-                Pro supports <strong>multiple</strong> connections (<code>pro.multi_quack</code>).
+                Core allows <strong>1</strong> Quack connection; Pro supports <strong>multiple</strong> connections (<code>pro.multi_quack</code>).
               </p>
             </li>
             <li>
@@ -523,15 +469,13 @@ Rules:
               <p>
                 Provide a <code>quack:</code> URI, auth token, and an optional display name (e.g. <em>Production</em>).<br>
                 Enable <code>DISABLE_SSL</code> only for non-TLS HTTP endpoints.<br>
-                Enable <strong>DuckLake</strong> mode to list multi-schema catalogs<br>
-                (nested tables are queried server-side).
+                Enable <strong>DuckLake</strong> mode to list multi-schema catalogs (nested tables are queried server-side).
               </p>
             </li>
             <li>
               <h4>Query &amp; manage credentials safely</h4>
               <p>
-                Tokens live exclusively in your OS credential store<br>
-                (macOS Keychain / Windows Credential Manager, under <code>com.tauleap.tausql</code>) via <code>CREATE SECRET</code>— never saved in plaintext inside DuckDB.<br>
+                Tokens live exclusively in your OS credential store (macOS Keychain / Windows Credential Manager, under <code>com.tauleap.tausql</code>) via <code>CREATE SECRET</code>— never saved in plaintext inside DuckDB.<br>
                 Use <strong>Re-enter token</strong> to rotate tokens, or remove a connection without touching remote data.
               </p>
             </li>
@@ -539,9 +483,7 @@ Rules:
           <div class="callout">
             <div class="callout-title">Note on Quack server-side function DEFAULTs</div>
             <p>
-              A known DuckDB Quack limitation can raise<br>
-              <code>Binder Error: Catalog "&lt;alias&gt;" does not exist!</code> if server tables use function-based <code>DEFAULT</code>s<br>
-              (such as <code>CURRENT_TIMESTAMP</code> or <code>nextval</code>).<br>
+              A known DuckDB Quack limitation can raise <code>Binder Error: Catalog "&lt;alias&gt;" does not exist!</code> if server tables use function-based <code>DEFAULT</code>s (such as <code>CURRENT_TIMESTAMP</code> or <code>nextval</code>).<br>
               TauSQL pinpoints the offending column(s) and cleans up any legacy <code>_pw_*</code> tables automatically.
             </p>
           </div>
@@ -555,9 +497,7 @@ Rules:
           <ul>
             <li>
               <strong>Configure credentials</strong> in <code>Settings → Cloud Storage</code>:<br>
-              Choose S3 Access Key / Secret (plus optional Session Token,<br>
-              Region, Custom Endpoint, and URL style),<br>
-              AWS <code>credential_chain</code>, or GCS HMAC keys.
+              Choose S3 Access Key / Secret (plus optional Session Token, Region, Custom Endpoint, and URL style), AWS <code>credential_chain</code>, or GCS HMAC keys.
             </li>
             <li>
               <strong>Direct query &amp; Cloud URL import</strong>:<br>
@@ -565,13 +505,11 @@ Rules:
             </li>
             <li>
               <strong>Security</strong>:<br>
-              Secrets stay solely in the OS Keychain / Credential Manager<br>
-              (region/endpoint metadata lives in <code>cloud_storage.json</code>), and secret values are masked in error output.
+              Secrets stay solely in the OS Keychain / Credential Manager (region/endpoint metadata lives in <code>cloud_storage.json</code>), and secret values are masked in error output.
             </li>
             <li>
               <strong>Runtime extensions</strong>:<br>
-              Loads DuckDB's <code>httpfs</code> extension at runtime<br>
-              (plus <code>aws</code> for <code>credential_chain</code>) and caches it locally after the first download.
+              Loads DuckDB's <code>httpfs</code> extension at runtime (plus <code>aws</code> for <code>credential_chain</code>) and caches it locally after the first download.
             </li>
           </ul>
           <div class="code-block">

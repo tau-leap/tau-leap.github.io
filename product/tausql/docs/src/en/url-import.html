@@ -5,18 +5,15 @@
           </p>
           <ul>
             <li>
-              Supports CSV, TSV, Parquet, JSON/NDJSON, Excel (<code>.xlsx</code>), and gzipped variants (<code>.csv.gz</code>, <code>.tsv.gz</code>, <code>.json.gz</code>, etc.).<br>
-              For extensionless URLs, pick an explicit format override<br>
-              (CSV / TSV / Parquet / JSON).
+              Supports CSV, TSV, Parquet, JSON/NDJSON, Excel, and gzipped variants (<code>.csv.gz</code>, <code>.tsv.gz</code>, <code>.json.gz</code>, etc.).<br>
+              For extensionless URLs, pick an explicit format override (CSV / TSV / Parquet / JSON).
             </li>
             <li>
-              Streams via Rust's HTTP client into a sandboxed temp file<br>
-              (path-traversal protection, preserved compound extensions), then opens the standard <strong>Import Preview</strong> dialog.<br>
+              Streams via Rust's HTTP client into a sandboxed temp file (path-traversal protection, preserved compound extensions), then opens the standard <strong>Import Preview</strong> dialog.<br>
               Temp files are cleaned up automatically after import or cancel.
             </li>
             <li>
-              Enforces a <strong>512 MiB</strong> cap with 30 s connect timeout,<br>
-              120 s request timeout, and immediate mid-download cancel.
+              Enforces a <strong>512 MiB</strong> cap with 30 s connect timeout, 120 s request timeout, and immediate mid-download cancel.
             </li>
           </ul>
         </section>

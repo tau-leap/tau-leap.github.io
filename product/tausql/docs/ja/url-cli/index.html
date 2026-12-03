@@ -216,31 +216,21 @@
 <section class="doc-section" id="url-import" data-keywords="http https url 取り込み ダウンロード csv tsv parquet json xlsx">
           <h2>HTTP(S) URL からの取り込み <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#url-import" aria-label="HTTP(S) URL からの取り込みへのリンク">#</a></h2>
           <p>
-            サイドバーのドロップ領域下にある<br>
-            <strong>URL から取り込む</strong> をクリックし、<br>
-            公開されている <code>http://</code> / <code>https://</code> を指定。<br>
+            サイドバーのドロップ領域下にある<strong>URL から取り込む</strong> をクリックし、公開されている <code>http://</code> / <code>https://</code> を指定。<br>
             手動ダウンロードなしで取り込めます。
           </p>
           <ul>
             <li>
-              CSV / TSV / Parquet / JSON / NDJSON /<br>
-              Excel（<code>.xlsx</code>）と、<code>.gz</code> 圧縮<br>
-              （<code>.csv.gz</code>・<code>.tsv.gz</code>・<code>.json.gz</code> 等）に対応。<br>
-              URL に拡張子がない場合は、<br>
-              形式（CSV / TSV / Parquet / JSON）を<br>
-              明示指定できます。
+              CSV / TSV / Parquet / JSON / NDJSON / Excelと、<code>.gz</code> 圧縮（<code>.csv.gz</code>・<code>.tsv.gz</code>・<code>.json.gz</code> 等）に対応。<br>
+              URL に拡張子がない場合は、形式（CSV / TSV / Parquet / JSON）を明示指定できます。
             </li>
             <li>
-              Rust 側でチャンクストリーミングにより<br>
-              安全な一時ファイルへ取得します<br>
-              （パストラバーサル防止・複合拡張子を保持）。<br>
-              通常の <strong>インポートプレビュー</strong> へ渡すため、<br>
-              ヘッダ確認や列型変更も同じ操作感です。<br>
+              Rust 側でチャンクストリーミングにより安全な一時ファイルへ取得します。<br>
+              （パストラバーサル防止・複合拡張子を保持）通常の <strong>インポートプレビュー</strong> へ渡すため、ヘッダ確認や列型変更も同じ操作感です。<br>
               完了後やキャンセル後は自動で削除されます。
             </li>
             <li>
-              安全のため最大 <strong>512 MiB</strong>、<br>
-              接続タイムアウト 30 秒・リクエスト 120 秒。<br>
+              安全のため最大 <strong>512 MiB</strong>、接続タイムアウト 30 秒・リクエスト 120 秒。<br>
               ダウンロード途中の即時キャンセルに対応。
             </li>
           </ul>
@@ -249,12 +239,8 @@
 <section class="doc-section" id="cli-import" data-keywords="cli コマンドライン tausql import ワイルドカード glob sql 起動 終了コード import-history.jsonl xlsx">
           <h2>CLI インポート＆<code>.sql</code> 起動（<code>tausql import</code>） <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#cli-import" aria-label="CLI インポート＆.sql 起動へのリンク">#</a></h2>
           <p>
-            バッチ処理やシェルスクリプトからの取込と、<br>
-            <code>.sql</code> の GUI エディタ起動を行う<br>
-            <code>tausql import</code> コマンドです。<br>
-            データ取り込みは GUI と同じ Rust 処理を<br>
-            単独プロセスで実行して終了します<br>
-            （Shift_JIS 自動変換・<code>.xlsx</code>・<code>.gz</code> 含む）。
+            バッチ処理やシェルスクリプトからの取込と、<code>.sql</code> の GUI エディタ起動を行う<code>tausql import</code> コマンドです。<br>
+            データ取り込みは GUI と同じ Rust 処理を単独プロセスで実行して終了します（Shift_JIS 自動変換・Excel・<code>.gz</code> 含む）。
           </p>
 
           <div class="code-block">
@@ -296,11 +282,11 @@ tausql import ./query.sql</code></pre>
               <tbody>
                 <tr>
                   <td><code>&lt;file&gt;</code></td>
-                  <td>ローカルファイルまたは <code>.sql</code> パス、<br>引用符付きワイルドカード（<code>*</code> / <code>?</code> / <code>[...]</code>）。<br>複数引数の展開時は終了コード <code>2</code>。</td>
+                  <td>ローカルファイルまたは <code>.sql</code> パス、引用符付きワイルドカード（<code>*</code> / <code>?</code> / <code>[...]</code>）。<br>複数引数の展開時は終了コード <code>2</code>。</td>
                 </tr>
                 <tr>
                   <td><code>-t, --table &lt;name&gt;</code></td>
-                  <td>取り込み先テーブル名。<br>既定（Create）で同名テーブルがある場合は<br>上書きせずエラー（<code>.sql</code> 起動時は無視）。</td>
+                  <td>取り込み先テーブル名。<br>既定（Create）で同名テーブルがある場合は上書きせずエラー（<code>.sql</code> 起動時は無視）。</td>
                 </tr>
                 <tr>
                   <td><code>-a, --append</code></td>
@@ -308,23 +294,20 @@ tausql import ./query.sql</code></pre>
                 </tr>
                 <tr>
                   <td><code>--no-header</code></td>
-                  <td>CSV / TSV をヘッダなしとして取り込みます<br>（既定はヘッダあり）。</td>
+                  <td>CSV / TSV をヘッダなしとして取り込みます（既定はヘッダあり）。</td>
                 </tr>
                 <tr>
                   <td><code>--allow-add-columns</code></td>
-                  <td>追記時にファイル側の新規カラムを<br>自動で <code>ADD COLUMN</code> します。</td>
+                  <td>追記時にファイル側の新規カラムを自動で <code>ADD COLUMN</code> します。</td>
                 </tr>
                 <tr>
                   <td>単独の <code>.sql</code> パス</td>
-                  <td>テーブルへ取り込まず、SQL エディタへ渡します<br>（起動中なら既存ウィンドウを前面化）。<br>即座に終了コード <code>0</code> で終了します。<br>glob に <code>.sql</code> が混ざった場合は<br>終了コード <code>2</code> で安全に中断します。</td>
+                  <td>テーブルへ取り込まず、SQL エディタへ渡します（起動中なら既存ウィンドウを前面化）。<br>即座に終了コード <code>0</code> で終了します。<br>glob に <code>.sql</code> が混ざった場合は終了コード <code>2</code> で安全に中断します。</td>
                 </tr>
                 <tr>
                   <td>終了コード <code>0</code> / <code>1</code> / <code>2</code> / <code>3</code></td>
                   <td>
-                    <code>0</code>: 全件成功（または <code>.sql</code> 起動成功）<br>
-                    <code>1</code>: エラー（一致なし・DB ロック・全失敗）<br>
-                    <code>2</code>: 引数エラー<br>
-                    <code>3</code>: 一部失敗（または Core 上限でスキップ）
+                    <code>0</code>: 全件成功（または <code>.sql</code> 起動成功） <code>1</code>: エラー（一致なし・DB ロック・全失敗） <code>2</code>: 引数エラー <code>3</code>: 一部失敗（または Core 上限でスキップ）
                   </td>
                 </tr>
               </tbody>
@@ -334,13 +317,9 @@ tausql import ./query.sql</code></pre>
           <div class="callout callout-tip">
             <div class="callout-title">ヒント: JSONL 形式の実行履歴を DuckDB で集計する</div>
             <p>
-              DuckDB の同時ロックを避けるため、<br>
-              データ取り込みの <code>tausql import</code> 実行時は<br>
-              GUI を閉じてください<br>
-              （<code>.sql</code> 起動時は起動中ウィンドウを再利用）。<br>
-              CLI と GUI の取り込み履歴は、<br>
-              <code>import-history.jsonl</code> に追記され、<br>
-              TauSQL の SQL エディタからそのまま検索できます。
+              DuckDB の同時ロックを避けるため、データ取り込みの <code>tausql import</code> 実行時は GUI を閉じてください（<code>.sql</code> 起動時は起動中ウィンドウを再利用）。<br><br>
+
+              CLI と GUI の取り込み履歴は、<code>import-history.jsonl</code> に追記され、 TauSQL の SQL エディタからそのまま検索できます。
             </p>
           </div>
           <div class="code-block">

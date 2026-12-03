@@ -1,31 +1,21 @@
 <section class="doc-section" id="url-import" data-keywords="http https url 取り込み ダウンロード csv tsv parquet json xlsx">
           <h2>HTTP(S) URL からの取り込み <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#url-import" aria-label="HTTP(S) URL からの取り込みへのリンク">#</a></h2>
           <p>
-            サイドバーのドロップ領域下にある<br>
-            <strong>URL から取り込む</strong> をクリックし、<br>
-            公開されている <code>http://</code> / <code>https://</code> を指定。<br>
+            サイドバーのドロップ領域下にある <strong>URL から取り込む</strong> をクリックし、公開されている <code>http://</code> / <code>https://</code> を指定。<br>
             手動ダウンロードなしで取り込めます。
           </p>
           <ul>
             <li>
-              CSV / TSV / Parquet / JSON / NDJSON /<br>
-              Excel（<code>.xlsx</code>）と、<code>.gz</code> 圧縮<br>
-              （<code>.csv.gz</code>・<code>.tsv.gz</code>・<code>.json.gz</code> 等）に対応。<br>
-              URL に拡張子がない場合は、<br>
-              形式（CSV / TSV / Parquet / JSON）を<br>
-              明示指定できます。
+              CSV / TSV / Parquet / JSON / NDJSON / Excelと、<code>.gz</code> 圧縮（<code>.csv.gz</code>・<code>.tsv.gz</code>・<code>.json.gz</code> 等）に対応。<br>
+              URL に拡張子がない場合は、形式（CSV / TSV / Parquet / JSON）を明示指定できます。
             </li>
             <li>
-              Rust 側でチャンクストリーミングにより<br>
-              安全な一時ファイルへ取得します<br>
-              （パストラバーサル防止・複合拡張子を保持）。<br>
-              通常の <strong>インポートプレビュー</strong> へ渡すため、<br>
-              ヘッダ確認や列型変更も同じ操作感です。<br>
+              Rust 側でチャンクストリーミングにより安全な一時ファイルへ取得します（パストラバーサル防止・複合拡張子を保持）。<br>
+              通常の <strong>インポートプレビュー</strong> へ渡すため、ヘッダ確認や列型変更も同じ操作感です。<br>
               完了後やキャンセル後は自動で削除されます。
             </li>
             <li>
-              安全のため最大 <strong>512 MiB</strong>、<br>
-              接続タイムアウト 30 秒・リクエスト 120 秒。<br>
+              安全のため最大 <strong>512 MiB</strong>、接続タイムアウト 30 秒・リクエスト 120 秒。<br>
               ダウンロード途中の即時キャンセルに対応。
             </li>
           </ul>

@@ -11,11 +11,11 @@
             </div>
             <div class="info-card">
               <h4>No Account, No Telemetry</h4>
-              <p>TauSQL collects no usage analytics.<br>Network calls occur only for update checks,<br>Polar license validation, or explicit remote sources.</p>
+              <p>TauSQL collects no usage analytics.<br>Network calls occur only for update checks, Polar license validation, or explicit remote sources.</p>
             </div>
             <div class="info-card">
               <h4>Built for Large Files</h4>
-              <p>Background imports, virtualized result grids, and<br>DuckDB vectorized execution handle tens of millions of rows.</p>
+              <p>Background imports, virtualized result grids, and DuckDB vectorized execution handle tens of millions of rows.</p>
             </div>
             <div class="info-card">
               <h4>Core Free Forever</h4>
@@ -26,9 +26,7 @@
           <h3 id="architecture-overview">Architecture Overview <a class="heading-anchor" href="#architecture-overview" aria-label="Link to Architecture Overview">#</a></h3>
           <p>
             Everything runs inside your <strong>Local PC</strong> by default, ingesting local files or cloud sources into in-process DuckDB.<br>
-            Optionally connect to a <a href="#quack-remote">remote Quack server</a>,<br>
-            expose local tables to Python / Jupyter, DuckDB CLI, and AI agents via the <a href="#quack-local">local Quack server</a>,<br>
-            or launch the built-in <a href="#duckdb-ui">DuckDB UI</a> in your browser, covering export to files, table copy, and charts end to end.
+            Optionally connect to a <a href="#quack-remote">remote Quack server</a>, expose local tables to Python / Jupyter, DuckDB CLI, and AI agents via the <a href="#quack-local">local Quack server</a>, or launch the built-in <a href="#duckdb-ui">DuckDB UI</a> in your browser, covering export to files, table copy, and charts end to end.
           </p>
           <figure class="arch-diagram-card">
             <div class="arch-diagram-canvas">
@@ -72,7 +70,7 @@
                   <rect x="26" y="164" width="152" height="90" rx="9" class="arch-card"/>
                   <text x="102" y="190" text-anchor="middle" class="arch-label-title">Local Files</text>
                   <text x="102" y="210" text-anchor="middle" class="arch-label-sub">CSV · TSV · Parquet</text>
-                  <text x="102" y="226" text-anchor="middle" class="arch-label-sub">JSON · Excel (.xlsx)</text>
+                  <text x="102" y="226" text-anchor="middle" class="arch-label-sub">JSON · Excel</text>
                   <text x="102" y="243" text-anchor="middle" class="arch-label-mono">Shift_JIS · .gz</text>
 
                   <!-- S3 / GCS -->
@@ -171,10 +169,7 @@
             </div>
             <figcaption class="arch-diagram-caption">
               TauSQL runs DuckDB 2.0 in-process on your Local PC.<br>
-              Ingest local files and S3/GCS, query remote Quack / DuckLake servers,<br>
-              expose local tables to Python / Jupyter, DuckDB CLI, and AI agents via <code>quack:localhost</code>,<br>
-              or open built-in <a href="#duckdb-ui">DuckDB UI</a> (<code>http://localhost:4213</code>),<br>
-              with end-to-end support through every export path.
+              Ingest local files and S3/GCS, query remote Quack / DuckLake servers, expose local tables to Python / Jupyter, DuckDB CLI, and AI agents via <code>quack:localhost</code>, or open built-in <a href="#duckdb-ui">DuckDB UI</a> (<code>http://localhost:4213</code>), with end-to-end support through every export path.
             </figcaption>
           </figure>
         </section>

@@ -217,29 +217,20 @@
               <summary>起動時にデータベースのロック競合エラーが出る</summary>
               <div class="faq-item-body">
                 <p>
-                  DuckDB は <code>main.duckdb</code> への書き込みロックを<br>
-                  同時に 1 プロセスのみ許可します。<br>
-                  別の TauSQL ウィンドウ、CLI（<code>tausql import</code>）、<br>
-                  または外部の DuckDB CLI が開いていないか確認し、<br>
-                  終了してから再起動してください。
+                  DuckDB は <code>main.duckdb</code> への書き込みロックを同時に 1 プロセスのみ許可します。<br>
+                  別の TauSQL ウィンドウ、CLI（<code>tausql import</code>）、または外部の DuckDB CLI が開いていないか確認し、終了してから再起動してください。
                 </p>
                 <p>
-                  TauSQL を開いたまま Python や CLI から<br>
-                  参照したい場合は、直接ファイルを開かず<br>
-                  <a href="../quack-cloud/#quack-local">ローカル Quack サーバー</a> をご利用ください。
+                  TauSQL を開いたまま Python や CLI から参照したい場合は、直接ファイルを開かず<a href="../quack-cloud/#quack-local">ローカル Quack サーバー</a> をご利用ください。
                 </p>
               </div>
             </details>
             <details class="faq-item">
-              <summary>複数シートがある Excel（<code>.xlsx</code>）はどのシートが取り込まれますか？</summary>
+              <summary>複数シートがある Excelはどのシートが取り込まれますか？</summary>
               <div class="faq-item-body">
                 <p>
-                  TauSQL は Rust（<code>calamine</code>）による<br>
-                  完全オフライン読み込みで、<br>
-                  ワークブックの <strong>先頭シート</strong> を取り込みます。<br>
-                  別シートを取り込みたい場合は、<br>
-                  対象シートを先頭へ移動するか、<br>
-                  CSV / 別ブックとして保存してから取り込んでください。
+                  TauSQL は Rust（<code>calamine</code>）による完全オフライン読み込みで、ワークブックの <strong>先頭シート</strong> を取り込みます。<br>
+                  別シートを取り込みたい場合は、対象シートを先頭へ移動するか、 CSV / 別ブックとして保存してから取り込んでください。
                 </p>
               </div>
             </details>
@@ -247,24 +238,18 @@
               <summary>データフォルダに <code>main.duckdb.wal.broken</code> ができている</summary>
               <div class="faq-item-body">
                 <p>
-                  前回の強制終了等で破損した WAL ログを<br>
-                  TauSQL が自動退避し、<br>
-                  データベースを正常復旧した跡です。<br>
-                  テーブル内容に問題がなければ、<br>
-                  <code>.wal.broken</code> ファイルは削除して構いません。
+                  前回の強制終了等で破損した WAL ログを TauSQL が自動退避し、データベースを正常復旧した跡です。<br>
+                  テーブル内容に問題がなければ、 <code>.wal.broken</code> ファイルは削除して構いません。
                 </p>
               </div>
             </details>
             <details class="faq-item">
-              <summary>Excel（<code>.xlsx</code>）へのエクスポートが上限エラーになる</summary>
+              <summary>Excelへのエクスポートが上限エラーになる</summary>
               <div class="faq-item-body">
                 <p>
-                  Excel の仕様上、最大 <strong>1,048,576 行</strong><br>
-                  （ヘッダ + データ 1,048,575 行）・<strong>16,384 列</strong> を<br>
-                  超えるデータは書き出せません。<br>
+                  Excel の仕様上、最大 <strong>1,048,576 行</strong>（ヘッダ + データ 1,048,575 行）・<strong>16,384 列</strong> を超えるデータは書き出せません。<br>
                   超える場合は CSV / TSV または Parquet で出力してください。<br>
-                  ±2<sup>53</sup> 超の整数は桁落ち防止のため<br>
-                  文字列として出力されます。
+                  ±2<sup>53</sup> 超の整数は桁落ち防止のため文字列として出力されます。
                 </p>
               </div>
             </details>
@@ -272,10 +257,8 @@
               <summary>Shift_JIS の CSV 書き出しで一部の文字が <code>?</code> になる</summary>
               <div class="faq-item-body">
                 <p>
-                  絵文字や一部の Unicode 記号など、<br>
-                  Shift_JIS にない文字は仕様上 <code>?</code> に置換されます。<br>
-                  文字欠損を避けて Excel で開きたい場合は、<br>
-                  <strong>UTF-8（BOM 付き）</strong> を選択してください。
+                  絵文字や一部の Unicode 記号など、 Shift_JIS にない文字は仕様上 <code>?</code> に置換されます。<br>
+                  文字欠損を避けて Excel で開きたい場合は、<strong>UTF-8（BOM 付き）</strong> を選択してください。
                 </p>
               </div>
             </details>
@@ -283,11 +266,8 @@
               <summary>Quack 接続でトークン不足や SSL エラーが出る</summary>
               <div class="faq-item-body">
                 <p>
-                  端末移行などでキーチェーンにトークンがない場合は、<br>
-                  サイドバーの該当 Quack 接続から<br>
-                  <strong>トークンを入れ直す</strong> を実行してください。<br>
-                  非 TLS（HTTP）サーバーへ接続する場合は、<br>
-                  接続設定の <strong>DISABLE_SSL</strong> をオンにしてください。
+                  端末移行などでキーチェーンにトークンがない場合は、サイドバーの該当 Quack 接続から<strong>トークンを入れ直す</strong> を実行してください。<br>
+                  非 TLS（HTTP）サーバーへ接続する場合は、接続設定の <strong>DISABLE_SSL</strong> をオンにしてください。
                 </p>
               </div>
             </details>
@@ -295,14 +275,10 @@
               <summary>DuckDB UI が起動できない／ブラウザで表示されない</summary>
               <div class="faq-item-body">
                 <p>
-                  <a href="../quack-cloud/#duckdb-ui">DuckDB UI</a> の初回起動時の <code>ui</code> 拡張インストールと<br>
-                  ブラウザ画面の表示（<code>ui.duckdb.org</code> からの資産読み込み）には<br>
-                  インターネット接続が必要です<br>
-                  （クエリとデータは <code>http://localhost:4213</code> のローカルに留まります）。
+                  <a href="../quack-cloud/#duckdb-ui">DuckDB UI</a> の初回起動時の <code>ui</code> 拡張インストールとブラウザ画面の表示（<code>ui.duckdb.org</code> からの資産読み込み）にはインターネット接続が必要です（クエリとデータは <code>http://localhost:4213</code> のローカルに留まります）。
                 </p>
                 <p>
-                  また、別の DuckDB プロセスがポート <code>4213</code> を使用していないか確認し、<br>
-                  ステータスバーのポップオーバーから <strong>詳細を開く…</strong> でエラー内容を確認してください。
+                  また、別の DuckDB プロセスがポート <code>4213</code> を使用していないか確認し、ステータスバーのポップオーバーから <strong>詳細を開く…</strong> でエラー内容を確認してください。
                 </p>
               </div>
             </details>
@@ -310,20 +286,11 @@
               <summary>外部 RDBMS やクラウド DWH への接続・書き戻しに対応していますか？</summary>
               <div class="faq-item-body">
                 <p>
-                  TauSQL は手元のファイル<br>
-                  （CSV / TSV / Parquet / JSON / Excel）、<br>
-                  内蔵・外部 <code>.duckdb</code>、Quack / DuckLake、<br>
-                  S3 / GCS に特化した<br>
-                  <strong>ローカル完結型の分析ワークベンチ</strong> です。<br>
-                  汎用 RDBMS / DWH コネクタ、SSH トンネル、<br>
-                  クラウドへの書き戻し・Push、常駐フォルダ監視、<br>
-                  ブラウザ拡張などは対象外としています。
+                  TauSQL は手元のファイル（CSV / TSV / Parquet / JSON / Excel）、内蔵・外部 <code>.duckdb</code>、Quack / DuckLake、 S3 / GCS に特化した<strong>ローカル完結型の分析ワークベンチ</strong> です。<br>
+                  汎用 RDBMS / DWH コネクタ、SSH トンネル、クラウドへの書き戻し・Push、常駐フォルダ監視、ブラウザ拡張などは対象外としています。
                 </p>
                 <p>
-                  後続システムへの受け渡しには<br>
-                  Parquet / CSV / JSON 書き出し、<br>
-                  またはローカル Quack サーバー経由での<br>
-                  Python / CLI 連携をご利用ください。
+                  後続システムへの受け渡しには Parquet / CSV / JSON 書き出し、またはローカル Quack サーバー経由での Python / CLI 連携をご利用ください。
                 </p>
               </div>
             </details>
@@ -332,13 +299,8 @@
               <div class="faq-item-body">
                 <p>
                   消えません。<br>
-                  試用中に作成したテーブル・SQL 履歴・<br>
-                  インポート履歴、追加済みの外部 DB や<br>
-                  Quack 接続はそのまま残り、参照できます。<br>
-                  新たに Pro 操作（11 ファイル以上の取り込み、<br>
-                  Parquet / JSON 書き出し、<code>SUMMARIZE</code> タブ、<br>
-                  2 つ目以降の外部 DB／Quack 追加など）を<br>
-                  行う場合のみ Pro プランが必要です。
+                  試用中に作成したテーブル・SQL 履歴・インポート履歴、追加済みの外部 DB や Quack 接続はそのまま残り、参照できます。<br>
+                  新たに Pro 操作（11 ファイル以上の取り込み、 Parquet / JSON 書き出し、<code>SUMMARIZE</code> タブ、 2 つ目以降の外部 DB／Quack 追加など）を行う場合のみ Pro プランが必要です。
                 </p>
               </div>
             </details>
@@ -347,8 +309,7 @@
               <div class="faq-item-body">
                 <p>
                   <a href="mailto:support@tauleap.com">support@tauleap.com</a> までご連絡ください。<br>
-                  <code>設定 → About</code> の TauSQL バージョンと<br>
-                  ご利用 OS を添えていただくと確認がスムーズです。
+                  <code>設定 → About</code> の TauSQL バージョンとご利用 OS を添えていただくと確認がスムーズです。
                 </p>
               </div>
             </details>

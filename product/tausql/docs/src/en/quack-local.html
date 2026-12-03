@@ -2,21 +2,16 @@
           <h2>Local Quack Server (Jupyter / Python / CLI) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#quack-local" aria-label="Link to Local Quack Server">#</a></h2>
           <p>
             Expose TauSQL's in-app DuckDB (<code>main.duckdb</code>) as a <strong>localhost-only</strong> Quack server (<code>quack:localhost</code>) while TauSQL is running.<br>
-            Jupyter, Python, and DuckDB CLI can query tables directly without file-lock conflicts<br>
-            (see the <a href="#architecture-overview">Architecture Overview</a> diagram).
+            Jupyter, Python, and DuckDB CLI can query tables directly without file-lock conflicts (see the <a href="#architecture-overview">Architecture Overview</a> diagram).
           </p>
           <ul>
             <li>
               <strong>Open from the bottom status bar</strong>:<br>
-              Click <strong><code>Quack: Stopped</code></strong> or <strong><code>Quack: Running</code></strong><br>
-              in the persistent status bar at the bottom of the window<br>
-              to open the <strong>Local Quack server</strong> modal.
+              Click <strong><code>Quack: Stopped</code></strong> or <strong><code>Quack: Running</code></strong> in the persistent status bar at the bottom of the window to open the <strong>Local Quack server</strong> modal.
             </li>
             <li>
               <strong>Always-visible running indicator</strong>:<br>
-              While active, the status bar indicator turns green (<strong><code>Quack: Running</code></strong>)<br>
-              and displays the active <code>quack:localhost</code> URI on the right<br>
-              (clicking either opens the management modal).
+              While active, the status bar indicator turns green (<strong><code>Quack: Running</code></strong>) and displays the active <code>quack:localhost</code> URI on the right (clicking either opens the management modal).
             </li>
             <li>
               <strong>Start, Stop &amp; Token Rotation</strong>:<br>
@@ -25,15 +20,13 @@
             </li>
             <li>
               <strong>Activity Logs</strong>:<br>
-              Review start/stop/token events in the modal's<br>
-              <strong>Logs / connection activity</strong> pane with manual <strong>Refresh</strong> and <strong>Clear logs</strong> controls.
+              Review start/stop/token events in the modal's <strong>Logs / connection activity</strong> pane with manual <strong>Refresh</strong> and <strong>Clear logs</strong> controls.
             </li>
           </ul>
 
           <h3 id="local-quack-connect">Connecting from Python (Jupyter) &amp; DuckDB CLI <a class="heading-anchor" href="#local-quack-connect" aria-label="Link to Connecting from Python &amp; DuckDB CLI">#</a></h3>
           <p>
-            The modal generates ready-to-copy snippets with your active token pre-filled for<br>
-            <strong>Python</strong> (Jupyter / scripts) and <strong>DuckDB CLI</strong>:
+            The modal generates ready-to-copy snippets with your active token pre-filled for <strong>Python</strong> (Jupyter / scripts) and <strong>DuckDB CLI</strong>:
           </p>
           <div class="code-block">
             <div class="code-header">

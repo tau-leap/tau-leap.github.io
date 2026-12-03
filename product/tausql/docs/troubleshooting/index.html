@@ -229,7 +229,7 @@
               <summary>Which sheet is imported from a multi-sheet Excel file?</summary>
               <div class="faq-item-body">
                 <p>
-                  TauSQL imports the <strong>first worksheet</strong> of each <code>.xlsx</code> completely offline via Rust (<code>calamine</code>).<br>
+                  TauSQL imports the <strong>first worksheet</strong> of each Excel workbook completely offline via Rust (<code>calamine</code>).<br>
                   To import another sheet, move it to the first tab or save that sheet as CSV/XLSX first.
                 </p>
               </div>
@@ -238,8 +238,7 @@
               <summary>What happened if I see main.duckdb.wal.broken in my data folder?</summary>
               <div class="faq-item-body">
                 <p>
-                  If an unclean shutdown corrupted the write-ahead log,<br>
-                  TauSQL moved the unreadable <code>.wal</code> file to <code>main.duckdb.wal.broken</code> so your DB could reopen.<br>
+                  If an unclean shutdown corrupted the write-ahead log, TauSQL moved the unreadable <code>.wal</code> file to <code>main.duckdb.wal.broken</code> so your DB could reopen.<br>
                   Once you verify your tables look right, you can safely delete the <code>.wal.broken</code> backup.
                 </p>
               </div>
@@ -248,8 +247,7 @@
               <summary>Why did my Excel export stop with a row or column error?</summary>
               <div class="faq-item-body">
                 <p>
-                  Excel worksheets have a hard limit of <strong>1,048,576 rows</strong><br>
-                  (header + 1,048,575 data rows) and <strong>16,384 columns</strong>.<br>
+                  Excel worksheets have a hard limit of <strong>1,048,576 rows</strong> (header + 1,048,575 data rows) and <strong>16,384 columns</strong>.<br>
                   For larger sets, export to CSV, TSV, or Parquet.<br>
                   Integers outside ±2<sup>53</sup> are written as text so Excel does not lose precision.
                 </p>
@@ -259,8 +257,7 @@
               <summary>Some characters turned into ? in a Shift_JIS CSV export</summary>
               <div class="faq-item-body">
                 <p>
-                  Characters missing from Shift_JIS<br>
-                  (such as emoji or certain Unicode symbols) are lossily replaced with <code>?</code>.<br>
+                  Characters missing from Shift_JIS (such as emoji or certain Unicode symbols) are lossily replaced with <code>?</code>.<br>
                   For full Unicode fidelity in Excel on Windows, choose <strong>UTF-8 with BOM</strong> instead.
                 </p>
               </div>
@@ -278,14 +275,10 @@
               <summary>DuckDB UI fails to start or render in the browser</summary>
               <div class="faq-item-body">
                 <p>
-                  Starting <a href="../quack-cloud/#duckdb-ui">DuckDB UI</a> requires an internet connection<br>
-                  to install the DuckDB <code>ui</code> extension on first use<br>
-                  and to load the browser interface assets from <code>ui.duckdb.org</code><br>
-                  (your queries and data still stay local at <code>http://localhost:4213</code>).
+                  Starting <a href="../quack-cloud/#duckdb-ui">DuckDB UI</a> requires an internet connection to install the DuckDB <code>ui</code> extension on first use and to load the browser interface assets from <code>ui.duckdb.org</code> (your queries and data still stay local at <code>http://localhost:4213</code>).
                 </p>
                 <p>
-                  Also check that port <code>4213</code> is not already in use by another DuckDB process,<br>
-                  and click <strong>Open details…</strong> in the status bar popover to inspect any error details.
+                  Also check that port <code>4213</code> is not already in use by another DuckDB process, and click <strong>Open details…</strong> in the status bar popover to inspect any error details.
                 </p>
               </div>
             </details>
@@ -293,8 +286,7 @@
               <summary>Does TauSQL connect to external RDBMS / cloud DWH, or push data back?</summary>
               <div class="faq-item-body">
                 <p>
-                  TauSQL is a <strong>local-first DuckDB workbench</strong> focused on files (CSV/TSV/Parquet/JSON/Excel),<br>
-                  <code>.duckdb</code> files, Quack / DuckLake, and S3 / GCS reads.<br>
+                  TauSQL is a <strong>local-first DuckDB workbench</strong> focused on files (CSV/TSV/Parquet/JSON/Excel), <code>.duckdb</code> files, Quack / DuckLake, and S3 / GCS reads.<br>
                   General RDBMS/DWH connectors, SSH tunnels, cloud write-back/push, background folder watchers, and browser extensions are out of scope.
                 </p>
                 <p>
@@ -308,8 +300,7 @@
                 <p>
                   Nothing is deleted or disconnected.<br>
                   Your tables, SQL/import history, and existing external <code>.duckdb</code> or Quack connections stay queryable.<br>
-                  Only Pro actions (11+ file imports,<br>
-                  Parquet/JSON exports, <code>SUMMARIZE</code> tabs, or adding a 2nd external DB/Quack) require Pro.
+                  Only Pro actions (11+ file imports, Parquet/JSON exports, <code>SUMMARIZE</code> tabs, or adding a 2nd external DB/Quack) require Pro.
                 </p>
               </div>
             </details>

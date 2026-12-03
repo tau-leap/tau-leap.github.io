@@ -1,70 +1,51 @@
 <section class="doc-section" id="duckdb-ui" data-keywords="duckdb ui ブラウザ ノートブック localhost 4213 start_ui_server stop_ui_server ui 拡張 ui.duckdb.org ステータスバー フッター 実験機能">
           <h2>DuckDB UI（ブラウザノートブック） <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#duckdb-ui" aria-label="DuckDB UI へのリンク">#</a></h2>
           <p>
-            DuckDB 公式のローカル向けブラウザ UI（<strong>DuckDB UI</strong>）を、<br>
-            TauSQL 内蔵の DuckDB プロセス（<code>main.duckdb</code>）および<br>
-            アタッチ済みの <code>.duckdb</code> ファイルに対してそのまま起動できます。<br>
-            Core（無料）・Pro のどちらでも<strong>実験機能</strong>として利用でき、<br>
-            ファイルロック競合や別途の DuckDB セットアップは不要です。
+            DuckDB 公式のローカル向けブラウザ UI（<strong>DuckDB UI</strong>）を、 TauSQL 内蔵の DuckDB プロセス（<code>main.duckdb</code>）およびアタッチ済みの <code>.duckdb</code> ファイルに対してそのまま起動できます。<br>
+            Core（無料）・Pro のどちらでも<strong>実験機能</strong>として利用でき、ファイルロック競合や別途の DuckDB セットアップは不要です。
           </p>
 
           <h3 id="duckdb-ui-start">ステータスバーからの起動と操作 <a class="heading-anchor" href="#duckdb-ui-start" aria-label="ステータスバーからの起動と操作へのリンク">#</a></h3>
           <p>
-            画面最下部に常設されたステータスバー<br>
-            （<strong>Quack</strong> インジケーターの右隣）から、<br>
-            いつでも起動・停止・ブラウザ表示を行えます：
+            画面最下部に常設されたステータスバー（<strong>Quack</strong> インジケーターの右隣）から、いつでも起動・停止・ブラウザ表示を行えます：
           </p>
           <ol>
             <li>
-              画面下部の <strong><code>DuckDB UI: 停止中</code></strong> をクリックし、<br>
-              クイック操作ポップオーバーを開きます。
+              画面下部の <strong><code>DuckDB UI: 停止中</code></strong> をクリックし、クイック操作ポップオーバーを開きます。
             </li>
             <li>
               <strong>起動</strong> をクリックします。<br>
-              DuckDB の <code>ui</code> 拡張をインストール・読み込みし、<br>
-              <code>http://localhost:4213</code> でローカルサーバーが起動。<br>
+              DuckDB の <code>ui</code> 拡張をインストール・読み込みし、 <code>http://localhost:4213</code> でローカルサーバーが起動。<br>
               インジケーターが緑ドット（<strong><code>DuckDB UI: 起動中</code></strong>）に変わります。
             </li>
             <li>
-              ポップオーバーの <strong>ブラウザで開く</strong>、またはステータスバーに現れる<br>
-              ワンクリックボタン <strong><code>localhost:4213 ↗</code></strong> を押すと、<br>
-              既定のブラウザで DuckDB UI が開きます。<br>
+              ポップオーバーの <strong>ブラウザで開く</strong>、またはステータスバーに現れるワンクリックボタン <strong><code>localhost:4213 ↗</code></strong> を押すと、既定のブラウザで DuckDB UI が開きます。<br>
               <strong>URL をコピー</strong> から任意のブラウザタブへ貼り付けることも可能です。
             </li>
             <li>
-              使い終わったらポップオーバーの <strong>停止</strong> をクリックします<br>
-              （内部で <code>CALL stop_ui_server();</code> を実行）。<br>
+              使い終わったらポップオーバーの <strong>停止</strong> をクリックします（内部で <code>CALL stop_ui_server();</code> を実行）。<br>
               TauSQL アプリを終了した際も自動的に停止されます。
             </li>
           </ol>
           <p>
-            状態の詳細やエラーメッセージを確認したい場合は、<br>
-            ポップオーバー下部の <strong>詳細を開く…</strong> から<br>
-            専用の <strong>DuckDB UI</strong> ダイアログを開けます<br>
-            （起動・停止・ブラウザで開く・URL をコピーに対応）。
+            状態の詳細やエラーメッセージを確認したい場合は、ポップオーバー下部の <strong>詳細を開く…</strong> から専用の <strong>DuckDB UI</strong> ダイアログを開けます（起動・停止・ブラウザで開く・URL をコピーに対応）。
           </p>
 
           <h3 id="duckdb-ui-how-it-works">データベース接続の仕組み（ローカル DB &amp; 外部 .duckdb） <a class="heading-anchor" href="#duckdb-ui-how-it-works" aria-label="データベース接続の仕組みへのリンク">#</a></h3>
           <ul>
             <li>
               <strong>TauSQL と同一の DuckDB プロセスで稼働</strong>:<br>
-              内部で <code>INSTALL ui; LOAD ui;</code> と <code>CALL start_ui_server();</code> を実行し、<br>
-              TauSQL が開いている同じ DB に直接接続します。<br>
-              起動だけではブラウザを勝手に開かないため、<br>
-              必要なタイミングで <strong>ブラウザで開く</strong> を押して利用できます。
+              内部で <code>INSTALL ui; LOAD ui;</code> と <code>CALL start_ui_server();</code> を実行し、 TauSQL が開いている同じ DB に直接接続します。<br>
+              起動だけではブラウザを勝手に開かないため、必要なタイミングで <strong>ブラウザで開く</strong> を押して利用できます。
             </li>
             <li>
               <strong>アタッチ済み <code>.duckdb</code> ファイルを自動再 ATTACH</strong>:<br>
-              起動のたびに TauSQL が記憶している外部 <code>.duckdb</code> ファイルを再 ATTACH するため、<br>
-              <strong>TauSQL ローカル DB</strong>（<code>main.duckdb</code>）だけでなく<br>
-              <strong>アタッチした .duckdb</strong> も DuckDB UI 上に一覧表示されます。<br>
+              起動のたびに TauSQL が記憶している外部 <code>.duckdb</code> ファイルを再 ATTACH するため、<strong>TauSQL ローカル DB</strong>（<code>main.duckdb</code>）だけでなく<strong>アタッチした .duckdb</strong> も DuckDB UI 上に一覧表示されます。<br>
               （外部ファイルの接続数上限はプランに準拠：Core 1 つ／Pro 複数）
             </li>
             <li>
               <strong>ローカル Quack サーバーとは独立して利用可能</strong>:<br>
-              ブラウザノートブックで探索したいときは DuckDB UI（<code>http://localhost:4213</code>）、<br>
-              Python / CLI / AI エージェントから接続したいときは<br>
-              <a href="#quack-local">ローカル Quack サーバー</a>（<code>quack:localhost</code>）を使い分けられます。<br>
+              ブラウザノートブックで探索したいときは DuckDB UI（<code>http://localhost:4213</code>）、 Python / CLI / AI エージェントから接続したいときは<a href="#quack-local">ローカル Quack サーバー</a>（<code>quack:localhost</code>）を使い分けられます。<br>
               片方だけの起動も、同時稼働も可能です。
             </li>
           </ul>
@@ -73,8 +54,7 @@
           <div class="callout callout-tip">
             <div class="callout-title">クエリとデータはローカル完結</div>
             <p>
-              SQL の実行とテーブルデータは <code>http://localhost:4213</code> 経由で<br>
-              TauSQL ローカルプロセス内に留まります。<br>
+              SQL の実行とテーブルデータは <code>http://localhost:4213</code> 経由で TauSQL ローカルプロセス内に留まります。<br>
               DuckDB UI 内の MotherDuck 連携はオプトインです。
             </p>
           </div>
@@ -82,15 +62,13 @@
             <div class="callout-title">インターネット接続と実験機能について</div>
             <p>
               <strong>インターネット接続が必要です</strong>:<br>
-              初回起動時の DuckDB <code>ui</code> 拡張の取得、およびブラウザでの画面表示<br>
-              （<code>ui.duckdb.org</code> から画面資産を読み込み）にはインターネット接続が必要です。
+              初回起動時の DuckDB <code>ui</code> 拡張の取得、およびブラウザでの画面表示（<code>ui.duckdb.org</code> から画面資産を読み込み）にはインターネット接続が必要です。
             </p>
             <p>
               <strong>実験機能としての提供</strong>:<br>
               DuckDB UI 連携は現在実験機能として提供しています。<br>
               別の DuckDB プロセスがポート <code>4213</code> を使用していないかご確認ください。<br>
-              アタッチ済みの <code>.duckdb</code> ファイルが移動・欠損している場合でも、<br>
-              警告を表示しつつ DuckDB UI サーバー自体は起動します。
+              アタッチ済みの <code>.duckdb</code> ファイルが移動・欠損している場合でも、警告を表示しつつ DuckDB UI サーバー自体は起動します。
             </p>
           </div>
         </section>

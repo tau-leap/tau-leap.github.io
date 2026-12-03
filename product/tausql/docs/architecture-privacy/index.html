@@ -253,16 +253,13 @@
           </div>
           <p>
             TauSQL stores internal metadata in <code>main.duckdb</code> as hidden tables prefixed with <code>_pw_</code>:<br>
-            <code>_pw_import_log</code>, <code>_pw_sql_history</code>,<br>
-            <code>_pw_sql_history_tables</code>, <code>_pw_table_order</code>,<br>
-            <code>_pw_profile_cache</code>, <code>_pw_quack_connections</code>, and <code>_pw_file_connections</code>.<br>
+            <code>_pw_import_log</code>, <code>_pw_sql_history</code>, <code>_pw_sql_history_tables</code>, <code>_pw_table_order</code>, <code>_pw_profile_cache</code>, <code>_pw_quack_connections</code>, and <code>_pw_file_connections</code>.<br>
             These system tables are hidden from your sidebar list.
           </p>
 
           <h3 id="wal-recovery">Automatic WAL Recovery <a class="heading-anchor" href="#wal-recovery" aria-label="Link to Automatic WAL Recovery">#</a></h3>
           <p>
-            If a power loss or crash corrupts DuckDB's write-ahead log<br>
-            (<code>main.duckdb.wal</code>), DuckDB normally fails to start.<br>
+            If a power loss or crash corrupts DuckDB's write-ahead log (<code>main.duckdb.wal</code>), DuckDB normally fails to start.<br>
             TauSQL distinguishes WAL replay errors from lock conflicts, renames the damaged log to <code>main.duckdb.wal.broken</code>, and reopens <code>main.duckdb</code> automatically.
           </p>
 
@@ -270,9 +267,7 @@
           <ul>
             <li>Your files, tables, queries, and results <strong>never leave your machine</strong> unless you connect to remote Quack, DuckLake, or S3 / GCS.</li>
             <li>
-              When you explicitly start <a href="../quack-cloud/#duckdb-ui">DuckDB UI</a>,<br>
-              DuckDB installs the <code>ui</code> extension and your browser loads UI assets from <code>ui.duckdb.org</code>—<br>
-              queries and data remain local on <code>http://localhost:4213</code> (MotherDuck is opt-in).
+              When you explicitly start <a href="../quack-cloud/#duckdb-ui">DuckDB UI</a>, DuckDB installs the <code>ui</code> extension and your browser loads UI assets from <code>ui.duckdb.org</code>— queries and data remain local on <code>http://localhost:4213</code> (MotherDuck is opt-in).
             </li>
             <li>Zero behavioral telemetry, crash auto-uploads, or accounts.</li>
             <li>See the full <a href="../../privacy-policy.html">Privacy Policy</a> and <a href="../../terms-of-service.html">Terms of Service</a>.</li>

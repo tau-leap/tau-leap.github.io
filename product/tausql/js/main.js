@@ -12,17 +12,20 @@ const POLAR_CHECKOUT = {
 
 initProductChrome({ applyLanguage, getLang, translate });
 
-function syncDocsLinks() {
-  const target = getLang() === "ja" ? "docs/ja/" : "docs/";
+function syncLocalizedLinks() {
+  const isJa = getLang() === "ja";
   document.querySelectorAll("a[data-docs-link]").forEach((link) => {
-    link.setAttribute("href", target);
+    link.setAttribute("href", isJa ? "docs/ja/" : "docs/");
+  });
+  document.querySelectorAll("a[data-alt-link]").forEach((link) => {
+    link.setAttribute("href", isJa ? "ja/alternatives/" : "alternatives/");
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  syncDocsLinks();
+  syncLocalizedLinks();
   document.getElementById("langToggle")?.addEventListener("click", () => {
-    queueMicrotask(syncDocsLinks);
+    queueMicrotask(syncLocalizedLinks);
   });
 
   document.querySelectorAll(".buy-btn").forEach((button) => {

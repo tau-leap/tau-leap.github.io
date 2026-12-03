@@ -7,6 +7,7 @@ const STRINGS = {
     "nav.pricing": "Pricing",
     "nav.docs": "Docs",
     "nav.faq": "FAQ",
+    "nav.alternatives": "Alternatives",
     "nav.menu": "Open menu",
     "nav.menuClose": "Close menu",
     "a11y.skip": "Skip to content",
@@ -101,6 +102,7 @@ const STRINGS = {
     "footer.product": "Product",
     "footer.support": "Support",
     "footer.hub": "All TauLeap products",
+    "footer.alternatives": "Compare alternatives",
     "trust.terms": "Terms of service",
   },
   ja: {
@@ -109,6 +111,7 @@ const STRINGS = {
     "nav.pricing": "料金",
     "nav.docs": "ドキュメント",
     "nav.faq": "よくある質問",
+    "nav.alternatives": "他ツール比較",
     "nav.menu": "メニューを開く",
     "nav.menuClose": "メニューを閉じる",
     "a11y.skip": "本文へ移動",
@@ -203,6 +206,7 @@ const STRINGS = {
     "footer.product": "製品",
     "footer.support": "サポート",
     "footer.hub": "TauLeap の全プロダクト",
+    "footer.alternatives": "他のツールとの比較",
     "trust.terms": "利用規約",
   },
 };

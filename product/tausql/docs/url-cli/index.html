@@ -207,7 +207,7 @@
  <a href="../">Documentation</a>
  <span aria-hidden="true">/</span>
  <span>URL &amp; CLI Import</span>
- <span class="version-pill">v1.0.0 · Updated 2026-12-04</span>
+ <span class="version-pill">v1.0.5 · Updated 2026-12-04</span>
  </div>
 
  <h1 class="docs-hero-title">URL &amp; CLI Import</h1>
@@ -311,9 +311,10 @@ tausql import ./query.sql</code></pre>
           </div>
 
           <div class="callout callout-tip">
-            <div class="callout-title">Tip: Querying JSONL import logs with DuckDB</div>
+            <div class="callout-title">Tip: Windows CLI notes &amp; querying JSONL import logs with DuckDB</div>
             <p>
               To avoid lock contention during data imports, close the TauSQL window before running <code>tausql import</code> (for <code>.sql</code> files, an open window is reused automatically).<br>
+              On Windows, the release binary is built with <code>windows_subsystem = "windows"</code>, so console stdout may not appear in cmd/PowerShell, though data imports, exit codes, <code>import-history.jsonl</code> logging, and <code>.sql</code> handoff still run normally.<br>
               Every CLI and GUI import appends a JSON record to <code>import-history.jsonl</code> in your app data directory, which you can query directly inside TauSQL:
             </p>
           </div>
@@ -324,6 +325,7 @@ tausql import ./query.sql</code></pre>
             </div>
             <pre><code><span class="tok-kw">SELECT</span> executed_at, source, table_name, mode, status, rows_imported
 <span class="tok-kw">FROM</span> <span class="tok-fn">read_json</span>(
+  <span class="tok-cmt">-- macOS example; on Windows use '%APPDATA%\com.tauleap.tausql\import-history.jsonl'</span>
   <span class="tok-str">'~/Library/Application Support/com.tauleap.tausql/import-history.jsonl'</span>,
   format = <span class="tok-str">'newline_delimited'</span>
 )

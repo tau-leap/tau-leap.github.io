@@ -77,9 +77,10 @@ tausql import ./query.sql</code></pre>
           </div>
 
           <div class="callout callout-tip">
-            <div class="callout-title">ヒント: JSONL 形式の実行履歴を DuckDB で集計する</div>
+            <div class="callout-title">ヒント: Windows CLI の注意点と JSONL 実行履歴の集計</div>
             <p>
               DuckDB の同時ロックを避けるため、データ取り込みの <code>tausql import</code> 実行時は GUI を閉じてください（<code>.sql</code> 起動時は起動中ウィンドウを再利用）。<br>
+              Windows のリリースビルドはコンソール非表示（<code>windows_subsystem = "windows"</code>）のため標準出力が見えない場合がありますが、取り込み処理・終了コード・<code>import-history.jsonl</code> への記録・<code>.sql</code> 起動は正常に動作します。<br>
               CLI と GUI の取り込み履歴は、 <code>import-history.jsonl</code> に追記され、 TauSQL の SQL エディタからそのまま検索できます。
             </p>
           </div>
@@ -90,6 +91,7 @@ tausql import ./query.sql</code></pre>
             </div>
             <pre><code><span class="tok-kw">SELECT</span> executed_at, source, table_name, mode, status, rows_imported
 <span class="tok-kw">FROM</span> <span class="tok-fn">read_json</span>(
+  <span class="tok-cmt">-- macOS の例。Windows では '%APPDATA%\com.tauleap.tausql\import-history.jsonl' を指定</span>
   <span class="tok-str">'~/Library/Application Support/com.tauleap.tausql/import-history.jsonl'</span>,
   format = <span class="tok-str">'newline_delimited'</span>
 )

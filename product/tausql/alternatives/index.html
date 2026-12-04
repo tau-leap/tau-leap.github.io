@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TauSQL vs DuckDB CLI, DuckDB UI, Tad, TablePlus — Local DuckDB &amp; SQL alternatives (2026)</title>
-<meta name="description" content="An honest comparison of local tools for querying CSV, Parquet and DuckDB with SQL. TauSQL ships for macOS (Apple Silicon). Prices, platforms and licenses checked 2026-11-29.">
+<meta name="description" content="An honest comparison of local tools for querying CSV, Parquet and DuckDB with SQL. TauSQL ships for macOS (Apple Silicon) and Windows (x64). Prices, platforms and licenses checked 2026-11-29.">
 <link rel="canonical" href="https://tauleap.com/product/tausql/alternatives/">
 <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/alternatives/">
 <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/ja/alternatives/">
@@ -24,14 +24,14 @@
   "@type": "SoftwareApplication",
   "name": "TauSQL",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "macOS",
-  "processorRequirements": "Apple Silicon",
-  "softwareVersion": "1.0.0",
+  "operatingSystem": "macOS, Windows",
+  "processorRequirements": "Apple Silicon (macOS), x64 (Windows)",
+  "softwareVersion": "1.0.5",
   "inLanguage": "en",
   "url": "https://tauleap.com/product/tausql/",
   "downloadUrl": "https://github.com/tau-leap/tausql/releases/latest",
   "image": "https://tauleap.com/product/tausql/assets/hero.png",
-  "description": "Import local CSV, TSV, Parquet, JSON, and Excel files into bundled DuckDB 2.0 and query them with SQL on macOS (Apple Silicon). Works offline with no account or server required.",
+  "description": "Import local CSV, TSV, Parquet, JSON, and Excel files into bundled DuckDB 2.0 and query them with SQL on macOS (Apple Silicon) and Windows (x64). Works offline with no account or server required.",
   "publisher": {
     "@type": "Organization",
     "name": "TauLeap",
@@ -54,7 +54,7 @@
     {
       "@type": "Question",
       "name": "Does TauSQL work on Windows, Linux, or Intel Macs?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No. TauSQL currently distributes binaries for macOS on Apple Silicon only. If you are on Windows, Linux, or an Intel Mac, use DuckDB CLI, DuckDB UI, Tad, or TablePlus — all four run cross-platform and support Intel Macs."}
+      "acceptedAnswer": {"@type": "Answer", "text": "TauSQL supports macOS (Apple Silicon) and Windows (x64). Linux and Intel Macs are not supported. If you are on Linux or an Intel Mac, use DuckDB CLI, DuckDB UI, Tad, or TablePlus — all four support Linux and Intel Macs."}
     },
     {
       "@type": "Question",
@@ -64,7 +64,7 @@
     {
       "@type": "Question",
       "name": "How is TauSQL different from DuckDB UI (duckdb -ui)?",
-      "acceptedAnswer": {"@type": "Answer", "text": "DuckDB UI is free, cross-platform, and offers a browser-based notebook with column histograms and optional MotherDuck integration, launched from an active DuckDB process. By default it fetches frontend assets from ui.duckdb.org and stops when the DuckDB process exits. TauSQL is a standalone Mac desktop app with bundled DuckDB 2.0, drag-and-drop import with schema preview, persistent local tables, and a native UI that runs completely offline without starting a terminal command. TauSQL also includes an optional experimental toggle in the status bar to launch DuckDB UI against your local tables if you want the browser notebook too."}
+      "acceptedAnswer": {"@type": "Answer", "text": "DuckDB UI is free, cross-platform, and offers a browser-based notebook with column histograms and optional MotherDuck integration, launched from an active DuckDB process. By default it fetches frontend assets from ui.duckdb.org and stops when the DuckDB process exits. TauSQL is a standalone desktop app for macOS and Windows with bundled DuckDB 2.0, drag-and-drop import with schema preview, persistent local tables, and a native UI that runs completely offline without starting a terminal command. TauSQL also includes an optional experimental toggle in the status bar to launch DuckDB UI against your local tables if you want the browser notebook too."}
     },
     {
       "@type": "Question",
@@ -74,12 +74,12 @@
     {
       "@type": "Question",
       "name": "When should I pick TablePlus instead of TauSQL?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Pick TablePlus if you work with multiple database engines — such as PostgreSQL, MySQL, SQLite, Redis, or Snowflake — alongside DuckDB, or if you need Windows, Linux, Intel Mac, or iOS support. TauSQL only speaks DuckDB (plus local file imports, S3/GCS in Pro, and Quack/DuckLake), so it cannot replace a general-purpose multi-DB client."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Pick TablePlus if you work with multiple database engines — such as PostgreSQL, MySQL, SQLite, Redis, or Snowflake — alongside DuckDB, or if you need Linux, Intel Mac, or iOS support. TauSQL only speaks DuckDB (plus local file imports, S3/GCS in Pro, and Quack/DuckLake), so it cannot replace a general-purpose multi-DB client."}
     },
     {
       "@type": "Question",
-      "name": "Is TauSQL open source, and does my data leave my Mac?",
-      "acceptedAnswer": {"@type": "Answer", "text": "TauSQL is closed source. If open source matters to you, use DuckDB CLI (MIT) or Tad (MIT). Your imported data, tables, and queries stay in a local DuckDB file on your Mac with no account and no usage telemetry; remote connections such as Quack only occur when you configure them."}
+      "name": "Is TauSQL open source, and does my data leave my computer?",
+      "acceptedAnswer": {"@type": "Answer", "text": "TauSQL is closed source. If open source matters to you, use DuckDB CLI (MIT) or Tad (MIT). Your imported data, tables, and queries stay in a local DuckDB file on your computer with no account and no usage telemetry; remote connections such as Quack only occur when you configure them."}
     }
   ]
 }
@@ -117,9 +117,9 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 40px;font-size:.9rem;color:
 </header>
 <main>
 <h1>TauSQL and its alternatives: local DuckDB &amp; SQL tools for CSV and Parquet</h1>
-<p class="req">TauSQL currently ships for macOS (Apple Silicon only).<br>
-If you use Windows, Linux, or an Intel Mac, skip to the alternatives below — all four support other operating systems or Intel hardware.</p>
-<p>TauSQL is a local Mac desktop app that imports CSV, TSV, and Parquet files into a bundled DuckDB 2.0 database so you can query them with SQL.<br>
+<p class="req">TauSQL ships for macOS (Apple Silicon) and Windows (x64).<br>
+If you use Linux or an Intel Mac, skip to the alternatives below — all four support Linux and Intel hardware.</p>
+<p>TauSQL is a local desktop app for macOS and Windows that imports CSV, TSV, and Parquet files into a bundled DuckDB 2.0 database so you can query them with SQL.<br>
 This page compares it with four tools people commonly weigh it against: <strong>DuckDB CLI</strong>, <strong>DuckDB UI</strong> (<code>duckdb -ui</code>), <strong>Tad</strong>, and <strong>TablePlus</strong>.<br>
 We make TauSQL, so read this with that in mind.<br>
 Every competitor fact links to its official page and was checked on <strong>2026-11-29</strong>.<br>
@@ -127,9 +127,9 @@ Prices and versions change, so check the linked page before you decide.</p>
 
 <h2 id="not-for">Who should pick another tool</h2>
 <ul>
-<li><strong>You use Windows, Linux, or an Intel Mac.</strong><br>
-TauSQL only distributes macOS Apple Silicon builds right now.<br>
-<a href="https://duckdb.org/docs/stable/clients/cli/overview" rel="noopener">DuckDB CLI</a>, <a href="https://duckdb.org/docs/stable/core_extensions/ui" rel="noopener">DuckDB UI</a>, <a href="https://www.tadviewer.com/" rel="noopener">Tad</a>, and <a href="https://tableplus.com/" rel="noopener">TablePlus</a> all run on Windows, Linux, and Intel Macs.</li>
+<li><strong>You use Linux or an Intel Mac.</strong><br>
+TauSQL distributes builds for macOS (Apple Silicon) and Windows (x64).<br>
+<a href="https://duckdb.org/docs/stable/clients/cli/overview" rel="noopener">DuckDB CLI</a>, <a href="https://duckdb.org/docs/stable/core_extensions/ui" rel="noopener">DuckDB UI</a>, <a href="https://www.tadviewer.com/" rel="noopener">Tad</a>, and <a href="https://tableplus.com/" rel="noopener">TablePlus</a> all run on Linux and Intel Macs as well as Windows and Apple Silicon.</li>
 <li><strong>You want free and open source with no paid tier.</strong><br>
 TauSQL is closed source and puts 11+ file bulk merge imports, Parquet/JSON export, <code>Stats</code> (<code>SUMMARIZE</code>) column profiling, S3/GCS direct queries, and extra connections behind Pro.<br>
 <strong>DuckDB CLI</strong> and <strong>Tad</strong> are MIT-licensed and completely free; <strong>DuckDB UI</strong> is also free to use.</li>
@@ -145,28 +145,28 @@ TauSQL is DuckDB-only.</li>
 </ul>
 
 <h2 id="what">What TauSQL is for</h2>
-<p>TauSQL is for people on an Apple Silicon Mac who repeatedly receive CSV, TSV, Parquet, JSON, or Excel files and want a dedicated local SQL workbench without opening a terminal or setting up a database server.<br>
-You drag files into the window, preview columns, import into a persistent local DuckDB 2.0 database (<code>~/Library/Application Support/com.tauleap.tausql/main.duckdb</code>), run SQL, scroll through large result sets, chart or export results, and optionally expose tables via a localhost Quack server (<code>quack:localhost</code>) to Python, Jupyter, DuckDB CLI, or AI agents.<br>
+<p>TauSQL is for people on an Apple Silicon Mac or Windows (x64) PC who repeatedly receive CSV, TSV, Parquet, JSON, or Excel files and want a dedicated local SQL workbench without opening a terminal or setting up a database server.<br>
+You drag files into the window, preview columns, import into a persistent local DuckDB 2.0 database (<code>~/Library/Application Support/com.tauleap.tausql/main.duckdb</code> on macOS, <code>%APPDATA%\com.tauleap.tausql\main.duckdb</code> on Windows), run SQL, scroll through large result sets, chart or export results, and optionally expose tables via a localhost Quack server (<code>quack:localhost</code>) to Python, Jupyter, DuckDB CLI, or AI agents.<br>
 You can also open external <code>.duckdb</code> files and connect to remote DuckDB 2.0 Quack or DuckLake endpoints.<br>
 There is no account, no sign-in, and no usage telemetry.<br>
 See the <a href="../docs/">TauSQL Documentation</a> for full feature details.</p>
 
 <h2 id="compare">Comparison at a glance</h2>
-<p class="req">TauSQL column: macOS (Apple Silicon only), bundled DuckDB 2.0.<br>
-Facts checked 2026-11-29.</p>
+<p class="req">TauSQL column: macOS (Apple Silicon) &amp; Windows (x64), bundled DuckDB 2.0.<br>
+Facts checked 2026-11-29 (TauSQL updated 2026-12-04).</p>
 <div class="tablewrap"><table>
 <thead><tr><th scope="col"></th><th scope="col" class="ts">TauSQL</th><th scope="col">DuckDB CLI</th><th scope="col">DuckDB UI</th><th scope="col">Tad</th><th scope="col">TablePlus</th></tr></thead>
 <tbody>
 <tr><th scope="row">1. Best for</th><td class="ts">GUI workflow for importing CSV/TSV/Parquet into local DuckDB 2.0 and querying with SQL</td><td>Terminal-first SQL, one-off file queries in place, shell scripts and pipelines</td><td>Free browser-based SQL notebook with column stats for a local DuckDB session</td><td>No-SQL visual exploration and pivot tables over large CSV/Parquet files</td><td>Native all-in-one GUI for managing 20+ SQL and NoSQL databases (incl. DuckDB)</td></tr>
 <tr class="note"><td colspan="6">All five can touch DuckDB, but each assumes a different daily workflow: GUI file workbench, terminal, browser notebook, pivot viewer, or multi-DB admin client.</td></tr>
-<tr><th scope="row">2. Supported OS</th><td class="ts"><strong>macOS (Apple Silicon only)</strong></td><td>macOS (Universal: Apple Silicon + Intel), Linux (amd64/arm64), Windows (amd64)</td><td>macOS, Linux, Windows (runs in default web browser via local DuckDB process)</td><td>macOS (Apple Silicon + Intel), Windows (x86), Linux (x86, incl. .rpm)</td><td>macOS 12+ (Apple Silicon + Intel), Windows 7+, Linux, iOS / iPadOS</td></tr>
-<tr class="note"><td colspan="6">TauSQL has the narrowest platform support here. Every alternative runs cross-platform and on Intel Macs.</td></tr>
+<tr><th scope="row">2. Supported OS</th><td class="ts"><strong>macOS (Apple Silicon), Windows (x64)</strong></td><td>macOS (Universal: Apple Silicon + Intel), Linux (amd64/arm64), Windows (amd64)</td><td>macOS, Linux, Windows (runs in default web browser via local DuckDB process)</td><td>macOS (Apple Silicon + Intel), Windows (x86), Linux (x86, incl. .rpm)</td><td>macOS 12+ (Apple Silicon + Intel), Windows 7+, Linux, iOS / iPadOS</td></tr>
+<tr class="note"><td colspan="6">TauSQL supports macOS (Apple Silicon) and Windows (x64). The other four also support Linux and Intel Macs.</td></tr>
 <tr><th scope="row">3. Data sources &amp; workflow</th><td class="ts">Drag-and-drop CSV (Shift_JIS auto-convert), TSV, Parquet, JSON, offline Excel &amp; <code>.gz</code> import with preview into persistent DuckDB 2.0 (plus URL / <code>tausql import</code> CLI); external <code>.duckdb</code>; local Quack server (<code>quack:localhost</code>); optional remote Quack / DuckLake &amp; S3/GCS (Pro). Export CSV/TSV/Excel &amp; SVG charts (Core); Parquet/JSON/save table (Pro)</td><td>Direct SQL over CSV, TSV, Parquet, JSON, <code>.duckdb</code>, S3/HTTP, Quack, and all DuckDB extensions without copying files first</td><td>Same native DuckDB engine and formats as CLI, inside a local HTTP server (<code>localhost:4213</code>); optional opt-in MotherDuck sign-in</td><td>Opens CSV, Parquet, SQLite, and DuckDB files via embedded in-memory DuckDB; click-driven pivot, filter, sort, aggregate; export CSV/Parquet</td><td>Connects to 20+ databases (Postgres, MySQL, SQLite, Redis, Snowflake, DuckDB <code>.duckdb</code> files, etc.); SQL editor and inline table editing</td></tr>
 <tr class="note"><td colspan="6">DuckDB CLI and UI query raw files in place via SQL. TauSQL imports files into managed local tables with history. Tad focuses on no-SQL pivoting. TablePlus connects to existing database servers and files.</td></tr>
 <tr><th scope="row">4. Pricing &amp; license</th><td class="ts">Closed source. 10-day full trial, then <strong>Core stays free</strong>. Pro: $2.99/mo, $24.99/yr, or $49.99 lifetime (up to 2 devices)</td><td><strong>Free &amp; open source</strong> (MIT License, DuckDB Foundation)</td><td><strong>Free.</strong> C++ <code>ui</code> extension is MIT; per its GitHub README, most browser UI frontend code is not yet public</td><td><strong>Free &amp; open source</strong> (MIT License)</td><td>Proprietary. <strong>Free tier</strong> (no time limit; max 2 tabs, 2 windows, 2 filters; no filters on free Windows). Perpetual: Basic $99 (1 seat), Standard $129 (reg. $198; 2 seats), Team $79/seat (min 3). Includes 1 yr updates</td></tr>
 <tr class="note"><td colspan="6">DuckDB CLI, DuckDB UI, and Tad cost nothing. TablePlus offers a permanent free tier with tab/window caps and perpetual desktop+iOS licenses. TauSQL has a permanent Core free tier and lower-cost optional Pro plans.</td></tr>
-<tr><th scope="row">5. Key traits &amp; status</th><td class="ts">Standalone native desktop app (Tauri 2 + bundled DuckDB 2.0); desktop UI works completely offline; no account or telemetry; includes local Quack server &amp; optional experimental DuckDB UI toggle. v1.0.0 (2026-12-04)</td><td>Single dependency-free binary (also Homebrew, <code>pip</code>, <code>uvx</code>, Docker); fully offline. v2.0.1 LTS (2026-11-20)</td><td>Official built-in extension; queries run locally, but default launch fetches UI assets from <code>ui.duckdb.org</code> (air-gapped use needs <code>ui_remote_url</code> override); stops when DuckDB exits</td><td>Electron + React + SlickGrid; launchable via <code>tad file.csv</code>. Latest release v0.14.0 (2024-06-21); described by its author as a work-in-progress hobby project</td><td>Mature native app used across teams; Keychain password storage; no server sync of your data; broad ecosystem and frequent updates</td></tr>
-<tr class="note"><td colspan="6">TauSQL is newly at v1.0.0. DuckDB CLI and TablePlus have the deepest production track records. Tad releases infrequently.</td></tr>
+<tr><th scope="row">5. Key traits &amp; status</th><td class="ts">Standalone native desktop app (Tauri 2 + bundled DuckDB 2.0); desktop UI works completely offline; no account or telemetry; includes local Quack server &amp; optional experimental DuckDB UI toggle. v1.0.5 (2026-12-04)</td><td>Single dependency-free binary (also Homebrew, <code>pip</code>, <code>uvx</code>, Docker); fully offline. v2.0.1 LTS (2026-11-20)</td><td>Official built-in extension; queries run locally, but default launch fetches UI assets from <code>ui.duckdb.org</code> (air-gapped use needs <code>ui_remote_url</code> override); stops when DuckDB exits</td><td>Electron + React + SlickGrid; launchable via <code>tad file.csv</code>. Latest release v0.14.0 (2024-06-21); described by its author as a work-in-progress hobby project</td><td>Mature native app used across teams; Keychain password storage; no server sync of your data; broad ecosystem and frequent updates</td></tr>
+<tr class="note"><td colspan="6">TauSQL is at v1.0.5 (with Windows x64 added). DuckDB CLI and TablePlus have the deepest production track records. Tad releases infrequently.</td></tr>
 </tbody></table></div>
 
 <h2 id="tools">Where each tool fits (honestly)</h2>
@@ -187,17 +187,17 @@ Its trade-offs are the higher price ($99 for 1 computer, $129 for 2, with 1 year
 
 <h2 id="fits">Where TauSQL fits</h2>
 <ul>
-<li>You are on an <strong>Apple Silicon Mac</strong> and want a standalone GUI app with <strong>bundled DuckDB 2.0</strong> — no terminal commands, no separate DuckDB installation, and no browser tab tied to a CLI process (while still offering a localhost Quack server for Python/CLI/AI agents and an optional DuckDB UI toggle when needed).</li>
+<li>You are on <strong>macOS (Apple Silicon) or Windows (x64)</strong> and want a standalone GUI app with <strong>bundled DuckDB 2.0</strong> — no terminal commands, no separate DuckDB installation, and no browser tab tied to a CLI process (while still offering a localhost Quack server for Python/CLI/AI agents and an optional DuckDB UI toggle when needed).</li>
 <li>Your workflow centers on <strong>importing local CSV, TSV, Parquet, JSON, and Excel files</strong> (including multi-file imports with preview and append), saving them into persistent local tables, re-running queries from unlimited SQL history, and exporting results.</li>
 <li>You want a <strong>strictly offline desktop UI</strong> with no account, no sign-in, no usage telemetry, and no remote UI asset fetches (the optional experimental DuckDB UI toggle only connects to <code>ui.duckdb.org</code> if you explicitly start it).</li>
 <li>You want a <strong>permanent free Core tier</strong> after a 10-day full trial, with optional Pro pricing ($2.99/mo, $24.99/yr, or $49.99 lifetime for up to 2 devices) if you later need 11+ file bulk merges, Parquet/JSON export, <code>Stats</code> (<code>SUMMARIZE</code>) profiling, importing results into tables, S3/GCS access, or multiple external DuckDB / Quack connections.</li>
 </ul>
-<p><a class="cta" href="../">Try TauSQL free for 10 days</a> <span class="muted">macOS (Apple Silicon) · Core stays free after trial · <a href="../docs/">Read the docs</a>.</span></p>
+<p><a class="cta" href="../">Try TauSQL free for 10 days</a> <span class="muted">macOS (Apple Silicon) · Windows (x64) · Core stays free after trial · <a href="../docs/">Read the docs</a>.</span></p>
 
 <h2 id="faq">FAQ</h2>
-<details><summary>Does TauSQL work on Windows, Linux, or Intel Macs?</summary><p>No.<br>
-TauSQL currently distributes binaries for macOS on Apple Silicon only.<br>
-If you are on Windows, Linux, or an Intel Mac, use DuckDB CLI, DuckDB UI, Tad, or TablePlus — all four run cross-platform and support Intel Macs.</p></details>
+<details><summary>Does TauSQL work on Windows, Linux, or Intel Macs?</summary><p>TauSQL supports macOS (Apple Silicon) and Windows (x64).<br>
+Linux and Intel Macs are not supported.<br>
+If you are on Linux or an Intel Mac, use DuckDB CLI, DuckDB UI, Tad, or TablePlus — all four support Linux and Intel Macs.</p></details>
 <details><summary>Is TauSQL free, and what happens after the 10-day trial?</summary><p>Every feature is unlocked for 10 days.<br>
 After the trial, Core stays permanently free: up to 10 files per import (CSV with Shift_JIS auto-convert, TSV, Parquet, JSON, offline Excel, and .gz), SQL execution, fast scrolling, SVG charts, CSV/TSV/Excel export, table management, unlimited SQL history, local Quack server, built-in DuckDB UI (experimental), 1 external DuckDB file, and 1 Quack remote connection.<br>
 Pro costs $2.99/month, $24.99/year, or $49.99 lifetime (up to 2 devices).<br>
@@ -205,15 +205,15 @@ Nothing is deleted when the trial ends.<br>
 See <a href="../docs/plans-licensing/">Core vs Pro in the docs</a> for the full breakdown.</p></details>
 <details><summary>How is TauSQL different from DuckDB UI (duckdb -ui)?</summary><p>DuckDB UI is free, cross-platform, and offers a browser-based notebook with column histograms and optional MotherDuck integration, launched from an active DuckDB process.<br>
 By default it fetches frontend assets from ui.duckdb.org and stops when the DuckDB process exits.<br>
-TauSQL is a standalone Mac desktop app with bundled DuckDB 2.0, drag-and-drop import with schema preview, persistent local tables, and a native UI that runs completely offline without starting a terminal command.<br>
+TauSQL is a standalone desktop app for macOS and Windows with bundled DuckDB 2.0, drag-and-drop import with schema preview, persistent local tables, and a native UI that runs completely offline without starting a terminal command.<br>
 TauSQL also includes an optional experimental toggle in the status bar to launch DuckDB UI against your local tables if you want the browser notebook too.</p></details>
 <details><summary>How is TauSQL different from Tad?</summary><p>Tad is a free, MIT-licensed visual pivot-table viewer for exploring CSV, Parquet, SQLite, and DuckDB files without writing SQL.<br>
 TauSQL is built for writing and re-running SQL across imported tables, managing persistent DuckDB tables, and connecting to external DuckDB files or Quack/DuckLake endpoints.</p></details>
-<details><summary>When should I pick TablePlus instead of TauSQL?</summary><p>Pick TablePlus if you work with multiple database engines — such as PostgreSQL, MySQL, SQLite, Redis, or Snowflake — alongside DuckDB, or if you need Windows, Linux, Intel Mac, or iOS support.<br>
+<details><summary>When should I pick TablePlus instead of TauSQL?</summary><p>Pick TablePlus if you work with multiple database engines — such as PostgreSQL, MySQL, SQLite, Redis, or Snowflake — alongside DuckDB, or if you need Linux, Intel Mac, or iOS support.<br>
 TauSQL only speaks DuckDB (plus local file imports, S3/GCS in Pro, and Quack/DuckLake), so it cannot replace a general-purpose multi-DB client.</p></details>
-<details><summary>Is TauSQL open source, and does my data leave my Mac?</summary><p>TauSQL is closed source.<br>
+<details><summary>Is TauSQL open source, and does my data leave my computer?</summary><p>TauSQL is closed source.<br>
 If open source matters to you, use DuckDB CLI (MIT) or Tad (MIT).<br>
-Your imported data, tables, and queries stay in a local DuckDB file on your Mac with no account and no usage telemetry; remote connections such as Quack only occur when you configure them.</p></details>
+Your imported data, tables, and queries stay in a local DuckDB file on your computer with no account and no usage telemetry; remote connections such as Quack only occur when you configure them.</p></details>
 
 <h2 id="sources">Sources</h2>
 <p class="muted">Competitor facts come from each project's official site, documentation, or GitHub repository, checked 2026-11-29.<br>

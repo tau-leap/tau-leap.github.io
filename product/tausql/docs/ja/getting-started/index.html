@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>インストール・クイックスタート・設定 — TauSQL ドキュメント</title>
-  <meta name="description" content="TauSQL の対応 OS、macOS でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。">
+  <meta name="description" content="TauSQL の対応 OS、macOS・Windows でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。">
   <link rel="canonical" href="https://tauleap.com/product/tausql/docs/ja/getting-started/">
   <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/getting-started/">
   <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/getting-started/">
@@ -14,11 +14,11 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://tauleap.com/product/tausql/docs/ja/getting-started/">
   <meta property="og:title" content="インストール・クイックスタート・設定 — TauSQL ドキュメント">
-  <meta property="og:description" content="TauSQL の対応 OS、macOS でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。">
+  <meta property="og:description" content="TauSQL の対応 OS、macOS・Windows でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。">
   <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="インストール・クイックスタート・設定 — TauSQL ドキュメント">
-  <meta name="twitter:description" content="TauSQL の対応 OS、macOS でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。">
+  <meta name="twitter:description" content="TauSQL の対応 OS、macOS・Windows でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。">
   <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <link rel="icon" href="../../../assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../../../assets/icon.png">
@@ -43,7 +43,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "インストール・クイックスタート・設定",
-    "description": "TauSQL の対応 OS、macOS でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。",
+    "description": "TauSQL の対応 OS、macOS・Windows でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。",
     "inLanguage": "ja",
     "dateModified": "2026-12-04",
     "url": "https://tauleap.com/product/tausql/docs/ja/getting-started/",
@@ -207,13 +207,13 @@
  <a href="../">ドキュメント</a>
  <span aria-hidden="true">/</span>
  <span>インストール・クイックスタート</span>
- <span class="version-pill">v1.0.0 · 更新 2026-12-04</span>
+ <span class="version-pill">v1.0.5 · 更新 2026-12-04</span>
  </div>
 
  <h1 class="docs-hero-title">インストール・クイックスタート・設定</h1>
- <p class="docs-page-lead">対応 OS の確認からインストール、最初のデータ取り込み・SQL 実行までの流れと、言語・外観・表示行数の設定をまとめています。</p>
+ <p class="docs-page-lead">対応 OS（macOS / Windows）の確認からインストール、最初のデータ取り込み・SQL 実行までの流れと、言語・外観・表示行数の設定をまとめています。</p>
 
-<section class="doc-section" id="install" data-keywords="macos windows apple silicon dmg nsis msi gatekeeper 更新 インストール">
+<section class="doc-section" id="install" data-keywords="macos windows apple silicon x64 dmg nsis exe msi gatekeeper smartscreen 更新 インストール">
           <h2>対応 OS・インストール・初回起動 <a class="heading-anchor" href="#install" aria-label="対応 OS・インストールへのリンク">#</a></h2>
           <div class="table-wrap">
             <table class="doc-table">
@@ -227,13 +227,13 @@
               <tbody>
                 <tr>
                   <td><strong>macOS</strong></td>
-                  <td>Apple Silicon（<code>aarch64-apple-darwin</code>）署名・公証済み <code>TauSQL-v{version}.dmg</code></td>
+                  <td>Apple Silicon（<code>aarch64-apple-darwin</code>）署名・公証済み <code>TauSQL_{version}_aarch64.dmg</code></td>
                   <td>Developer ID 署名・Apple 公証済みで Gatekeeper を通過します。<br><code>latest.json</code> の自動更新や、 Finder / Dock 関連付けに対応。</td>
                 </tr>
                 <tr>
-                  <td><strong>Windows</strong> <span class="badge badge-upcoming">次期版</span></td>
-                  <td>Windows x64（<code>x86_64</code>） NSIS <code>.exe</code> / MSI <code>.msi</code></td>
-                  <td>Static VC Runtime 同梱。<br>macOS / Windows の自動リリースを GitHub Actions（PR #23）で整備中。</td>
+                  <td><strong>Windows</strong></td>
+                  <td>Windows x64（<code>x86_64</code>） NSIS <code>TauSQL_{version}_x64-setup.exe</code> / MSI <code>TauSQL_{version}_x64_en-US.msi</code></td>
+                  <td>Static VC Runtime・<code>duckdb.dll</code> 同梱。<br><code>latest.json</code> によるアプリ内アップデート、エクスプローラーのファイル関連付けに対応。</td>
                 </tr>
               </tbody>
             </table>
@@ -243,7 +243,7 @@
           <ol class="steps">
             <li>
               <h4>最新の DMG をダウンロード</h4>
-              <p><a href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> から、最新の <code>TauSQL-v{version}.dmg</code> をダウンロードします。</p>
+              <p><a href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> から、最新の <code>TauSQL_{version}_aarch64.dmg</code> をダウンロードします。</p>
             </li>
             <li>
               <h4>Applications へコピー</h4>
@@ -255,9 +255,25 @@
             </li>
           </ol>
 
+          <h3 id="install-windows">Windows でのインストール手順 <a class="heading-anchor" href="#install-windows" aria-label="Windows でのインストール手順へのリンク">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>インストーラをダウンロード</h4>
+              <p><a href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> から、最新の <code>TauSQL_{version}_x64-setup.exe</code>（推奨の NSIS インストーラ）または <code>TauSQL_{version}_x64_en-US.msi</code> をダウンロードします。</p>
+            </li>
+            <li>
+              <h4>インストーラを実行</h4>
+              <p>ダウンロードしたファイルを開き、画面の案内に従ってセットアップを完了します。<br>Windows インストーラは現在 Authenticode 署名が付いていないため、Windows Defender SmartScreen の「Windows によって PC が保護されました」と表示された場合は、<strong>詳細情報</strong> → <strong>実行</strong> をクリックしてください。</p>
+            </li>
+            <li>
+              <h4>初回起動</h4>
+              <p>スタートメニューまたはデスクトップから TauSQL を起動します。<br>初回起動で <strong>10 日間の全機能トライアル</strong>が開始。<br>ログインやカード登録は不要です。</p>
+            </li>
+          </ol>
+
           <h3 id="in-app-updates">アプリ内アップデート <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#in-app-updates" aria-label="アプリ内アップデートへのリンク">#</a></h3>
           <p>
-            初回を DMG からインストールすれば、以降は Tauri updater で自動更新できます。<br>
+            初回を DMG（macOS）または EXE / MSI インストーラ（Windows）からインストールすれば、以降は Tauri updater で自動更新できます。<br>
             参照先フィード:<br>
             <code>https://github.com/tau-leap/tausql/releases/latest/download/latest.json</code>
           </p>
@@ -281,7 +297,7 @@
               <p>
                 左サイドバー下部のドロップ領域へファイルをドラッグ＆ドロップします。<br>
                 CSV / TSV / Parquet / JSON / Excelと <code>.gz</code> 圧縮に対応。<br>
-                Dock へのドロップやクリック選択、<strong>URL から取り込む</strong> も利用可能です。
+                Dock（macOS）へのドロップ、エクスプローラー（Windows）からの起動、クリック選択、<strong>URL から取り込む</strong> も利用可能です。
               </p>
             </li>
             <li>
@@ -295,13 +311,13 @@
             <li>
               <h4>SQL を入力して <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> で実行</h4>
               <p>
-                <strong>Query</strong> ビューで左一覧からテーブルを選ぶか、エディタで SQL を記述します。入力補完や SQL 整形（<kbd>⇧⌥F</kbd>）も利用可能です。セミコロン（<code>;</code>）区切りで複数文を実行すると、結果ごとにタブが分かれます。結果ツールバーから <strong>表</strong>・<strong>統計</strong>（<code>SUMMARIZE</code>）・<strong>グラフ</strong> を切り替えたり、<strong>EXPLAIN</strong> で実行計画を確認したりできます。
+                <strong>Query</strong> ビューで左一覧からテーブルを選ぶか、エディタで SQL を記述します。入力補完や SQL 整形（<kbd>⇧⌥F</kbd> / <kbd>Shift+Alt+F</kbd>）も利用可能です。セミコロン（<code>;</code>）区切りで複数文を実行すると、結果ごとにタブが分かれます。結果ツールバーから <strong>表</strong>・<strong>統計</strong>（<code>SUMMARIZE</code>）・<strong>グラフ</strong> を切り替えたり、<strong>EXPLAIN</strong> で実行計画を確認したりできます。
               </p>
             </li>
             <li>
               <h4>結果のコピー・書き出し・テーブル確認</h4>
               <p>
-                結果表で行を選び、<kbd>⌘C</kbd> で TSV コピー、<kbd>⌘⇧C</kbd> で Markdown 表コピーが可能です。<strong>ファイルにエクスポート</strong>（CSV / TSV / Excel / Parquet / JSON）や <strong>結果を別テーブルにインポート</strong> にも対応しています。ウィンドウ最上部のタイトルバーから <strong>Query</strong>・<strong>Structure</strong>・<strong>File</strong>・<strong>QueryHistory</strong> をいつでも切り替え、選択中テーブルの構造や履歴を確認できます。
+                結果表で行を選び、<kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> で TSV コピー、<kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd> で Markdown 表コピーが可能です。<strong>ファイルにエクスポート</strong>（CSV / TSV / Excel / Parquet / JSON）や <strong>結果を別テーブルにインポート</strong> にも対応しています。ウィンドウ最上部のタイトルバーから <strong>Query</strong>・<strong>Structure</strong>・<strong>File</strong>・<strong>QueryHistory</strong> をいつでも切り替え、選択中テーブルの構造や履歴を確認できます。
               </p>
             </li>
           </ol>

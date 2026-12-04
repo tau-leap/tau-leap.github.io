@@ -1,7 +1,7 @@
-<section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 encoding gz gzip finder dock open file associations import formats">
+<section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 encoding gz gzip finder dock explorer open file associations import formats">
           <h2>Supported Import Formats <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#formats" aria-label="Link to Supported Import Formats">#</a></h2>
           <p>
-            Import local tabular, spreadsheet, and semi-structured files (including gzip-compressed variants) completely offline via drag-and-drop, file picker, Finder/Dock, or CLI:
+            Import local tabular, spreadsheet, and semi-structured files (including gzip-compressed variants) completely offline via drag-and-drop, file picker, Finder/Dock (macOS), Explorer (Windows), or CLI:
           </p>
           <div class="table-wrap">
             <table class="doc-table">
@@ -56,13 +56,13 @@
             For uncompressed <code>.csv</code> and <code>.tsv</code> files, TauSQL streams and checks UTF-8 (with optional BOM) first.<br>
             If invalid UTF-8, it verifies strict Shift_JIS (CP932) round-trip validity in 64 KiB chunks (rejecting control/binary false positives) and transparently converts to a temporary UTF-8 file.<br>
             Your source file is never modified.<br>
-            Works consistently across GUI drop, Finder/Dock, and CLI <code>tausql import</code>.
+            Works consistently across GUI drop, Finder/Dock/Explorer, and CLI <code>tausql import</code>.
           </p>
 
-          <h3 id="finder-dock-open">Opening Files from Finder, Dock &amp; OS Associations <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Link to Opening Files from Finder, Dock &amp; OS Associations">#</a></h3>
+          <h3 id="finder-dock-open">Opening Files from Finder, Dock, Explorer &amp; OS Associations <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Link to Opening Files from Finder, Dock, Explorer &amp; OS Associations">#</a></h3>
           <p>
             TauSQL registers OS file associations for <code>.csv</code>, <code>.tsv</code>, <code>.parquet</code>, <code>.pq</code>, <code>.json</code>, <code>.jsonl</code>, <code>.ndjson</code>, Excel, <code>.duckdb</code>, and <code>.sql</code>.<br>
-            Double-clicking, <strong>Open With → TauSQL</strong>, dropping on Dock, or <code>open -a TauSQL &lt;file&gt;</code> routes each file automatically (reusing the running window when already open):
+            Double-clicking in Finder or Windows Explorer, <strong>Open With → TauSQL</strong>, dropping on Dock (macOS), or <code>open -a TauSQL &lt;file&gt;</code> (macOS) routes each file automatically (reusing the running window when already open):
           </p>
           <ul>
             <li>

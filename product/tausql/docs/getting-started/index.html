@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install, Quick Start &amp; Settings — TauSQL Documentation</title>
-  <meta name="description" content="System requirements, macOS DMG installation and in-app updates, first-minute quick start guide, and language, theme, and display row settings in TauSQL.">
+  <meta name="description" content="System requirements, macOS DMG and Windows EXE/MSI installation, in-app updates, first-minute quick start guide, and language, theme, and display row settings in TauSQL.">
   <link rel="canonical" href="https://tauleap.com/product/tausql/docs/getting-started/">
   <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/getting-started/">
   <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/getting-started/">
@@ -14,11 +14,11 @@
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:url" content="https://tauleap.com/product/tausql/docs/getting-started/">
   <meta property="og:title" content="Install, Quick Start &amp; Settings — TauSQL Documentation">
-  <meta property="og:description" content="System requirements, macOS DMG installation and in-app updates, first-minute quick start guide, and language, theme, and display row settings in TauSQL.">
+  <meta property="og:description" content="System requirements, macOS DMG and Windows EXE/MSI installation, in-app updates, first-minute quick start guide, and language, theme, and display row settings in TauSQL.">
   <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Install, Quick Start &amp; Settings — TauSQL Documentation">
-  <meta name="twitter:description" content="System requirements, macOS DMG installation and in-app updates, first-minute quick start guide, and language, theme, and display row settings in TauSQL.">
+  <meta name="twitter:description" content="System requirements, macOS DMG and Windows EXE/MSI installation, in-app updates, first-minute quick start guide, and language, theme, and display row settings in TauSQL.">
   <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/icon.png">
@@ -43,7 +43,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Install, Quick Start & Settings",
-    "description": "System requirements, macOS DMG installation and in-app updates, first-minute quick start guide, and language, theme, and display row settings in TauSQL.",
+    "description": "System requirements, macOS DMG and Windows EXE/MSI installation, in-app updates, first-minute quick start guide, and language, theme, and display row settings in TauSQL.",
     "inLanguage": "en",
     "dateModified": "2026-12-04",
     "url": "https://tauleap.com/product/tausql/docs/getting-started/",
@@ -207,13 +207,13 @@
  <a href="../">Documentation</a>
  <span aria-hidden="true">/</span>
  <span>Install &amp; Quick Start</span>
- <span class="version-pill">v1.0.0 · Updated 2026-12-04</span>
+ <span class="version-pill">v1.0.5 · Updated 2026-12-04</span>
  </div>
 
  <h1 class="docs-hero-title">Install, Quick Start &amp; Settings</h1>
- <p class="docs-page-lead">Check system requirements, install TauSQL on macOS, run your first query in under a minute, and customize language, theme, and display row limits.</p>
+ <p class="docs-page-lead">Check system requirements, install TauSQL on macOS or Windows, run your first query in under a minute, and customize language, theme, and display row limits.</p>
 
-<section class="doc-section" id="install" data-keywords="macos windows apple silicon dmg nsis msi gatekeeper updater install">
+<section class="doc-section" id="install" data-keywords="macos windows apple silicon x64 dmg nsis exe msi gatekeeper smartscreen updater install">
           <h2>System Requirements &amp; Installation <a class="heading-anchor" href="#install" aria-label="Link to System Requirements &amp; Installation">#</a></h2>
           <div class="table-wrap">
             <table class="doc-table">
@@ -227,13 +227,13 @@
               <tbody>
                 <tr>
                   <td><strong>macOS</strong></td>
-                  <td>Apple Silicon (<code>aarch64-apple-darwin</code>) Signed &amp; notarized <code>TauSQL-v{version}.dmg</code></td>
+                  <td>Apple Silicon (<code>aarch64-apple-darwin</code>) Signed &amp; notarized <code>TauSQL_{version}_aarch64.dmg</code></td>
                   <td>Developer ID signed and notarized for macOS Gatekeeper.<br>Includes signed in-app updater via <code>latest.json</code> and Finder/Dock file associations.</td>
                 </tr>
                 <tr>
-                  <td><strong>Windows</strong> <span class="badge badge-upcoming">Upcoming</span></td>
-                  <td>Windows x64 (<code>x86_64</code>) NSIS <code>.exe</code> / MSI <code>.msi</code> installer</td>
-                  <td>Bundled with static VC runtime.<br>Automated GitHub Actions macOS + Windows release builds are tracked in PR #23.</td>
+                  <td><strong>Windows</strong></td>
+                  <td>Windows x64 (<code>x86_64</code>) NSIS <code>TauSQL_{version}_x64-setup.exe</code> / MSI <code>TauSQL_{version}_x64_en-US.msi</code></td>
+                  <td>Bundled with static VC runtime and <code>duckdb.dll</code>.<br>Includes signed in-app updater via <code>latest.json</code> and Explorer file associations.</td>
                 </tr>
               </tbody>
             </table>
@@ -243,7 +243,7 @@
           <ol class="steps">
             <li>
               <h4>Download the latest DMG</h4>
-              <p>Download the latest <code>TauSQL-v{version}.dmg</code> from <a href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
+              <p>Download the latest <code>TauSQL_{version}_aarch64.dmg</code> from <a href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
             </li>
             <li>
               <h4>Copy to Applications</h4>
@@ -258,9 +258,31 @@
             </li>
           </ol>
 
+          <h3 id="install-windows">Installing on Windows <a class="heading-anchor" href="#install-windows" aria-label="Link to Installing on Windows">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>Download the Windows installer</h4>
+              <p>Download <code>TauSQL_{version}_x64-setup.exe</code> (NSIS installer, recommended) or <code>TauSQL_{version}_x64_en-US.msi</code> from <a href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
+            </li>
+            <li>
+              <h4>Run the installer</h4>
+              <p>
+                Double-click the downloaded installer and follow the setup steps.<br>
+                Because the Windows installer is not currently Authenticode-signed, if Windows Defender SmartScreen shows <em>"Windows protected your PC"</em>, click <strong>More info</strong> → <strong>Run anyway</strong>.
+              </p>
+            </li>
+            <li>
+              <h4>Launch TauSQL</h4>
+              <p>
+                Open TauSQL from the Start menu or desktop shortcut.<br>
+                Your 10-day full trial starts automatically on first launch—no registration or credit card required.
+              </p>
+            </li>
+          </ol>
+
           <h3 id="in-app-updates">In-App Updates <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#in-app-updates" aria-label="Link to In-App Updates">#</a></h3>
           <p>
-            After the first DMG install, TauSQL can update itself via the Tauri updater.<br>
+            After installing from the DMG (macOS) or EXE / MSI installer (Windows), TauSQL can update itself via the Tauri updater.<br>
             Update feed:<br>
             <code>https://github.com/tau-leap/tausql/releases/latest/download/latest.json</code>
           </p>
@@ -280,7 +302,7 @@
               <p>
                 Drag and drop files into the drop zone at the bottom of the sidebar.<br>
                 CSV / TSV / Parquet / JSON / Excel and <code>.gz</code> are supported.<br>
-                You can also drop onto the Dock icon, click to browse, or use <strong>Import from URL</strong>.
+                You can also drop onto the Dock icon (macOS), open from Explorer (Windows), click to browse, or use <strong>Import from URL</strong>.
               </p>
             </li>
             <li>
@@ -295,13 +317,13 @@
             <li>
               <h4>Run SQL with <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd></h4>
               <p>
-                Click any table in the sidebar in <strong>Query</strong> view, or write SQL in the editor. Schema-aware autocomplete and formatting (<kbd>⇧⌥F</kbd>) are available. Separate multiple statements with <code>;</code> to view each in its own tab. Switch between <strong>Table</strong>, <strong>Stats</strong> (<code>SUMMARIZE</code>), and <strong>Chart</strong> directly in the result toolbar, or inspect execution plans with <strong>EXPLAIN</strong>.
+                Click any table in the sidebar in <strong>Query</strong> view, or write SQL in the editor. Schema-aware autocomplete and formatting (<kbd>⇧⌥F</kbd> / <kbd>Shift+Alt+F</kbd>) are available. Separate multiple statements with <code>;</code> to view each in its own tab. Switch between <strong>Table</strong>, <strong>Stats</strong> (<code>SUMMARIZE</code>), and <strong>Chart</strong> directly in the result toolbar, or inspect execution plans with <strong>EXPLAIN</strong>.
               </p>
             </li>
             <li>
               <h4>Copy, export, or inspect tables</h4>
               <p>
-                Select rows and press <kbd>⌘C</kbd> for TSV, or <kbd>⌘⇧C</kbd> for a Markdown table. Use <strong>Export to file</strong> (CSV / TSV / Excel / Parquet / JSON) or <strong>Import results into another table</strong>. Switch the top title bar between <strong>Query</strong>, <strong>Structure</strong>, <strong>File</strong>, and <strong>QueryHistory</strong> anytime to inspect schemas, file import logs, and query history for the selected table.
+                Select rows and press <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> for TSV, or <kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd> for a Markdown table. Use <strong>Export to file</strong> (CSV / TSV / Excel / Parquet / JSON) or <strong>Import results into another table</strong>. Switch the top title bar between <strong>Query</strong>, <strong>Structure</strong>, <strong>File</strong>, and <strong>QueryHistory</strong> anytime to inspect schemas, file import logs, and query history for the selected table.
               </p>
             </li>
           </ol>

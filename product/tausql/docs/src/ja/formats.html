@@ -1,7 +1,7 @@
-<section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 文字コード gz gzip finder dock ファイル関連付け インポート 対応形式">
+<section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 文字コード gz gzip finder dock explorer エクスプローラー ファイル関連付け インポート 対応形式">
           <h2>対応ファイル形式 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#formats" aria-label="対応ファイル形式へのリンク">#</a></h2>
           <p>
-            ドラッグ＆ドロップ、ファイル選択ダイアログ、 Finder / Dock、CLI から取り込めます。<br>
+            ドラッグ＆ドロップ、ファイル選択ダイアログ、 Finder / Dock（macOS）、エクスプローラー（Windows）、CLI から取り込めます。<br>
             以下のローカル形式（gzip 圧縮を含む）に完全オフラインで対応しています。
           </p>
           <div class="table-wrap">
@@ -57,13 +57,13 @@
             非圧縮の <code>.csv</code> / <code>.tsv</code> は、まず UTF-8（BOM 付き可）を検証します。<br>
             UTF-8 でない場合は 64 KiB チャンク単位で Shift_JIS 往復一致と制御文字を検査。<br>
             安全な一時 UTF-8 ファイルへ自動変換して取り込みます（元ファイルは不変）。<br>
-            GUI・Finder / Dock・CLI（<code>tausql import</code>）ですべて同じように動作します。
+            GUI・Finder / Dock / エクスプローラー・CLI（<code>tausql import</code>）ですべて同じように動作します。
           </p>
 
-          <h3 id="finder-dock-open">Finder / Dock ドロップ・OS ファイル関連付け <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Finder / Dock ドロップへのリンク">#</a></h3>
+          <h3 id="finder-dock-open">Finder / Dock・エクスプローラー・OS ファイル関連付け <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Finder / Dock・エクスプローラーへのリンク">#</a></h3>
           <p>
             <code>.csv</code>・<code>.tsv</code>・<code>.parquet</code>・<code>.pq</code>・<code>.json</code>・<code>.jsonl</code>・<code>.ndjson</code>・Excel・<code>.duckdb</code>・<code>.sql</code> の OS ファイル関連付けに対応しています。<br>
-            ダブルクリック、「このアプリケーションで開く」、 Dock へのドロップ、<code>open -a TauSQL &lt;file&gt;</code> で種別ごとに自動振り分けされます（起動中は既存ウィンドウを再利用）：
+            Finder や Windows エクスプローラーでのダブルクリック、「このアプリケーションで開く」（macOS の Dock へのドロップや <code>open -a TauSQL &lt;file&gt;</code> を含む）で種別ごとに自動振り分けされます（起動中は既存ウィンドウを再利用）：
           </p>
           <ul>
             <li>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TauSQL と DuckDB CLI・DuckDB UI・Tad・TablePlus の比較：ローカル DuckDB ツールの代替（2026年）</title>
-<meta name="description" content="CSV・Parquet・DuckDB をローカルで分析するツールを正直に比べました。TauSQL は macOS（Apple Silicon）向けです。価格・対応 OS・ライセンスは 2026-11-29 に確認しました。">
+<meta name="description" content="CSV・Parquet・DuckDB をローカルで分析するツールを正直に比べました。TauSQL は macOS（Apple Silicon）と Windows（x64）向けです。価格・対応 OS・ライセンスは 2026-11-29 に確認しました。">
 <link rel="canonical" href="https://tauleap.com/product/tausql/ja/alternatives/">
 <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/alternatives/">
 <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/ja/alternatives/">
@@ -24,14 +24,14 @@
   "@type": "SoftwareApplication",
   "name": "TauSQL",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "macOS",
-  "processorRequirements": "Apple Silicon",
-  "softwareVersion": "1.0.0",
+  "operatingSystem": "macOS, Windows",
+  "processorRequirements": "Apple Silicon (macOS), x64 (Windows)",
+  "softwareVersion": "1.0.5",
   "inLanguage": "ja",
   "url": "https://tauleap.com/product/tausql/",
   "downloadUrl": "https://github.com/tau-leap/tausql/releases/latest",
   "image": "https://tauleap.com/product/tausql/assets/hero.png",
-  "description": "ローカルの CSV・TSV・Parquet・JSON・Excel を同梱の DuckDB 2.0 に取り込み、SQL で分析できる macOS（Apple Silicon）向けアプリ。アカウント不要・オフラインで動作します。",
+  "description": "ローカルの CSV・TSV・Parquet・JSON・Excel を同梱の DuckDB 2.0 に取り込み、SQL で分析できる macOS（Apple Silicon）・Windows（x64）向けアプリ。アカウント不要・オフラインで動作します。",
   "publisher": {
     "@type": "Organization",
     "name": "TauLeap",
@@ -54,7 +54,7 @@
     {
       "@type": "Question",
       "name": "Windows や Linux、Intel Mac でも動きますか？",
-      "acceptedAnswer": {"@type": "Answer", "text": "動きません。現在配布している TauSQL は macOS（Apple Silicon）専用です。Windows・Linux・Intel Mac をお使いなら、DuckDB CLI・DuckDB UI・Tad・TablePlus のいずれも対応しています。"}
+      "acceptedAnswer": {"@type": "Answer", "text": "TauSQL は macOS（Apple Silicon）と Windows（x64）に対応しています。Linux と Intel Mac には対応していません。Linux や Intel Mac をお使いなら、DuckDB CLI・DuckDB UI・Tad・TablePlus のいずれも対応しています。"}
     },
     {
       "@type": "Question",
@@ -64,7 +64,7 @@
     {
       "@type": "Question",
       "name": "公式の DuckDB UI（duckdb -ui）とは何が違いますか？",
-      "acceptedAnswer": {"@type": "Answer", "text": "DuckDB UI は無料・クロスプラットフォームで、カラム統計やヒストグラム付きのノートブック型 UI と任意の MotherDuck 連携をブラウザで使えます。ただし DuckDB プロセスを止めると UI も終了し、標準設定では画面アセットを ui.duckdb.org から取得します。TauSQL は DuckDB 2.0 を同梱した単独の Mac アプリで、ターミナル操作なしでドラッグ＆ドロップ取り込み・永続テーブル管理ができ、デスクトップ UI 自体は完全にオフラインで動きます。必要に応じて、ステータスバーの実験的トグルからローカルテーブルに対して DuckDB UI を起動することもできます。"}
+      "acceptedAnswer": {"@type": "Answer", "text": "DuckDB UI は無料・クロスプラットフォームで、カラム統計やヒストグラム付きのノートブック型 UI と任意の MotherDuck 連携をブラウザで使えます。ただし DuckDB プロセスを止めると UI も終了し、標準設定では画面アセットを ui.duckdb.org から取得します。TauSQL は DuckDB 2.0 を同梱した単独のデスクトップアプリ（macOS / Windows）で、ターミナル操作なしでドラッグ＆ドロップ取り込み・永続テーブル管理ができ、デスクトップ UI 自体は完全にオフラインで動きます。必要に応じて、ステータスバーの実験的トグルからローカルテーブルに対して DuckDB UI を起動することもできます。"}
     },
     {
       "@type": "Question",
@@ -74,12 +74,12 @@
     {
       "@type": "Question",
       "name": "TablePlus を選んだほうがいいのはどんなときですか？",
-      "acceptedAnswer": {"@type": "Answer", "text": "PostgreSQL・MySQL・SQLite・Redis・Snowflake など複数のデータベースを日常的に使い分けている場合や、Windows・Linux・Intel Mac・iOS でも使いたい場合は TablePlus が向いています。TauSQL は DuckDB 専用（ローカルファイルの取り込み、Pro での S3/GCS、Quack / DuckLake を含む）のため、マルチ DB クライアントの代わりにはなりません。"}
+      "acceptedAnswer": {"@type": "Answer", "text": "PostgreSQL・MySQL・SQLite・Redis・Snowflake など複数のデータベースを日常的に使い分けている場合や、Linux・Intel Mac・iOS でも使いたい場合は TablePlus が向いています。TauSQL は DuckDB 専用（ローカルファイルの取り込み、Pro での S3/GCS、Quack / DuckLake を含む）のため、マルチ DB クライアントの代わりにはなりません。"}
     },
     {
       "@type": "Question",
       "name": "オープンソースですか？データが外部に送信されることはありますか？",
-      "acceptedAnswer": {"@type": "Answer", "text": "TauSQL はソース非公開です。オープンソースを重視するなら、MIT ライセンスの DuckDB CLI か Tad をご検討ください。取り込んだデータ・テーブル・クエリは Mac 内のローカル DuckDB ファイルに留まり、アカウントも利用状況の送信もありません。Quack などのリモート接続は、ご自身で設定した場合にのみ通信します。"}
+      "acceptedAnswer": {"@type": "Answer", "text": "TauSQL はソース非公開です。オープンソースを重視するなら、MIT ライセンスの DuckDB CLI か Tad をご検討ください。取り込んだデータ・テーブル・クエリは端末内のローカル DuckDB ファイルに留まり、アカウントも利用状況の送信もありません。Quack などのリモート接続は、ご自身で設定した場合にのみ通信します。"}
     }
   ]
 }
@@ -117,10 +117,10 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 40px;font-size:.9rem;color:
 </header>
 <main>
 <h1>TauSQL と代替ツール：CSV・Parquet をローカルで分析する DuckDB ツール</h1>
-<p class="req">現在配布している TauSQL は macOS（Apple Silicon）専用です。<br>
-Windows・Linux・Intel Mac をお使いの場合は、下の代替ツールをご覧ください。<br>
-4製品すべてがクロスプラットフォームまたは Intel Mac に対応しています。</p>
-<p>TauSQL は、手元の CSV・TSV・Parquet を同梱の DuckDB 2.0 に取り込み、SQL で分析できる Mac 向けアプリです。<br>
+<p class="req">TauSQL は macOS（Apple Silicon）と Windows（x64）に対応しています。<br>
+Linux や Intel Mac をお使いの場合は、下の代替ツールをご覧ください。<br>
+4製品すべてが Linux や Intel Mac に対応しています。</p>
+<p>TauSQL は、手元の CSV・TSV・Parquet を同梱の DuckDB 2.0 に取り込み、SQL で分析できる macOS・Windows 向けアプリです。<br>
 このページでは、よく比較される <strong>DuckDB CLI</strong>、<strong>DuckDB UI</strong>（<code>duckdb -ui</code>）、<strong>Tad</strong>、<strong>TablePlus</strong> の4製品と比べます。<br>
 TauSQL は私たちの製品なので、その前提で読んでください。<br>
 他社の情報はすべて公式ページへのリンク付きで、<strong>2026-11-29</strong> に確認しました。<br>
@@ -128,9 +128,9 @@ TauSQL は私たちの製品なので、その前提で読んでください。<
 
 <h2 id="not-for">TauSQL が向かない人（他ツールを選ぶべきケース）</h2>
 <ul>
-<li><strong>Windows・Linux・Intel Mac を使っている人。</strong><br>
-TauSQL の現行配布版は macOS（Apple Silicon）のみです。<br>
-<a href="https://duckdb.org/docs/stable/clients/cli/overview" rel="noopener">DuckDB CLI</a>、<a href="https://duckdb.org/docs/stable/core_extensions/ui" rel="noopener">DuckDB UI</a>、<a href="https://www.tadviewer.com/" rel="noopener">Tad</a>、<a href="https://tableplus.com/" rel="noopener">TablePlus</a> はいずれも Windows・Linux・Intel Mac で動きます。</li>
+<li><strong>Linux や Intel Mac を使っている人。</strong><br>
+TauSQL の現行配布版は macOS（Apple Silicon）と Windows（x64）です。<br>
+<a href="https://duckdb.org/docs/stable/clients/cli/overview" rel="noopener">DuckDB CLI</a>、<a href="https://duckdb.org/docs/stable/core_extensions/ui" rel="noopener">DuckDB UI</a>、<a href="https://www.tadviewer.com/" rel="noopener">Tad</a>、<a href="https://tableplus.com/" rel="noopener">TablePlus</a> はいずれも Linux や Intel Mac でも動きます。</li>
 <li><strong>有料枠のない完全無料のオープンソースがいい人。</strong><br>
 TauSQL はソース非公開で、11ファイル以上のマージ取り込み、Parquet/JSON 書き出し、<code>統計</code>（<code>SUMMARIZE</code>）列プロファイル、S3/GCS 直接クエリ、複数接続などは Pro 機能です。<br>
 <strong>DuckDB CLI</strong> と <strong>Tad</strong> は MIT ライセンスで完全無料、<strong>DuckDB UI</strong> も無料で使えます。</li>
@@ -146,28 +146,28 @@ TauSQL は DuckDB 専用です。</li>
 </ul>
 
 <h2 id="what">TauSQL が向く人</h2>
-<p>Apple Silicon の Mac で、手元に届く CSV・TSV・Parquet・JSON・Excel ファイルを何度も SQL で分析したいのに、毎回ターミナルや DB サーバーを立ち上げたくない人向けです。<br>
-ファイルをウィンドウへドロップして列をプレビューし、ローカルの永続 DuckDB 2.0 ファイル（<code>~/Library/Application Support/com.tauleap.tausql/main.duckdb</code>）に取り込んで SQL を実行・大きな結果セットをスクロール閲覧・グラフ表示やファイルへ書き出しできます。<br>
+<p>macOS（Apple Silicon）や Windows（x64）の環境で、手元に届く CSV・TSV・Parquet・JSON・Excel ファイルを何度も SQL で分析したいのに、毎回ターミナルや DB サーバーを立ち上げたくない人向けです。<br>
+ファイルをウィンドウへドロップして列をプレビューし、ローカルの永続 DuckDB 2.0 ファイル（macOS は <code>~/Library/Application Support/com.tauleap.tausql/main.duckdb</code>、Windows は <code>%APPDATA%\com.tauleap.tausql\main.duckdb</code>）に取り込んで SQL を実行・大きな結果セットをスクロール閲覧・グラフ表示やファイルへ書き出しできます。<br>
 必要に応じてローカル Quack サーバー（<code>quack:localhost</code>）経由で Python・Jupyter・DuckDB CLI・AI エージェントから参照でき、外部の <code>.duckdb</code> ファイルや DuckDB 2.0 の Quack / DuckLake へのリモート接続にも対応します。<br>
 アカウント不要で、利用状況の送信もありません。<br>
 詳細は <a href="../../docs/ja/">TauSQL ドキュメント</a>をご覧ください。</p>
 
 <h2 id="compare">比較表</h2>
-<p class="req">TauSQL は macOS（Apple Silicon）専用・DuckDB 2.0 同梱です。<br>
-2026-11-29 時点の情報です。</p>
+<p class="req">TauSQL は macOS（Apple Silicon）・Windows（x64）対応、DuckDB 2.0 同梱です。<br>
+他社情報は 2026-11-29、TauSQL 情報は 2026-12-04 時点です。</p>
 <div class="tablewrap"><table>
 <thead><tr><th scope="col"></th><th scope="col" class="ts">TauSQL</th><th scope="col">DuckDB CLI</th><th scope="col">DuckDB UI</th><th scope="col">Tad</th><th scope="col">TablePlus</th></tr></thead>
 <tbody>
 <tr><th scope="row">1. 対象・向いている用途</th><td class="ts">CSV/TSV/Parquet を GUI でローカル DuckDB 2.0 へ取り込み、SQL で継続分析したい人</td><td>ターミナル中心の SQL 実行、ファイルの直接集計、スクリプト・自動化</td><td>ブラウザのノートブック UI と列統計を無料で使いたいローカル DuckDB ユーザー</td><td>SQL を書かずに大容量 CSV/Parquet をピボット操作で探索したい人</td><td>PostgreSQL・MySQL・DuckDB など20種以上の DB を1つで管理したい開発者</td></tr>
 <tr class="note"><td colspan="6">5製品とも DuckDB を扱えますが、想定する作業スタイル（GUI 取り込み＋SQL、CLI、ブラウザノートブック、ノーコードピボット、マルチ DB 管理）が異なります。</td></tr>
-<tr><th scope="row">2. 対応 OS</th><td class="ts"><strong>macOS（Apple Silicon のみ）</strong></td><td>macOS（Universal: Apple Silicon + Intel）、Linux（amd64/arm64）、Windows（amd64）</td><td>macOS、Linux、Windows（ローカルの DuckDB から標準ブラウザで起動）</td><td>macOS（Apple Silicon + Intel）、Windows（x86）、Linux（x86、.rpm あり）</td><td>macOS 12 以降（Apple Silicon + Intel）、Windows 7 以降、Linux、iOS / iPadOS</td></tr>
-<tr class="note"><td colspan="6">対応環境が一番狭いのは TauSQL です。他4製品はクロスプラットフォームおよび Intel Mac に対応しています。</td></tr>
+<tr><th scope="row">2. 対応 OS</th><td class="ts"><strong>macOS（Apple Silicon）・Windows（x64）</strong></td><td>macOS（Universal: Apple Silicon + Intel）、Linux（amd64/arm64）、Windows（amd64）</td><td>macOS、Linux、Windows（ローカルの DuckDB から標準ブラウザで起動）</td><td>macOS（Apple Silicon + Intel）、Windows（x86）、Linux（x86、.rpm あり）</td><td>macOS 12 以降（Apple Silicon + Intel）、Windows 7 以降、Linux、iOS / iPadOS</td></tr>
+<tr class="note"><td colspan="6">TauSQL は macOS（Apple Silicon）と Windows（x64）に対応します。他4製品は Linux や Intel Mac にも対応しています。</td></tr>
 <tr><th scope="row">3. データソースと作業の流れ</th><td class="ts">CSV（Shift_JIS 自動変換）・TSV・Parquet・JSON・オフライン Excel・<code>.gz</code> をプレビュー付きで永続 DuckDB 2.0 へ取り込み（URL・<code>tausql import</code> CLI も可）。外部 <code>.duckdb</code>、ローカル Quack（<code>quack:localhost</code>）、任意のリモート Quack / DuckLake・S3/GCS（Pro）対応。書き出しは CSV/TSV/Excel・簡易グラフ（Core）、Parquet/JSON・テーブル保存（Pro）</td><td>CSV・TSV・Parquet・JSON・<code>.duckdb</code>・S3/HTTP・Quack・各種拡張をコピーせず直接 SQL 実行</td><td>CLI と同じローカル DuckDB エンジンを内蔵 HTTP サーバー（<code>localhost:4213</code>）経由で利用。任意で MotherDuck にサインイン可</td><td>CSV・Parquet・SQLite・DuckDB を内蔵インメモリ DuckDB で開き、クリック操作でピボット・フィルタ・集計・CSV/Parquet 書き出し</td><td>20種以上の DB（Postgres・MySQL・SQLite・Redis・Snowflake・DuckDB の <code>.duckdb</code> ファイル等）に接続。SQL 実行とセル直接編集</td></tr>
 <tr class="note"><td colspan="6">DuckDB CLI / UI は元ファイルをそのまま SQL で読めます。TauSQL は取り込みと履歴・テーブル管理を GUI にまとめた設計。Tad はノーコードのピボット中心、TablePlus は既存 DB への接続管理が中心です。</td></tr>
 <tr><th scope="row">4. 価格・ライセンス</th><td class="ts">ソース非公開。10日間全機能試用でき、その後も <strong>Core は永続無料</strong>。Pro は月額 $2.99・年額 $24.99・買い切り $49.99（2台まで）</td><td><strong>無料・オープンソース</strong>（MIT ライセンス、DuckDB Foundation）</td><td><strong>無料</strong>。C++ の <code>ui</code> 拡張は MIT。GitHub README によるとブラウザ側フロントエンドの大半は未公開</td><td><strong>無料・オープンソース</strong>（MIT ライセンス）</td><td>商用プロプライエタリ。<strong>無料版あり</strong>（期限なし、同時に2タブ・2ウィンドウ・2フィルタまで。Windows 無料版はフィルタ不可）。買い切り：Basic $99（1台）、Standard $129（通常 $198・2台）、Team $79/席（3席〜）。1年更新込み</td></tr>
 <tr class="note"><td colspan="6">DuckDB CLI・DuckDB UI・Tad は無料です。TablePlus は制限付きの無料版と iOS 込みの買い切りライセンス。TauSQL は Core が永続無料で、Pro も低価格帯から選べます。</td></tr>
-<tr><th scope="row">5. 特徴・公開状況</th><td class="ts">単独デスクトップアプリ（Tauri 2＋DuckDB 2.0 同梱）。デスクトップ UI は完全オフライン動作、アカウント・テレメトリなし。ローカル Quack サーバーや任意の内蔵 DuckDB UI 切り替えにも対応。v1.0.0（2026-12-04）</td><td>依存なしの単一バイナリ（Homebrew・<code>pip</code>・<code>uvx</code>・Docker でも導入可）。完全オフライン。v2.0.1 LTS（2026-11-20）</td><td>公式のコア拡張。クエリ実行はローカル完結だが、標準では画面アセットを <code>ui.duckdb.org</code> から取得（完全オフラインには <code>ui_remote_url</code> の変更が必要）。DuckDB 終了で UI も停止</td><td>Electron＋React＋SlickGrid。<code>tad file.csv</code> のように起動可。最新リリース v0.14.0（2024-06-21）。作者サイトでは趣味の継続開発プロジェクトと明記</td><td>チーム利用の実績が長いネイティブアプリ。パスワードは Keychain 保存、データ同期なし。対応 DB と更新頻度が非常に高い</td></tr>
-<tr class="note"><td colspan="6">TauSQL は v1.0.0 になったばかりの新しいアプリです。実績が長いのは DuckDB CLI と TablePlus。Tad のバイナリ更新は緩やかです。</td></tr>
+<tr><th scope="row">5. 特徴・公開状況</th><td class="ts">単独デスクトップアプリ（Tauri 2＋DuckDB 2.0 同梱）。デスクトップ UI は完全オフライン動作、アカウント・テレメトリなし。ローカル Quack サーバーや任意の内蔵 DuckDB UI 切り替えにも対応。v1.0.5（2026-12-04）</td><td>依存なしの単一バイナリ（Homebrew・<code>pip</code>・<code>uvx</code>・Docker でも導入可）。完全オフライン。v2.0.1 LTS（2026-11-20）</td><td>公式のコア拡張。クエリ実行はローカル完結だが、標準では画面アセットを <code>ui.duckdb.org</code> から取得（完全オフラインには <code>ui_remote_url</code> の変更が必要）。DuckDB 終了で UI も停止</td><td>Electron＋React＋SlickGrid。<code>tad file.csv</code> のように起動可。最新リリース v0.14.0（2024-06-21）。作者サイトでは趣味の継続開発プロジェクトと明記</td><td>チーム利用の実績が長いネイティブアプリ。パスワードは Keychain 保存、データ同期なし。対応 DB と更新頻度が非常に高い</td></tr>
+<tr class="note"><td colspan="6">TauSQL は v1.0.5 で Windows（x64）に対応しました。実績が長いのは DuckDB CLI と TablePlus。Tad のバイナリ更新は緩やかです。</td></tr>
 </tbody></table></div>
 
 <h2 id="tools">各ツールの使い分け</h2>
@@ -188,17 +188,17 @@ PostgreSQL・MySQL・SQLite・Redis・BigQuery・DuckDB を1つの成熟した�
 
 <h2 id="fits">TauSQL が合う場面</h2>
 <ul>
-<li><strong>Apple Silicon の Mac</strong> で、ターミナル起動や別途の DuckDB インストールなしに、<strong>DuckDB 2.0 同梱の単独 GUI アプリ</strong>としてすぐ使いたいとき（必要に応じて Python・CLI・AI エージェント向けのローカル Quack サーバーや内蔵 DuckDB UI も利用できます）。</li>
+<li><strong>macOS（Apple Silicon）または Windows（x64）</strong>で、ターミナル起動や別途の DuckDB インストールなしに、<strong>DuckDB 2.0 同梱の単独 GUI アプリ</strong>としてすぐ使いたいとき（必要に応じて Python・CLI・AI エージェント向けのローカル Quack サーバーや内蔵 DuckDB UI も利用できます）。</li>
 <li><strong>手元の CSV・TSV・Parquet・JSON・Excel をマウスで取り込み</strong>（プレビューや追記、複数ファイル対応）、ローカルの永続テーブルとして管理しながら、無制限の SQL 履歴で繰り返し分析したいとき。</li>
 <li>アカウント・ログイン・テレメトリだけでなく、外部からの画面アセット取得も含めて<strong>デスクトップ UI を完全にオフラインで完結</strong>させたいとき（任意の内蔵 DuckDB UI トグルのみ、起動時に <code>ui.duckdb.org</code> を参照します）。</li>
 <li>10日間の全機能試用のあとも<strong>Core を永続無料</strong>で使い続け、11ファイル以上のマージ取り込み・Parquet/JSON 書き出し・<code>統計</code>（<code>SUMMARIZE</code>）プロファイル・結果の別テーブルへのインポート・S3/GCS 接続・複数の外部 DuckDB / Quack 接続が必要になったときだけ Pro（月額 $2.99・年額 $24.99・買い切り $49.99、2台まで）を選びたいとき。</li>
 </ul>
-<p><a class="cta" href="../../">TauSQL を10日間無料で試す</a> <span class="muted">macOS（Apple Silicon）・試用後も Core は永続無料 · <a href="../../docs/ja/">ドキュメントを見る</a></span></p>
+<p><a class="cta" href="../../">TauSQL を10日間無料で試す</a> <span class="muted">macOS（Apple Silicon）・Windows（x64）・試用後も Core は永続無料 · <a href="../../docs/ja/">ドキュメントを見る</a></span></p>
 
 <h2 id="faq">よくある質問</h2>
-<details><summary>Windows や Linux、Intel Mac でも動きますか？</summary><p>動きません。<br>
-現在配布している TauSQL は macOS（Apple Silicon）専用です。<br>
-Windows・Linux・Intel Mac をお使いなら、DuckDB CLI・DuckDB UI・Tad・TablePlus のいずれも対応しています。</p></details>
+<details><summary>Windows や Linux、Intel Mac でも動きますか？</summary><p>TauSQL は macOS（Apple Silicon）と Windows（x64）に対応しています。<br>
+Linux と Intel Mac には対応していません。<br>
+Linux や Intel Mac をお使いなら、DuckDB CLI・DuckDB UI・Tad・TablePlus のいずれも対応しています。</p></details>
 <details><summary>無料で使えますか？10日間の試用が終わるとどうなりますか？</summary><p>最初の10日間はすべての機能を無料で試せます。<br>
 試用が終わっても Core 機能は永続無料です（1回10ファイルまでの取り込み：Shift_JIS 自動変換対応 CSV・TSV・Parquet・JSON・オフライン Excel・.gz、SQL 実行、高速スクロール、簡易グラフ、CSV/TSV/Excel 書き出し、テーブル管理、無制限の SQL 履歴、ローカル Quack サーバー、内蔵 DuckDB UI（実験的機能）、外部 DuckDB ファイル1つ、Quack リモート接続1つ）。<br>
 Pro は月額 $2.99・年額 $24.99・買い切り $49.99（2台まで）です。<br>
@@ -206,15 +206,15 @@ Pro は月額 $2.99・年額 $24.99・買い切り $49.99（2台まで）です�
 詳しくは<a href="../../docs/ja/plans-licensing/">ドキュメントの Core と Pro の比較</a>をご覧ください。</p></details>
 <details><summary>公式の DuckDB UI（duckdb -ui）とは何が違いますか？</summary><p>DuckDB UI は無料・クロスプラットフォームで、カラム統計やヒストグラム付きのノートブック型 UI と任意の MotherDuck 連携をブラウザで使えます。<br>
 ただし DuckDB プロセスを止めると UI も終了し、標準設定では画面アセットを ui.duckdb.org から取得します。<br>
-TauSQL は DuckDB 2.0 を同梱した単独の Mac アプリで、ターミナル操作なしでドラッグ＆ドロップ取り込み・永続テーブル管理ができ、デスクトップ UI 自体は完全にオフラインで動きます。<br>
+TauSQL は DuckDB 2.0 を同梱した単独のデスクトップアプリ（macOS / Windows）で、ターミナル操作なしでドラッグ＆ドロップ取り込み・永続テーブル管理ができ、デスクトップ UI 自体は完全にオフラインで動きます。<br>
 必要に応じて、ステータスバーの実験的トグルからローカルテーブルに対して DuckDB UI を起動することもできます。</p></details>
 <details><summary>Tad とは何が違いますか？</summary><p>Tad は MIT ライセンスの無料ツールで、SQL を書かずに CSV・Parquet・SQLite・DuckDB をピボットテーブル形式で視覚的に探索することに特化しています。<br>
 TauSQL は取り込んだ複数テーブルを SQL で横断分析し、履歴や永続テーブル、外部 DuckDB や Quack / DuckLake 接続を扱うためのアプリです。</p></details>
-<details><summary>TablePlus を選んだほうがいいのはどんなときですか？</summary><p>PostgreSQL・MySQL・SQLite・Redis・Snowflake など複数のデータベースを日常的に使い分けている場合や、Windows・Linux・Intel Mac・iOS でも使いたい場合は TablePlus が向いています。<br>
+<details><summary>TablePlus を選んだほうがいいのはどんなときですか？</summary><p>PostgreSQL・MySQL・SQLite・Redis・Snowflake など複数のデータベースを日常的に使い分けている場合や、Linux・Intel Mac・iOS でも使いたい場合は TablePlus が向いています。<br>
 TauSQL は DuckDB 専用（ローカルファイルの取り込み、Pro での S3/GCS、Quack / DuckLake を含む）のため、マルチ DB クライアントの代わりにはなりません。</p></details>
 <details><summary>オープンソースですか？データが外部に送信されることはありますか？</summary><p>TauSQL はソース非公開です。<br>
 オープンソースを重視するなら、MIT ライセンスの DuckDB CLI か Tad をご検討ください。<br>
-取り込んだデータ・テーブル・クエリは Mac 内のローカル DuckDB ファイルに留まり、アカウントも利用状況の送信もありません。<br>
+取り込んだデータ・テーブル・クエリは端末内のローカル DuckDB ファイルに留まり、アカウントも利用状況の送信もありません。<br>
 Quack などのリモート接続は、ご自身で設定した場合にのみ通信します。</p></details>
 
 <h2 id="sources">出典</h2>

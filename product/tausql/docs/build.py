@@ -27,8 +27,8 @@ ASSETS_DIR = DOCS_DIR / "assets"
 SITE_ORIGIN = "https://tauleap.com"
 DOCS_BASE_URL = f"{SITE_ORIGIN}/product/tausql/docs"
 UPDATED_DATE = "2026-12-04"
-VERSION_EN = "v1.0.0 · Updated 2026-12-04"
-VERSION_JA = "v1.0.0 · 更新 2026-12-04"
+VERSION_EN = "v1.0.5 · Updated 2026-12-04"
+VERSION_JA = "v1.0.5 · 更新 2026-12-04"
 
 GROUPS = [
     {"id": "getting-started", "en": "Getting Started", "ja": "はじめに"},
@@ -67,15 +67,15 @@ PAGES: list[dict[str, Any]] = [
             "nav": "Install & Quick Start",
             "title": "Install, Quick Start & Settings — TauSQL Documentation",
             "h1": "Install, Quick Start & Settings",
-            "description": "System requirements, macOS DMG installation and in-app updates, first-minute quick start guide, and language, theme, and display row settings in TauSQL.",
-            "lead": "Check system requirements, install TauSQL on macOS, run your first query in under a minute, and customize language, theme, and display row limits.",
+            "description": "System requirements, macOS DMG and Windows EXE/MSI installation, in-app updates, first-minute quick start guide, and language, theme, and display row settings in TauSQL.",
+            "lead": "Check system requirements, install TauSQL on macOS or Windows, run your first query in under a minute, and customize language, theme, and display row limits.",
         },
         "ja": {
             "nav": "インストール・クイックスタート",
             "title": "インストール・クイックスタート・設定 — TauSQL ドキュメント",
             "h1": "インストール・クイックスタート・設定",
-            "description": "TauSQL の対応 OS、macOS でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。",
-            "lead": "対応 OS の確認からインストール、最初のデータ取り込み・SQL 実行までの流れと、言語・外観・表示行数の設定をまとめています。",
+            "description": "TauSQL の対応 OS、macOS・Windows でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。",
+            "lead": "対応 OS（macOS / Windows）の確認からインストール、最初のデータ取り込み・SQL 実行までの流れと、言語・外観・表示行数の設定をまとめています。",
         },
     },
     {

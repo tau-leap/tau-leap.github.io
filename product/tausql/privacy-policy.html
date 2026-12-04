@@ -30,7 +30,7 @@
     <h1>Privacy Policy</h1>
     <p class="subtitle">プライバシーポリシー</p>
     <ul class="docmeta">
-      <li><strong>Last updated</strong> November 19, 2026</li>
+      <li><strong>Last updated</strong> December 4, 2026</li>
       <li><strong>Operator</strong> TauLeap</li>
       <li><strong>Contact</strong> <a class="js-email" href="#contact-email" data-u="support" data-d="tauleap.com">email</a></li>
     </ul>
@@ -49,10 +49,10 @@
     <h2>2. Data stored on your device</h2>
     <p>Everything TauSQL works with for analysis stays on your computer under your own user account:</p>
     <ul>
-      <li><strong>Imported data.</strong> The contents of the files you import are written into a DuckDB database file — <code>~/Library/Application Support/com.tauleap.tausql/main.duckdb</code> on MacOS.</li>
+      <li><strong>Imported data.</strong> The contents of the files you import are written into a DuckDB database file — <code>~/Library/Application Support/com.tauleap.tausql/main.duckdb</code> on macOS, or <code>%APPDATA%\com.tauleap.tausql\main.duckdb</code> on Windows.</li>
       <li><strong>History.</strong> Import history and SQL statement history, so you can review earlier work.</li>
       <li><strong>Settings and connection metadata.</strong> Application preferences and the details of any connections you configure.</li>
-      <li><strong>Licence materials.</strong> Your licence key and a device identifier used for activation are stored in the MacOS Keychain.</li>
+      <li><strong>Licence materials.</strong> Your licence key and a device identifier used for activation are stored in the OS credential store (macOS Keychain or Windows Credential Manager).</li>
       <li><strong>Exported files.</strong> Any CSV, TSV or Parquet file you export is written to the location you choose.</li>
     </ul>
     <p>Your imported tables, queries and analysis data are never transmitted to TauLeap. Removing the application data directory removes the local database and history. Please note that files stored in your home directory may be included in backups you have configured yourself, such as Time Machine, File History or a cloud backup service.</p>
@@ -62,7 +62,7 @@
     <ul>
       <li><strong>Purchase and subscription.</strong> Payments are processed by Polar.sh as Merchant of Record. You provide your email address and payment details directly to Polar. We receive your email address and the record of the purchase or subscription (including plan, status and related identifiers) so that we can issue and support your licence. We never see or store full payment card numbers. Polar's handling of your data is governed by <a href="https://polar.sh/legal/privacy" rel="noopener noreferrer" target="_blank">Polar's privacy policy</a>.</li>
       <li><strong>Recurring billing.</strong> For monthly and yearly plans, Polar stores your payment method and renews the subscription until you cancel through Polar's customer portal or equivalent cancellation flow. On each renewal, we receive the updated purchase or subscription status so your licence can remain active. Lifetime purchases are one-time and are not auto-renewed.</li>
-      <li><strong>Licence activation and validation.</strong> When you activate or validate a licence, TauSQL sends your licence key and a device identifier to Polar's Customer Portal API. The device identifier is a random value generated on first use and stored in your MacOS Keychain; it is not derived from your hardware serial number and does not identify you personally. This is used solely to enforce the per-licence device limit (up to 2 devices).</li>
+      <li><strong>Licence activation and validation.</strong> When you activate or validate a licence, TauSQL sends your licence key and a device identifier to Polar's Customer Portal API. The device identifier is a random value generated on first use and stored in your OS credential store (macOS Keychain or Windows Credential Manager); it is not derived from your hardware serial number and does not identify you personally. This is used solely to enforce the per-licence device limit (up to 2 devices).</li>
       <li><strong>Support email.</strong> If you contact us by email, we receive the information you choose to include — typically your email address and the contents of your enquiry. We use it only to respond to you.</li>
     </ul>
 
@@ -116,10 +116,10 @@
     <h2>2. 端末内に保存されるデータ</h2>
     <p>分析のために TauSQL が扱うデータは、すべてお客様のコンピュータのユーザーアカウント配下に保存されます。</p>
     <ul>
-      <li><strong>取り込んだデータ</strong> — インポートしたファイルの内容は DuckDB のデータベースファイルに書き込まれます。MacOS では <code>~/Library/Application Support/com.tauleap.tausql/main.duckdb</code> です。</li>
+      <li><strong>取り込んだデータ</strong> — インポートしたファイルの内容は DuckDB のデータベースファイルに書き込まれます。macOS では <code>~/Library/Application Support/com.tauleap.tausql/main.duckdb</code>、Windows では <code>%APPDATA%\com.tauleap.tausql\main.duckdb</code> です。</li>
       <li><strong>履歴</strong> — インポート履歴と SQL 実行履歴。過去の作業を確認できます。</li>
       <li><strong>設定・接続情報</strong> — アプリの設定と、お客様が構成した接続の情報。</li>
-      <li><strong>ライセンス関連</strong> — 有効化に用いるライセンスキーおよびデバイス識別子は、MacOS のキーチェーンに保存されます。</li>
+      <li><strong>ライセンス関連</strong> — 有効化に用いるライセンスキーおよびデバイス識別子は、OS の認証情報ストア（macOS キーチェーンまたは Windows 資格情報マネージャー）に保存されます。</li>
       <li><strong>エクスポートしたファイル</strong> — CSV / TSV / Parquet として出力したファイルは、お客様が指定した場所に保存されます。</li>
     </ul>
     <p>取り込んだテーブル、クエリ、分析データが TauLeap に送信されることはありません。アプリケーションのデータディレクトリを削除すれば、ローカルのデータベースと履歴も削除されます。なお、ホームディレクトリ配下のファイルは、Time Machine、ファイル履歴、クラウドバックアップなど、お客様ご自身が設定したバックアップの対象に含まれる場合があります。</p>
@@ -129,7 +129,7 @@
     <ul>
       <li><strong>購入およびサブスクリプション</strong> — 決済は Polar.sh（Merchant of Record）が処理します。メールアドレスと支払い情報は Polar に直接提供されます。当社は、ライセンスの発行およびサポートのため、メールアドレスと購入・サブスクリプションの記録（プラン、状態、関連識別子など）を受領します。クレジットカード番号の全桁を当社が閲覧・保存することはありません。Polar におけるデータの取り扱いは <a href="https://polar.sh/legal/privacy" rel="noopener noreferrer" target="_blank">Polar のプライバシーポリシー</a> に従います。</li>
       <li><strong>自動更新（継続課金）</strong> — 月額・年額プランでは、Polar が支払い方法を保持し、Polar のカスタマーポータル等で解約されるまでサブスクリプションを自動更新します。更新のたびに、当社はライセンスを継続するために必要な購入・サブスクリプション状態を受け取ります。買い切りプランは一度きりの支払いで、自動更新されません。</li>
-      <li><strong>ライセンスの有効化・検証</strong> — ライセンスの有効化または検証の際、TauSQL はライセンスキーとデバイス識別子を Polar Customer Portal API へ送信します。デバイス識別子は初回利用時に生成されるランダムな値で、MacOS のキーチェーンに保存されます。ハードウェアのシリアル番号から導出されるものではなく、お客様個人を特定するものでもありません。これはライセンスあたりの利用台数制限（最大 2 台）のためだけに使用されます。</li>
+      <li><strong>ライセンスの有効化・検証</strong> — ライセンスの有効化または検証の際、TauSQL はライセンスキーとデバイス識別子を Polar Customer Portal API へ送信します。デバイス識別子は初回利用時に生成されるランダムな値で、OS の認証情報ストア（macOS キーチェーンまたは Windows 資格情報マネージャー）に保存されます。ハードウェアのシリアル番号から導出されるものではなく、お客様個人を特定するものでもありません。これはライセンスあたりの利用台数制限（最大 2 台）のためだけに使用されます。</li>
       <li><strong>サポートメール</strong> — メールでお問い合わせいただいた場合は、そのメールに含まれる情報（通常はメールアドレスとお問い合わせ内容）を受け取ります。これは返信のためだけに利用します。</li>
     </ul>
 

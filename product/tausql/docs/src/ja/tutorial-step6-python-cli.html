@@ -1,0 +1,86 @@
+<section class="doc-section" id="tutorial-step6-python-cli" data-keywords="チュートリアル python jupyter duckdb cli quack localhost 接続 トークン secret attach taxi_trips">
+          <h2>Step 6: Python / DuckDB CLI から <code>quack:localhost</code> につないで分析する <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step6-python-cli" aria-label="Step 6: Python / DuckDB CLI から quack:localhost につないで分析するへのリンク">#</a></h2>
+          <p>
+            TauSQL を開いたままローカル Quack サーバーを起動すると、Python スクリプト・Jupyter Notebook・DuckDB CLI から同じ <code>main.duckdb</code> へロック競合なしで直接クエリできます。
+          </p>
+
+          <h3 id="tutorial-start-local-quack">1. ローカル Quack サーバーを起動してトークンを取得する <a class="heading-anchor" href="#tutorial-start-local-quack" aria-label="1. ローカル Quack サーバーを起動してトークンを取得するへのリンク">#</a></h3>
+          <p>
+            画面下部ステータスバーの <strong><code>Quack: 停止中</code></strong> をクリックして <strong>ローカル Quack サーバー</strong> モーダルを開き、<strong>開始</strong> をクリックします。状態が緑ドット（<strong><code>Quack: 起動中</code></strong>）になり、認証トークンと <strong>Python</strong>・<strong>DuckDB CLI</strong>・<strong>AI向け</strong> の接続コードが表示されます。<strong>トークンをコピー</strong> を押して、ターミナルの環境変数へセットしておきます：
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — セッショントークンを環境変数にセット</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt"># macOS / Linux (bash / zsh)</span>
+<span class="tok-kw">export</span> TAUSQL_QUACK_TOKEN=<span class="tok-str">'&lt;TOKEN&gt;'</span>
+
+<span class="tok-cmt"># Windows PowerShell の場合</span>
+<span class="tok-cmt"># $env:TAUSQL_QUACK_TOKEN = '&lt;TOKEN&gt;'</span></code></pre>
+          </div>
+
+          <h3 id="tutorial-python-script">2. Python（Jupyter / スクリプト）から <code>taxi_trips</code> を分析する <a class="heading-anchor" href="#tutorial-python-script" aria-label="2. Python（Jupyter / スクリプト）から taxi_trips を分析するへのリンク">#</a></h3>
+          <p>
+            Python 環境に <code>duckdb</code>（v2.0 以降、<code>pip install duckdb</code>）が入っていれば、そのまま <code>tausql.main.taxi_trips</code> を集計できます。Jupyter Notebook では <code>.df()</code> で pandas DataFrame に変換し、matplotlib や plotly でそのまま可視化できます。
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">python — quack:localhost 経由で TauSQL の Taxi データを集計</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-kw">import</span> os
+<span class="tok-kw">import</span> duckdb
+
+token = os.environ[<span class="tok-str">"TAUSQL_QUACK_TOKEN"</span>]
+
+conn = duckdb.<span class="tok-fn">connect</span>()
+conn.<span class="tok-fn">execute</span>(
+    <span class="tok-str">f"CREATE SECRET tausql_quack (TYPE quack, TOKEN '{token}', SCOPE 'quack:localhost')"</span>
+)
+conn.<span class="tok-fn">execute</span>(<span class="tok-str">"ATTACH 'quack:localhost' AS tausql"</span>)
+
+<span class="tok-cmt"># TauSQL 内の main.duckdb にある taxi_trips をロック競合なしで集計</span>
+summary = conn.<span class="tok-fn">sql</span>(<span class="tok-str">"""
+    SELECT
+        CASE payment_type WHEN 1 THEN 'Credit card' ELSE 'Cash' END AS payment,
+        count(*) AS trips,
+        round(avg(trip_distance), 2) AS avg_miles,
+        round(avg(tip_amount), 2) AS avg_tip,
+        round(sum(total_amount), 2) AS total_revenue
+    FROM tausql.main.taxi_trips
+    GROUP BY 1
+    ORDER BY trips DESC
+"""</span>)
+summary.<span class="tok-fn">show</span>()
+
+<span class="tok-cmt"># Jupyter で pandas DataFrame に変換する場合:</span>
+<span class="tok-cmt"># df = summary.df()</span></code></pre>
+          </div>
+
+          <h3 id="tutorial-duckdb-cli">3. DuckDB CLI からクエリする <a class="heading-anchor" href="#tutorial-duckdb-cli" aria-label="3. DuckDB CLI からクエリするへのリンク">#</a></h3>
+          <p>
+            DuckDB CLI（v2.0 以降）からもワンライナーや対話シェルで同じように接続できます。外部の <code>.duckdb</code> ファイルを TauSQL にアタッチしている場合（例: <code>sample.duckdb</code>）は、<code>tausql.&lt;catalog_name&gt;.main.&lt;table_name&gt;</code> の形式で参照できます。
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — DuckDB CLI で売上上位の時間帯トップ 5 を取得</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code>duckdb -markdown -c <span class="tok-str">"
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  SELECT
+    extract('hour' FROM tpep_pickup_datetime)::INT AS pickup_hour,
+    count(*) AS trips,
+    round(sum(total_amount), 2) AS total_revenue
+  FROM tausql.main.taxi_trips
+  GROUP BY 1
+  ORDER BY total_revenue DESC
+  LIMIT 5;
+"</span></code></pre>
+          </div>
+          <p>
+            トークン再発行や接続ログの確認方法は <a href="#quack-local">ローカル Quack サーバー</a> を参照してください。
+          </p>
+        </section>

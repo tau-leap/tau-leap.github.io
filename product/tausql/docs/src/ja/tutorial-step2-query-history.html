@@ -1,0 +1,80 @@
+<section class="doc-section" id="tutorial-step2-query-history" data-keywords="チュートリアル sql クエリ 実行 表 統計 グラフ summarize チャート queryhistory 履歴 お気に入り query に反映 再実行">
+          <h2>Step 2: SQL クエリを実行＆履歴（QueryHistory）から再実行する <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step2-query-history" aria-label="Step 2: SQL クエリを実行＆履歴（QueryHistory）から再実行するへのリンク">#</a></h2>
+          <p>
+            <strong>Query</strong> ビューで左サイドバーの <code>taxi_trips</code> をクリックすると、<code>SELECT * FROM "taxi_trips" LIMIT 100;</code> が自動入力・実行されます。続いて実用的な集計クエリを実行し、<strong>表 / 統計 / グラフ</strong>の切り替えと <strong>QueryHistory</strong> からの再実行を試しましょう。
+          </p>
+
+          <h3 id="tutorial-run-sql">集計クエリを実行し「表 / 統計 / グラフ」を切り替える <a class="heading-anchor" href="#tutorial-run-sql" aria-label="集計クエリを実行し「表 / 統計 / グラフ」を切り替えるへのリンク">#</a></h3>
+          <p>
+            以下の時間帯別集計クエリを SQL エディタに貼り付け、<kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd>（または <strong>実行</strong> ボタン）で実行します。セミコロン（<code>;</code>）で複数文を区切って実行すると、文ごとに結果タブが分かれます。
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — 時間帯別の乗車数・平均距離・平均所要時間・合計売上</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- 1. 時間帯別の需要・平均所要時間（分）・合計売上</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(trip_distance), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_miles,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(<span class="tok-fn">epoch</span>(tpep_dropoff_datetime - tpep_pickup_datetime) / <span class="tok-num">60.0</span>), <span class="tok-num">1</span>) <span class="tok-kw">AS</span> avg_minutes,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+          <p>
+            履歴比較用に、クレジットカード（<code>payment_type = 1</code>）と現金（<code>payment_type = 2</code>）のチップ率を比較する 2 つ目のクエリも実行しておきます。
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — 支払い方法別の乗車数・チップ額・チップ率比較</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- 2. 支払い方法別の件数・平均チップ・チップ率・平均合計額</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-kw">CASE</span> payment_type
+    <span class="tok-kw">WHEN</span> <span class="tok-num">1</span> <span class="tok-kw">THEN</span> <span class="tok-str">'Credit card'</span>
+    <span class="tok-kw">WHEN</span> <span class="tok-num">2</span> <span class="tok-kw">THEN</span> <span class="tok-str">'Cash'</span>
+    <span class="tok-kw">ELSE</span> <span class="tok-str">'Other'</span>
+  <span class="tok-kw">END</span> <span class="tok-kw">AS</span> payment_method,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(tip_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_tip,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(<span class="tok-kw">CASE WHEN</span> fare_amount &gt; <span class="tok-num">0</span> <span class="tok-kw">THEN</span> tip_amount / fare_amount * <span class="tok-num">100</span> <span class="tok-kw">ELSE</span> <span class="tok-num">0</span> <span class="tok-kw">END</span>), <span class="tok-num">1</span>) <span class="tok-kw">AS</span> avg_tip_pct,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_total
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> trips <span class="tok-kw">DESC</span>;</code></pre>
+          </div>
+          <p>
+            結果ツールバー左上のスイッチャーで 3 つの表示モードを切り替えられます：
+          </p>
+          <ul>
+            <li><strong>表</strong>: 仮想スクロール対応の結果グリッドで閲覧。列ヘッダをクリックしてソート（<kbd>Shift</kbd>+クリックで複数列ソート）や DuckDB 側 <code>WHERE</code> フィルタを適用できます。</li>
+            <li><strong>統計</strong>: DuckDB の <code>SUMMARIZE</code> を実行し、全列の型・null 率・概算 distinct 数・最小/最大・平均・標準偏差・四分位（<code>q25</code> / <code>q50</code> / <code>q75</code>）を一覧できます。</li>
+            <li><strong>グラフ</strong>: SVG ベースの <strong>棒グラフ</strong>・<strong>折れ線グラフ</strong>を即描画します。時間帯別クエリでは X 軸に <code>pickup_hour</code>、Y 軸に <code>total_revenue</code> を選んで推移を確認できます。</li>
+          </ul>
+
+          <h3 id="tutorial-rerun-history"><code>QueryHistory</code> で絞り込み・お気に入り・再実行する <a class="heading-anchor" href="#tutorial-rerun-history" aria-label="QueryHistory で絞り込み・お気に入り・再実行するへのリンク">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>タイトルバーから <code>QueryHistory</code> を開く</h4>
+              <p>
+                左サイドバーで <code>taxi_trips</code> を選んだ状態で、最上部のタイトルバーを <strong>QueryHistory</strong> に切り替えます。実行したクエリはテーブル単位で自動紐付けされ、実行回数・最終実行日時とともに一覧表示されます（<strong>Query</strong> ビュー右上の <strong>SQL 履歴</strong> オーバーレイからも参照可能）。
+              </p>
+            </li>
+            <li>
+              <h4>リアルタイム検索・名前付け・お気に入り登録</h4>
+              <p>
+                検索欄に <code>pickup_hour</code> と入力して対象クエリを絞り込みます。行の名前欄をクリックして <em>時間帯別 Taxi 売上</em> のように分かりやすい名前を付け、<code>★</code> をクリックしてお気に入り登録しておきます（お気に入り登録した履歴は誤削除から保護されます）。
+              </p>
+            </li>
+            <li>
+              <h4>プレビュー確認から <code>Query に反映</code> で再実行</h4>
+              <p>
+                履歴行の SQL をクリックすると右側にプレビュードロワーが開き、全文を確認できます。<strong>Query に反映</strong> をクリックしてエディタに戻し、<kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> を押せば即座に再実行できます。
+              </p>
+            </li>
+          </ol>
+        </section>

@@ -1,0 +1,43 @@
+<section class="doc-section" id="tutorial-step5-duckdb-ui" data-keywords="チュートリアル ローカル quack duckdb ui ブラウザ ノートブック localhost 4213 グラフ 可視化">
+          <h2>Step 5: Local Quack / DuckDB UI を起動し、ブラウザで対話分析＆グラフを出す <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step5-duckdb-ui" aria-label="Step 5: Local Quack / DuckDB UI を起動し、ブラウザで対話分析＆グラフを出すへのリンク">#</a></h2>
+          <p>
+            ウィンドウ最下部の常設ステータスバーから、2 つのローカルサーバー機能をワンクリックで切り替えられます。外部スクリプトや AI 向けの <strong>Quack</strong>（<code>quack:localhost</code>）と、ブラウザ上でノートブック分析・グラフ描画ができる <strong>DuckDB UI</strong>（<code>http://localhost:4213</code>）は、それぞれ独立して起動でき、同時に稼働させてもファイルロック競合は起きません。
+          </p>
+          <ol class="steps">
+            <li>
+              <h4>ステータスバーから DuckDB UI を起動する</h4>
+              <p>
+                画面下部の <strong><code>DuckDB UI: 停止中</code></strong> をクリックし、<strong>起動</strong> を押します。DuckDB の <code>ui</code> 拡張とアタッチ済み <code>.duckdb</code> ファイルが自動で読み込まれ、インジケーターが緑ドット（<strong><code>DuckDB UI: 起動中</code></strong>）に変わり、右側に <strong><code>localhost:4213 ↗</code></strong> ボタンが現れます。
+              </p>
+            </li>
+            <li>
+              <h4>ブラウザで <code>http://localhost:4213</code> を開く</h4>
+              <p>
+                ポップオーバーの <strong>ブラウザで開く</strong>、またはステータスバーの <strong><code>localhost:4213 ↗</code></strong> をクリックすると既定のブラウザで DuckDB UI が開きます。左のデータベースツリーで <code>main_db</code> を展開すると、Step 1〜4 で用意した <code>taxi_trips</code> などのテーブルがそのまま表示されます。
+              </p>
+            </li>
+            <li>
+              <h4>Notebook セルで SQL を実行し、グラフを描画する</h4>
+              <p>
+                ノートブックの SQL セルに下のクエリを貼り付けて実行し、結果領域の <strong>Chart</strong> タブに切り替えます。X 軸に <code>pickup_hour</code>、Y 軸に <code>total_revenue</code>（または <code>avg_tip</code>）を選択すると、ブラウザ上でインタラクティブな棒グラフ／折れ線グラフを探索できます。
+              </p>
+            </li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — DuckDB UI ノートブックでグラフを出すための集計クエリ</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(tip_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_tip,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> main_db.main.taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+          <p>
+            分析が終わったらステータスバーの <strong><code>DuckDB UI: 起動中</code></strong> から <strong>停止</strong> を押します（TauSQL 終了時にも自動停止します）。ネットワーク要件や仕組みの詳細は <a href="#duckdb-ui">DuckDB UI（ブラウザノートブック）</a> をご覧ください。
+          </p>
+        </section>

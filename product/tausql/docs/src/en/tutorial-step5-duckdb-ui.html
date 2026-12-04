@@ -1,0 +1,43 @@
+<section class="doc-section" id="tutorial-step5-duckdb-ui" data-keywords="tutorial local quack duckdb ui browser notebook localhost 4213 chart graph interactive">
+          <h2>Step 5: Start Local Quack / DuckDB UI &amp; Chart in Your Browser <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step5-duckdb-ui" aria-label="Link to Step 5: Start Local Quack / DuckDB UI &amp; Chart in Your Browser">#</a></h2>
+          <p>
+            The persistent status bar at the bottom of the TauSQL window gives you one-click control over two complementary local servers: <strong>Quack</strong> (<code>quack:localhost</code> for Python, DuckDB CLI, and AI agents) and <strong>DuckDB UI</strong> (<code>http://localhost:4213</code> for interactive browser notebooks and charts). You can run either one independently or both side by side against the same open <code>main.duckdb</code> with zero file-lock conflicts.
+          </p>
+          <ol class="steps">
+            <li>
+              <h4>Start DuckDB UI from the status bar</h4>
+              <p>
+                Click <strong><code>DuckDB UI: Stopped</code></strong> in the bottom status bar and click <strong>Start</strong>. TauSQL loads the DuckDB <code>ui</code> extension, refreshes any attached <code>.duckdb</code> files, and turns the indicator green (<strong><code>DuckDB UI: Running</code></strong>) with a quick-launch <strong><code>localhost:4213 ↗</code></strong> button.
+              </p>
+            </li>
+            <li>
+              <h4>Open the browser notebook at <code>http://localhost:4213</code></h4>
+              <p>
+                Click <strong>Open in browser</strong> in the popover—or click <strong><code>localhost:4213 ↗</code></strong> directly—to launch DuckDB UI in your default browser. In the left database explorer, expand <code>main_db</code> to see <code>taxi_trips</code> and any tables you created in Steps 3–4.
+              </p>
+            </li>
+            <li>
+              <h4>Run notebook SQL and draw an interactive chart</h4>
+              <p>
+                Open a notebook cell, paste the query below to aggregate hourly revenue and tips, and run it. In the cell's result pane, switch to the <strong>Chart</strong> view, set the X-axis to <code>pickup_hour</code> and the Y-axis to <code>total_revenue</code> (or <code>avg_tip</code>), and explore bar or line charts interactively.
+              </p>
+            </li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — DuckDB UI notebook query for interactive charting</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(tip_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_tip,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> main_db.main.taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+          <p>
+            When you finish, click <strong><code>DuckDB UI: Running</code></strong> in TauSQL's status bar and click <strong>Stop</strong> (or simply quit TauSQL to stop the UI server automatically). See <a href="#duckdb-ui">DuckDB UI (Browser Notebook)</a> for network and privacy details.
+          </p>
+        </section>

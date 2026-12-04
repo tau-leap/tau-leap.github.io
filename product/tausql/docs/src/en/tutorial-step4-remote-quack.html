@@ -1,0 +1,43 @@
+<section class="doc-section" id="tutorial-step4-remote-quack" data-keywords="tutorial remote quack ducklake connect attach create table as select main.duckdb main_db copy local">
+          <h2>Step 4: Connect to a Remote Quack Server &amp; Copy into Local DuckDB <a class="heading-anchor" href="#tutorial-step4-remote-quack" aria-label="Link to Step 4: Connect to a Remote Quack Server &amp; Copy into Local DuckDB">#</a></h2>
+          <p>
+            When your team shares datasets over a remote DuckDB Quack server or DuckLake catalog, you can query remote tables directly from TauSQL and copy filtered subsets—or full tables—into your persistent local database (<code>main.duckdb</code>) for offline analysis.
+          </p>
+          <ol class="steps">
+            <li>
+              <h4>Add a Remote (Quack) connection</h4>
+              <p>
+                In the left sidebar, click <strong>+ Add</strong> under <strong>Remote (Quack)</strong> to open the <strong>Add Quack connection</strong> dialog (Core allows <strong>1</strong> connection; Pro supports <strong>multiple</strong>). Enter a display name (for example <code>team_warehouse</code>), the <code>quack:</code> server URI, and your auth token. Enable <code>DISABLE_SSL</code> only for non-TLS HTTP endpoints, or check <strong>DuckLake with Quack</strong> for multi-schema catalogs. Credentials are stored securely in your OS keychain (<code>com.tauleap.tausql</code>), never in plaintext DuckDB tables. See <a href="#quack-remote">Remote Quack &amp; DuckLake Connections</a> for details.
+              </p>
+            </li>
+            <li>
+              <h4>Query the remote table</h4>
+              <p>
+                Once connected, remote tables appear under <strong>Remote (Quack)</strong> in the sidebar. Click a remote table (for example <code>team_warehouse.taxi_trips</code>) to inspect its rows in <strong>Query</strong> view using its qualified name (<code>&lt;alias&gt;.main.&lt;table&gt;</code>, or <code>&lt;alias&gt;.&lt;schema&gt;.&lt;table&gt;</code> for DuckLake).
+              </p>
+            </li>
+            <li>
+              <h4>Ingest into your in-app DuckDB (<code>main.duckdb</code>)</h4>
+              <p>
+                Materialize remote data into your local database using either SQL or the result toolbar:
+              </p>
+              <p>
+                <strong>Option A — SQL (Core &amp; Pro)</strong>: TauSQL names the in-app <code>main.duckdb</code> catalog <code>main_db</code> so it never collides with the <code>main</code> schema. Qualifying the target as <code>main_db.main.&lt;table_name&gt;</code> guarantees the new table lands in your local database even while a remote connection is selected in the sidebar.
+              </p>
+            </li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — copy filtered remote Quack rows into local main.duckdb</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- Replace &lt;alias&gt; with your connection alias (e.g. team_warehouse)</span>
+<span class="tok-kw">CREATE OR REPLACE TABLE</span> main_db.main.taxi_trips_local <span class="tok-kw">AS</span>
+<span class="tok-kw">SELECT</span> *
+<span class="tok-kw">FROM</span> team_warehouse.main.taxi_trips
+<span class="tok-kw">WHERE</span> total_amount &gt;= <span class="tok-num">10.0</span>;</code></pre>
+          </div>
+          <p>
+            <strong>Option B — UI (<span class="badge badge-pro">Pro</span>)</strong>: Run any <code>SELECT</code> query against the remote Quack table, then click <strong>Import results into another table</strong> in the result toolbar and save the output as a new local table. Once copied into <code>main.duckdb</code>, the table stays available offline even if you disconnect or remove the remote Quack connection.
+          </p>
+        </section>

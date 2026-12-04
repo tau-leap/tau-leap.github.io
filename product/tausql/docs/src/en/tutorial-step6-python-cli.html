@@ -1,0 +1,86 @@
+<section class="doc-section" id="tutorial-step6-python-cli" data-keywords="tutorial python jupyter duckdb cli quack localhost connect token secret attach taxi_trips">
+          <h2>Step 6: Connect &amp; Analyze from Python and DuckDB CLI <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step6-python-cli" aria-label="Link to Step 6: Connect &amp; Analyze from Python and DuckDB CLI">#</a></h2>
+          <p>
+            Expose your in-app DuckDB to Python scripts, Jupyter notebooks, and the terminal DuckDB CLI over <code>quack:localhost</code> while TauSQL stays open.
+          </p>
+
+          <h3 id="tutorial-start-local-quack">1. Start the Local Quack Server &amp; Copy Your Token <a class="heading-anchor" href="#tutorial-start-local-quack" aria-label="Link to Start the Local Quack Server">#</a></h3>
+          <p>
+            Click <strong><code>Quack: Stopped</code></strong> in TauSQL's bottom status bar to open the <strong>Local Quack server</strong> modal, then click <strong>Start</strong>. The status indicator turns green (<strong><code>Quack: Running</code></strong>), and the modal displays your auth token along with pre-filled <strong>Python</strong>, <strong>DuckDB CLI</strong>, and <strong>For AI</strong> connection tabs. Click <strong>Copy token</strong> and export it in your terminal:
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — export your session token (macOS / Linux / PowerShell)</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt"># macOS / Linux (bash / zsh)</span>
+<span class="tok-kw">export</span> TAUSQL_QUACK_TOKEN=<span class="tok-str">'&lt;TOKEN&gt;'</span>
+
+<span class="tok-cmt"># Windows PowerShell</span>
+<span class="tok-cmt"># $env:TAUSQL_QUACK_TOKEN = '&lt;TOKEN&gt;'</span></code></pre>
+          </div>
+
+          <h3 id="tutorial-python-script">2. Analyze <code>taxi_trips</code> from Python (or Jupyter) <a class="heading-anchor" href="#tutorial-python-script" aria-label="Link to Analyze taxi_trips from Python">#</a></h3>
+          <p>
+            With <code>duckdb</code> (v2.0+) installed in Python (<code>pip install duckdb</code>), connect directly to <code>tausql.main.taxi_trips</code>. In Jupyter, call <code>.df()</code> to turn any query result into a pandas DataFrame for plotting with matplotlib or plotly.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">python — query TauSQL over quack:localhost</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-kw">import</span> os
+<span class="tok-kw">import</span> duckdb
+
+token = os.environ[<span class="tok-str">"TAUSQL_QUACK_TOKEN"</span>]
+
+conn = duckdb.<span class="tok-fn">connect</span>()
+conn.<span class="tok-fn">execute</span>(
+    <span class="tok-str">f"CREATE SECRET tausql_quack (TYPE quack, TOKEN '{token}', SCOPE 'quack:localhost')"</span>
+)
+conn.<span class="tok-fn">execute</span>(<span class="tok-str">"ATTACH 'quack:localhost' AS tausql"</span>)
+
+<span class="tok-cmt"># Payment method &amp; tip summary directly from TauSQL's main.duckdb</span>
+summary = conn.<span class="tok-fn">sql</span>(<span class="tok-str">"""
+    SELECT
+        CASE payment_type WHEN 1 THEN 'Credit card' ELSE 'Cash' END AS payment,
+        count(*) AS trips,
+        round(avg(trip_distance), 2) AS avg_miles,
+        round(avg(tip_amount), 2) AS avg_tip,
+        round(sum(total_amount), 2) AS total_revenue
+    FROM tausql.main.taxi_trips
+    GROUP BY 1
+    ORDER BY trips DESC
+"""</span>)
+summary.<span class="tok-fn">show</span>()
+
+<span class="tok-cmt"># Convert to a pandas DataFrame in Jupyter if needed:</span>
+<span class="tok-cmt"># df = summary.df()</span></code></pre>
+          </div>
+
+          <h3 id="tutorial-duckdb-cli">3. Query from DuckDB CLI <a class="heading-anchor" href="#tutorial-duckdb-cli" aria-label="Link to Query from DuckDB CLI">#</a></h3>
+          <p>
+            Run one-liner commands or interactive SQL directly from DuckDB CLI (v2.0+). If you also attached an external <code>.duckdb</code> file in TauSQL (for example <code>sample.duckdb</code>), access its tables as <code>tausql.&lt;catalog_name&gt;.main.&lt;table_name&gt;</code>.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — DuckDB CLI one-liner against taxi_trips</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code>duckdb -markdown -c <span class="tok-str">"
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  SELECT
+    extract('hour' FROM tpep_pickup_datetime)::INT AS pickup_hour,
+    count(*) AS trips,
+    round(sum(total_amount), 2) AS total_revenue
+  FROM tausql.main.taxi_trips
+  GROUP BY 1
+  ORDER BY total_revenue DESC
+  LIMIT 5;
+"</span></code></pre>
+          </div>
+          <p>
+            See <a href="#quack-local">Local Quack Server</a> for token rotation and connection activity logs.
+          </p>
+        </section>

@@ -1,0 +1,75 @@
+<section class="doc-section" id="tutorial-step1-import" data-keywords="tutorial sample data taxi csv tsv parquet json xlsx excel import drop file view structure view">
+          <h2>Step 1: Download Sample Data &amp; Import into TauSQL <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step1-import" aria-label="Link to Step 1: Download Sample Data &amp; Import into TauSQL">#</a></h2>
+          <p>
+            Start by downloading a lightweight 100-row <code>taxi_trips</code> sample dataset derived from the official <strong>NYC Yellow Taxi Trip Records</strong> (2025-01-15, 20 columns). Every file below contains the exact same 100 rows so you can try whichever format matches your workflow—all supported offline in <strong>Core (Free)</strong>.
+          </p>
+
+          <h3 id="tutorial-sample-files">Sample Files (All 5 Supported Formats) <a class="heading-anchor" href="#tutorial-sample-files" aria-label="Link to Sample Files">#</a></h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Format</th>
+                  <th>Sample File (Download)</th>
+                  <th>Size</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CSV</strong></td>
+                  <td><a href="samples/taxi_trips_sample.csv" download="taxi_trips_sample.csv">taxi_trips_sample.csv</a></td>
+                  <td>10.7 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>TSV</strong></td>
+                  <td><a href="samples/taxi_trips_sample.tsv" download="taxi_trips_sample.tsv">taxi_trips_sample.tsv</a></td>
+                  <td>10.7 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>Parquet</strong></td>
+                  <td><a href="samples/taxi_trips_sample.parquet" download="taxi_trips_sample.parquet">taxi_trips_sample.parquet</a></td>
+                  <td>7.2 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>JSON</strong></td>
+                  <td><a href="samples/taxi_trips_sample.json" download="taxi_trips_sample.json">taxi_trips_sample.json</a></td>
+                  <td>43.4 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>Excel</strong></td>
+                  <td><a href="samples/taxi_trips_sample.xlsx" download="taxi_trips_sample.xlsx">taxi_trips_sample.xlsx</a></td>
+                  <td>13.7 KB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">Want to benchmark with millions of rows?</div>
+            <p>
+              These 100-row files keep downloads instant while preserving the real 20-column NYC TLC schema (<code>VendorID</code>, <code>tpep_pickup_datetime</code>, <code>trip_distance</code>, <code>tip_amount</code>, <code>total_amount</code>, <code>cbd_congestion_fee</code>, and more). When you are ready to test full-scale datasets, download multi-million-row monthly Parquet files from the official <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" target="_blank" rel="noopener noreferrer">NYC TLC Trip Record Data</a> page (for example <code>yellow_tripdata_2025-01.parquet</code>, ~60 MB) and import them the exact same way—or load them via <a href="#url-import">Import from URL</a> or <a href="#cli-import"><code>tausql import</code></a>.
+            </p>
+          </div>
+
+          <h3 id="tutorial-import-steps">Import &amp; Inspect in File / Structure Views <a class="heading-anchor" href="#tutorial-import-steps" aria-label="Link to Import &amp; Inspect in File / Structure Views">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>Drop a sample file into TauSQL</h4>
+              <p>
+                Download any one of the sample files above (for example <code>taxi_trips_sample.parquet</code> or <code>taxi_trips_sample.csv</code>) and drag it onto the drop zone at the bottom of the left sidebar. You can also click the drop zone to browse, drop onto the Dock icon (macOS), double-click in Explorer/Finder, or run <code>tausql import ~/Downloads/taxi_trips_sample.parquet --table taxi_trips</code>.
+              </p>
+            </li>
+            <li>
+              <h4>Confirm preview and name the table <code>taxi_trips</code></h4>
+              <p>
+                In the <strong>Import Preview</strong> dialog, verify that the header row and all 20 columns are detected cleanly (<code>tpep_pickup_datetime</code> as <code>TIMESTAMP</code>, <code>trip_distance</code> and <code>total_amount</code> as <code>DOUBLE</code>). Set the table name to <code>taxi_trips</code>, select <strong>Create new table</strong>, and click <strong>Import</strong>. Using <code>taxi_trips</code> lets you copy and run every SQL snippet in Steps 2–7 as-is.
+              </p>
+            </li>
+            <li>
+              <h4>Verify import logs and schema in <code>File</code> and <code>Structure</code></h4>
+              <p>
+                Use the top title-bar switcher (<strong>Query / Structure / File / QueryHistory</strong>) to inspect what you just loaded. Click <strong>File</strong> to confirm the source filename, format, operation, file size, row count (100 rows), and timestamp. Click <strong>Structure</strong> to view the full <code>DESCRIBE</code> schema (<code>column_name</code>, <code>column_type</code>, <code>null</code>, <code>key</code>, <code>default</code>, <code>extra</code>), then switch back to <strong>Query</strong>.
+              </p>
+            </li>
+          </ol>
+        </section>

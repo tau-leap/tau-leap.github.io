@@ -1,0 +1,75 @@
+<section class="doc-section" id="tutorial-step1-import" data-keywords="チュートリアル サンプルデータ taxi csv tsv parquet json xlsx excel インポート 取り込み ドロップ file ビュー structure ビュー">
+          <h2>Step 1: サンプルデータをダウンロード＆TauSQL へ取り込む <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step1-import" aria-label="Step 1: サンプルデータをダウンロード＆TauSQL へ取り込むへのリンク">#</a></h2>
+          <p>
+            まずは公式の <strong>NYC Yellow Taxi Trip Records</strong>（2025年1月15日分・全 20 列）をベースにした軽量な 100 行サンプル <code>taxi_trips</code> をダウンロードしましょう。以下の 5 ファイルはすべて完全に同一の 100 行データで、TauSQL の <strong>Core（無料）</strong> でそのままオフライン取り込みできます。
+          </p>
+
+          <h3 id="tutorial-sample-files">対応 5 フォーマットのサンプルデータ一覧 <a class="heading-anchor" href="#tutorial-sample-files" aria-label="対応 5 フォーマットのサンプルデータ一覧へのリンク">#</a></h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>形式</th>
+                  <th>サンプルファイル</th>
+                  <th>サイズ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CSV</strong></td>
+                  <td><a href="../tutorial/samples/taxi_trips_sample.csv" download="taxi_trips_sample.csv">taxi_trips_sample.csv</a></td>
+                  <td>10.7 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>TSV</strong></td>
+                  <td><a href="../tutorial/samples/taxi_trips_sample.tsv" download="taxi_trips_sample.tsv">taxi_trips_sample.tsv</a></td>
+                  <td>10.7 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>Parquet</strong></td>
+                  <td><a href="../tutorial/samples/taxi_trips_sample.parquet" download="taxi_trips_sample.parquet">taxi_trips_sample.parquet</a></td>
+                  <td>7.2 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>JSON</strong></td>
+                  <td><a href="../tutorial/samples/taxi_trips_sample.json" download="taxi_trips_sample.json">taxi_trips_sample.json</a></td>
+                  <td>43.4 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>Excel</strong></td>
+                  <td><a href="../tutorial/samples/taxi_trips_sample.xlsx" download="taxi_trips_sample.xlsx">taxi_trips_sample.xlsx</a></td>
+                  <td>13.7 KB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">数百万行の本番サイズデータで試したい場合</div>
+            <p>
+              本チュートリアルのサンプルはすぐ試せるよう 100 行に抑えつつ、実際の NYC TLC スキーマ 20 列（<code>VendorID</code>、<code>tpep_pickup_datetime</code>、<code>trip_distance</code>、<code>tip_amount</code>、<code>total_amount</code>、<code>cbd_congestion_fee</code> 等）をそのまま再現しています。数百万行規模のフルデータセットで検証したい場合は、公式の <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" target="_blank" rel="noopener noreferrer">NYC TLC Trip Record Data</a> から月次 Parquet ファイル（例: <code>yellow_tripdata_2025-01.parquet</code>、約 60 MB）をダウンロードし、同じ手順または <a href="#url-import">URL から取り込む</a>・<a href="#cli-import"><code>tausql import</code></a> で取り込めます。
+            </p>
+          </div>
+
+          <h3 id="tutorial-import-steps">TauSQL への取り込みと File / Structure での確認 <a class="heading-anchor" href="#tutorial-import-steps" aria-label="TauSQL への取り込みと File / Structure での確認へのリンク">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>サンプルファイルを TauSQL へドロップする</h4>
+              <p>
+                上の表からお好みの形式（例: <code>taxi_trips_sample.parquet</code> や <code>taxi_trips_sample.csv</code>）を 1 つダウンロードし、TauSQL 左サイドバー下部のドロップ領域へドラッグ＆ドロップします。クリックしてファイル選択、Dock（macOS）へのドロップ、Finder / エクスプローラーでのダブルクリック、あるいはターミナルから <code>tausql import ~/Downloads/taxi_trips_sample.parquet --table taxi_trips</code> でも取り込めます。
+              </p>
+            </li>
+            <li>
+              <h4>プレビューを確認し、テーブル名 <code>taxi_trips</code> で作成する</h4>
+              <p>
+                <strong>インポート内容の確認</strong>ダイアログが開いたら、ヘッダ行と 20 列の型（<code>tpep_pickup_datetime</code> が <code>TIMESTAMP</code>、<code>trip_distance</code> や <code>total_amount</code> が <code>DOUBLE</code> など）を確認します。テーブル名を <code>taxi_trips</code>、モードを <strong>新規作成</strong> にして <strong>インポート</strong> をクリックしてください。以降の Step 2〜7 の SQL をそのままコピペで動かせます。
+              </p>
+            </li>
+            <li>
+              <h4>タイトルバーの <code>File</code> と <code>Structure</code> で確認する</h4>
+              <p>
+                ウィンドウ最上部のタイトルバー（<strong>Query / Structure / File / QueryHistory</strong>）を切り替えて取り込み結果を確認します。<strong>File</strong> ビューでは取り込んだファイル名・形式・操作・サイズ・行数（100 行）・日時を、<strong>Structure</strong> ビューでは DuckDB の <code>DESCRIBE</code> スキーマ（<code>column_name</code>・<code>column_type</code>・<code>null</code>・<code>key</code>・<code>default</code>・<code>extra</code>）を確認できます。確認後、<strong>Query</strong> に戻ります。
+              </p>
+            </li>
+          </ol>
+        </section>

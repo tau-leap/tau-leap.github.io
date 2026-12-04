@@ -1,0 +1,42 @@
+<section class="doc-section" id="tutorial-step7-ai-agents" data-keywords="チュートリアル ai エージェント claude code codex quack localhost skill プロンプト taxi_trips 分析">
+          <h2>Step 7: AI エージェント（Claude Code / Codex）から <code>quack:localhost</code> につないで分析させる <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step7-ai-agents" aria-label="Step 7: AI エージェント（Claude Code / Codex）から quack:localhost につないで分析させるへのリンク">#</a></h2>
+          <p>
+            ローカル Quack サーバーを起動してシェルに <code>$TAUSQL_QUACK_TOKEN</code> をセットしておけば、<strong>Claude Code</strong> や <strong>Codex</strong> などのターミナル型 AI エージェントからローカル DB を直接分析させられます。MCP サーバーの追加構築やクラウドへのデータ送信は一切不要です。
+          </p>
+
+          <h3 id="tutorial-ai-setup">AI エージェントに接続方法を伝える 2 つのやり方 <a class="heading-anchor" href="#tutorial-ai-setup" aria-label="AI エージェントに接続方法を伝える 2 つのやり方へのリンク">#</a></h3>
+          <ul>
+            <li>
+              <strong>方法 1 — TauSQL モーダル内蔵の「AI向け」ガイドを使う</strong>: <strong>ローカル Quack サーバー</strong> モーダルの <strong>AI向け</strong> タブに表示される案内をそのままエージェントに貼り付けると、公式の <code>tausql-quack-connect</code> Agent Skill（<code>SKILL.md</code>）を読み込んで <code>CREATE SECRET</code> / <code>ATTACH 'quack:localhost' AS tausql</code> の手順を自動で習得します。
+            </li>
+            <li>
+              <strong>方法 2 — <code>CLAUDE.md</code> / <code>AGENTS.md</code> にルールを置く</strong>: <a href="#ai-agents-prompt-template">CLAUDE.md / AGENTS.md 用プロンプトテンプレート</a> をプロジェクトに貼っておくと、「スキーマ先行確認・<code>-markdown</code> / <code>-json</code> 出力・集計や <code>LIMIT</code>・既定は読み取り専用」のルールに従って安全に分析してくれます。
+            </li>
+          </ul>
+
+          <h3 id="tutorial-ai-prompt"><code>taxi_trips</code> を分析させる実践プロンプト例 <a class="heading-anchor" href="#tutorial-ai-prompt" aria-label="taxi_trips を分析させる実践プロンプト例へのリンク">#</a></h3>
+          <p>
+            <code>TAUSQL_QUACK_TOKEN</code> をエクスポートしたターミナルで Claude Code または Codex を起動し、次のように指示します：
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">text — Claude Code / Codex への実践プロンプト</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code>環境変数 $TAUSQL_QUACK_TOKEN を使って quack:localhost 上の TauSQL に接続し、taxi_trips テーブルを分析してください。
+1. まず DESCRIBE tausql.main.taxi_trips; でカラム構成を確認する
+2. クレジットカード（payment_type = 1）と現金（payment_type = 2）で平均チップ額・チップ率（運賃に対する割合）・平均合計金額を比較する
+3. 総売上トップ 5 と乗車数トップ 5 の時間帯（pickup_hour）を抽出し、Markdown の表とインサイトをまとめる
+※ SQL は読み取り専用（SELECT / DESCRIBE / SUMMARIZE）のみとし、$TAUSQL_QUACK_TOKEN の値は表示しないこと。</code></pre>
+          </div>
+          <p>
+            エージェントは内部で <code>duckdb -markdown -c "..."</code> を実行し、<code>tausql.main.taxi_trips</code> のスキーマ確認から集計 SQL の実行・Markdown レポート作成までをローカル完結で行います。
+          </p>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">安全に運用するためのチェックリスト</div>
+            <p>
+              <code>quack:localhost</code> は localhost のみに待ち受けを固定しており、外部ネットワークには公開されません。トークンは <code>CLAUDE.md</code> / <code>AGENTS.md</code> に直書きせず環境変数で渡し、分析が終わったら TauSQL のローカル Quack モーダルで <strong>トークン再発行</strong> または <strong>停止</strong> を押してセッションを閉じてください。
+            </p>
+          </div>
+        </section>

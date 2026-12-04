@@ -27,8 +27,8 @@ ASSETS_DIR = DOCS_DIR / "assets"
 SITE_ORIGIN = "https://tauleap.com"
 DOCS_BASE_URL = f"{SITE_ORIGIN}/product/tausql/docs"
 UPDATED_DATE = "2026-12-04"
-VERSION_EN = "v0.9.9 · Updated 2026-12-04"
-VERSION_JA = "v0.9.9 · 更新 2026-12-04"
+VERSION_EN = "v1.0.0 · Updated 2026-12-04"
+VERSION_JA = "v1.0.0 · 更新 2026-12-04"
 
 GROUPS = [
     {"id": "getting-started", "en": "Getting Started", "ja": "はじめに"},

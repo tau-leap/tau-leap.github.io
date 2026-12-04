@@ -26,7 +26,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS",
   "processorRequirements": "Apple Silicon",
-  "softwareVersion": "0.9.9",
+  "softwareVersion": "1.0.0",
   "inLanguage": "ja",
   "url": "https://tauleap.com/product/tausql/",
   "downloadUrl": "https://github.com/tau-leap/tausql/releases/latest",
@@ -166,8 +166,8 @@ TauSQL は DuckDB 専用です。</li>
 <tr class="note"><td colspan="6">DuckDB CLI / UI は元ファイルをそのまま SQL で読めます。TauSQL は取り込みと履歴・テーブル管理を GUI にまとめた設計。Tad はノーコードのピボット中心、TablePlus は既存 DB への接続管理が中心です。</td></tr>
 <tr><th scope="row">4. 価格・ライセンス</th><td class="ts">ソース非公開。10日間全機能試用でき、その後も <strong>Core は永続無料</strong>。Pro は月額 $2.99・年額 $24.99・買い切り $49.99（2台まで）</td><td><strong>無料・オープンソース</strong>（MIT ライセンス、DuckDB Foundation）</td><td><strong>無料</strong>。C++ の <code>ui</code> 拡張は MIT。GitHub README によるとブラウザ側フロントエンドの大半は未公開</td><td><strong>無料・オープンソース</strong>（MIT ライセンス）</td><td>商用プロプライエタリ。<strong>無料版あり</strong>（期限なし、同時に2タブ・2ウィンドウ・2フィルタまで。Windows 無料版はフィルタ不可）。買い切り：Basic $99（1台）、Standard $129（通常 $198・2台）、Team $79/席（3席〜）。1年更新込み</td></tr>
 <tr class="note"><td colspan="6">DuckDB CLI・DuckDB UI・Tad は無料です。TablePlus は制限付きの無料版と iOS 込みの買い切りライセンス。TauSQL は Core が永続無料で、Pro も低価格帯から選べます。</td></tr>
-<tr><th scope="row">5. 特徴・公開状況</th><td class="ts">単独デスクトップアプリ（Tauri 2＋DuckDB 2.0 同梱）。デスクトップ UI は完全オフライン動作、アカウント・テレメトリなし。ローカル Quack サーバーや任意の内蔵 DuckDB UI 切り替えにも対応。v0.9.9（2026-12-04）</td><td>依存なしの単一バイナリ（Homebrew・<code>pip</code>・<code>uvx</code>・Docker でも導入可）。完全オフライン。v2.0.1 LTS（2026-11-20）</td><td>公式のコア拡張。クエリ実行はローカル完結だが、標準では画面アセットを <code>ui.duckdb.org</code> から取得（完全オフラインには <code>ui_remote_url</code> の変更が必要）。DuckDB 終了で UI も停止</td><td>Electron＋React＋SlickGrid。<code>tad file.csv</code> のように起動可。最新リリース v0.14.0（2024-06-21）。作者サイトでは趣味の継続開発プロジェクトと明記</td><td>チーム利用の実績が長いネイティブアプリ。パスワードは Keychain 保存、データ同期なし。対応 DB と更新頻度が非常に高い</td></tr>
-<tr class="note"><td colspan="6">TauSQL は 1.0 前の新しいアプリです。実績が長いのは DuckDB CLI と TablePlus。Tad のバイナリ更新は緩やかです。</td></tr>
+<tr><th scope="row">5. 特徴・公開状況</th><td class="ts">単独デスクトップアプリ（Tauri 2＋DuckDB 2.0 同梱）。デスクトップ UI は完全オフライン動作、アカウント・テレメトリなし。ローカル Quack サーバーや任意の内蔵 DuckDB UI 切り替えにも対応。v1.0.0（2026-12-04）</td><td>依存なしの単一バイナリ（Homebrew・<code>pip</code>・<code>uvx</code>・Docker でも導入可）。完全オフライン。v2.0.1 LTS（2026-11-20）</td><td>公式のコア拡張。クエリ実行はローカル完結だが、標準では画面アセットを <code>ui.duckdb.org</code> から取得（完全オフラインには <code>ui_remote_url</code> の変更が必要）。DuckDB 終了で UI も停止</td><td>Electron＋React＋SlickGrid。<code>tad file.csv</code> のように起動可。最新リリース v0.14.0（2024-06-21）。作者サイトでは趣味の継続開発プロジェクトと明記</td><td>チーム利用の実績が長いネイティブアプリ。パスワードは Keychain 保存、データ同期なし。対応 DB と更新頻度が非常に高い</td></tr>
+<tr class="note"><td colspan="6">TauSQL は v1.0.0 になったばかりの新しいアプリです。実績が長いのは DuckDB CLI と TablePlus。Tad のバイナリ更新は緩やかです。</td></tr>
 </tbody></table></div>
 
 <h2 id="tools">各ツールの使い分け</h2>

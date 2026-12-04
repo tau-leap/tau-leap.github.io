@@ -26,7 +26,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS",
   "processorRequirements": "Apple Silicon",
-  "softwareVersion": "0.9.7",
+  "softwareVersion": "0.9.9",
   "inLanguage": "en",
   "url": "https://tauleap.com/product/tausql/",
   "downloadUrl": "https://github.com/tau-leap/tausql/releases/latest",
@@ -131,7 +131,7 @@ Prices and versions change, so check the linked page before you decide.</p>
 TauSQL only distributes macOS Apple Silicon builds right now.<br>
 <a href="https://duckdb.org/docs/stable/clients/cli/overview" rel="noopener">DuckDB CLI</a>, <a href="https://duckdb.org/docs/stable/core_extensions/ui" rel="noopener">DuckDB UI</a>, <a href="https://www.tadviewer.com/" rel="noopener">Tad</a>, and <a href="https://tableplus.com/" rel="noopener">TablePlus</a> all run on Windows, Linux, and Intel Macs.</li>
 <li><strong>You want free and open source with no paid tier.</strong><br>
-TauSQL is closed source and puts 11+ file bulk merge imports, Parquet/JSON export, <code>SUMMARIZE</code> column profiling, S3/GCS direct queries, and extra connections behind Pro.<br>
+TauSQL is closed source and puts 11+ file bulk merge imports, Parquet/JSON export, <code>Stats</code> (<code>SUMMARIZE</code>) column profiling, S3/GCS direct queries, and extra connections behind Pro.<br>
 <strong>DuckDB CLI</strong> and <strong>Tad</strong> are MIT-licensed and completely free; <strong>DuckDB UI</strong> is also free to use.</li>
 <li><strong>You prefer scripts, pipelines, or querying files in place from the terminal.</strong><br>
 <strong>DuckDB CLI</strong> runs SQL directly against CSV, Parquet, JSON, S3, and remote files with zero import step and fits cleanly into shell scripts and CI.</li>
@@ -165,7 +165,7 @@ Facts checked 2026-11-29.</p>
 <tr class="note"><td colspan="6">DuckDB CLI and UI query raw files in place via SQL. TauSQL imports files into managed local tables with history. Tad focuses on no-SQL pivoting. TablePlus connects to existing database servers and files.</td></tr>
 <tr><th scope="row">4. Pricing &amp; license</th><td class="ts">Closed source. 10-day full trial, then <strong>Core stays free</strong>. Pro: $2.99/mo, $24.99/yr, or $49.99 lifetime (up to 2 devices)</td><td><strong>Free &amp; open source</strong> (MIT License, DuckDB Foundation)</td><td><strong>Free.</strong> C++ <code>ui</code> extension is MIT; per its GitHub README, most browser UI frontend code is not yet public</td><td><strong>Free &amp; open source</strong> (MIT License)</td><td>Proprietary. <strong>Free tier</strong> (no time limit; max 2 tabs, 2 windows, 2 filters; no filters on free Windows). Perpetual: Basic $99 (1 seat), Standard $129 (reg. $198; 2 seats), Team $79/seat (min 3). Includes 1 yr updates</td></tr>
 <tr class="note"><td colspan="6">DuckDB CLI, DuckDB UI, and Tad cost nothing. TablePlus offers a permanent free tier with tab/window caps and perpetual desktop+iOS licenses. TauSQL has a permanent Core free tier and lower-cost optional Pro plans.</td></tr>
-<tr><th scope="row">5. Key traits &amp; status</th><td class="ts">Standalone native desktop app (Tauri 2 + bundled DuckDB 2.0); desktop UI works completely offline; no account or telemetry; includes local Quack server &amp; optional experimental DuckDB UI toggle. v0.9.7 (2026-12-01)</td><td>Single dependency-free binary (also Homebrew, <code>pip</code>, <code>uvx</code>, Docker); fully offline. v2.0.1 LTS (2026-11-20)</td><td>Official built-in extension; queries run locally, but default launch fetches UI assets from <code>ui.duckdb.org</code> (air-gapped use needs <code>ui_remote_url</code> override); stops when DuckDB exits</td><td>Electron + React + SlickGrid; launchable via <code>tad file.csv</code>. Latest release v0.14.0 (2024-06-21); described by its author as a work-in-progress hobby project</td><td>Mature native app used across teams; Keychain password storage; no server sync of your data; broad ecosystem and frequent updates</td></tr>
+<tr><th scope="row">5. Key traits &amp; status</th><td class="ts">Standalone native desktop app (Tauri 2 + bundled DuckDB 2.0); desktop UI works completely offline; no account or telemetry; includes local Quack server &amp; optional experimental DuckDB UI toggle. v0.9.9 (2026-12-04)</td><td>Single dependency-free binary (also Homebrew, <code>pip</code>, <code>uvx</code>, Docker); fully offline. v2.0.1 LTS (2026-11-20)</td><td>Official built-in extension; queries run locally, but default launch fetches UI assets from <code>ui.duckdb.org</code> (air-gapped use needs <code>ui_remote_url</code> override); stops when DuckDB exits</td><td>Electron + React + SlickGrid; launchable via <code>tad file.csv</code>. Latest release v0.14.0 (2024-06-21); described by its author as a work-in-progress hobby project</td><td>Mature native app used across teams; Keychain password storage; no server sync of your data; broad ecosystem and frequent updates</td></tr>
 <tr class="note"><td colspan="6">TauSQL is pre-1.0 and new. DuckDB CLI and TablePlus have the deepest production track records. Tad releases infrequently.</td></tr>
 </tbody></table></div>
 
@@ -190,7 +190,7 @@ Its trade-offs are the higher price ($99 for 1 computer, $129 for 2, with 1 year
 <li>You are on an <strong>Apple Silicon Mac</strong> and want a standalone GUI app with <strong>bundled DuckDB 2.0</strong> — no terminal commands, no separate DuckDB installation, and no browser tab tied to a CLI process (while still offering a localhost Quack server for Python/CLI/AI agents and an optional DuckDB UI toggle when needed).</li>
 <li>Your workflow centers on <strong>importing local CSV, TSV, Parquet, JSON, and Excel files</strong> (including multi-file imports with preview and append), saving them into persistent local tables, re-running queries from unlimited SQL history, and exporting results.</li>
 <li>You want a <strong>strictly offline desktop UI</strong> with no account, no sign-in, no usage telemetry, and no remote UI asset fetches (the optional experimental DuckDB UI toggle only connects to <code>ui.duckdb.org</code> if you explicitly start it).</li>
-<li>You want a <strong>permanent free Core tier</strong> after a 10-day full trial, with optional Pro pricing ($2.99/mo, $24.99/yr, or $49.99 lifetime for up to 2 devices) if you later need 11+ file bulk merges, Parquet/JSON export, <code>SUMMARIZE</code> profiling, saving results as tables, S3/GCS access, or multiple external DuckDB / Quack connections.</li>
+<li>You want a <strong>permanent free Core tier</strong> after a 10-day full trial, with optional Pro pricing ($2.99/mo, $24.99/yr, or $49.99 lifetime for up to 2 devices) if you later need 11+ file bulk merges, Parquet/JSON export, <code>Stats</code> (<code>SUMMARIZE</code>) profiling, importing results into tables, S3/GCS access, or multiple external DuckDB / Quack connections.</li>
 </ul>
 <p><a class="cta" href="../">Try TauSQL free for 10 days</a> <span class="muted">macOS (Apple Silicon) · Core stays free after trial · <a href="../docs/">Read the docs</a>.</span></p>
 

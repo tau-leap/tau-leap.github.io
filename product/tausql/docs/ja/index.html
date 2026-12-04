@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ</title>
-  <meta name="description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excelのオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
+  <meta name="description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel のオフライン取り込み、Query / Structure / File / QueryHistory ビュー、表・統計（SUMMARIZE）・グラフ表示、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
   <link rel="canonical" href="https://tauleap.com/product/tausql/docs/ja/">
   <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/">
   <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/">
@@ -14,11 +14,11 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://tauleap.com/product/tausql/docs/ja/">
   <meta property="og:title" content="TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ">
-  <meta property="og:description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excelのオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
+  <meta property="og:description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel のオフライン取り込み、Query / Structure / File / QueryHistory ビュー、表・統計（SUMMARIZE）・グラフ表示、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
   <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ">
-  <meta name="twitter:description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excelのオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
+  <meta name="twitter:description" content="TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel のオフライン取り込み、Query / Structure / File / QueryHistory ビュー、表・統計（SUMMARIZE）・グラフ表示、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。">
   <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
   <link rel="icon" href="../../assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/icon.png">
@@ -43,9 +43,9 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "TauSQL ドキュメント",
-    "description": "TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excelのオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。",
+    "description": "TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel のオフライン取り込み、Query / Structure / File / QueryHistory ビュー、表・統計（SUMMARIZE）・グラフ表示、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。",
     "inLanguage": "ja",
-    "dateModified": "2026-12-02",
+    "dateModified": "2026-12-04",
     "url": "https://tauleap.com/product/tausql/docs/ja/",
     "author": {
       "@type": "Organization",
@@ -120,8 +120,8 @@
       <div class="header-right">
         <a class="header-nav-link" href="../../">製品ページ</a>
         <div class="lang-switch" role="navigation" aria-label="言語切替">
-          <a href="../" hreflang="en" lang="en" data-lang-switch="en">EN</a>
-          <span class="is-current" aria-current="page">日本語</span>
+ <a href="../" hreflang="en" lang="en" data-lang-switch="en">EN</a>
+ <span class="is-current" aria-current="page">日本語</span>
         </div>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="テーマを切り替え">
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -147,69 +147,69 @@
       </div>
 
       <nav>
-        <div class="nav-group">
-          <p class="nav-group-title">はじめに</p>
-          <ul class="nav-list">
-            <li><a class="nav-link is-active" href="./" aria-current="page">概要</a></li>
-            <li><a class="nav-link" href="getting-started/">インストール・クイックスタート</a></li>
-          </ul>
-        </div>
+ <div class="nav-group">
+ <p class="nav-group-title">はじめに</p>
+ <ul class="nav-list">
+ <li><a class="nav-link is-active" href="./" aria-current="page">概要</a></li>
+ <li><a class="nav-link" href="getting-started/">インストール・クイックスタート</a></li>
+ </ul>
+ </div>
 
-        <div class="nav-group">
-          <p class="nav-group-title">データインポート</p>
-          <ul class="nav-list">
-            <li><a class="nav-link" href="data-import/">ファイル形式・インポート</a></li>
-            <li><a class="nav-link" href="url-cli/">URL・CLI 取り込み</a></li>
-          </ul>
-        </div>
+ <div class="nav-group">
+ <p class="nav-group-title">データインポート</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="data-import/">ファイル形式・インポート</a></li>
+ <li><a class="nav-link" href="url-cli/">URL・CLI 取り込み</a></li>
+ </ul>
+ </div>
 
-        <div class="nav-group">
-          <p class="nav-group-title">SQL・結果・書き出し</p>
-          <ul class="nav-list">
-            <li><a class="nav-link" href="sql-analysis/">SQL エディタ・分析</a></li>
-            <li><a class="nav-link" href="results-export/">結果閲覧・グラフ・書き出し</a></li>
-          </ul>
-        </div>
+ <div class="nav-group">
+ <p class="nav-group-title">SQL・結果・書き出し</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="sql-analysis/">SQL エディタ・分析</a></li>
+ <li><a class="nav-link" href="results-export/">結果閲覧・グラフ・書き出し</a></li>
+ </ul>
+ </div>
 
-        <div class="nav-group">
-          <p class="nav-group-title">テーブル・外部接続</p>
-          <ul class="nav-list">
-            <li><a class="nav-link" href="tables-duckdb/">テーブル管理・外部 .duckdb</a></li>
-            <li><a class="nav-link" href="quack-cloud/">Quack・DuckDB UI・S3 / GCS</a></li>
-          </ul>
-        </div>
+ <div class="nav-group">
+ <p class="nav-group-title">テーブル・外部接続</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="tables-duckdb/">テーブル管理・外部 .duckdb</a></li>
+ <li><a class="nav-link" href="quack-cloud/">Quack・DuckDB UI・S3 / GCS</a></li>
+ </ul>
+ </div>
 
-        <div class="nav-group">
-          <p class="nav-group-title">設計・料金・FAQ</p>
-          <ul class="nav-list">
-            <li><a class="nav-link" href="architecture-privacy/">プライバシー・保存先・WAL</a></li>
-            <li><a class="nav-link" href="plans-licensing/">Core と Pro・10日間試用</a></li>
-            <li><a class="nav-link" href="shortcuts/">ショートカット一覧</a></li>
-            <li><a class="nav-link" href="troubleshooting/">トラブルシューティング・FAQ</a></li>
-          </ul>
-        </div>
+ <div class="nav-group">
+ <p class="nav-group-title">設計・料金・FAQ</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="architecture-privacy/">プライバシー・保存先・WAL</a></li>
+ <li><a class="nav-link" href="plans-licensing/">Core と Pro・10日間試用</a></li>
+ <li><a class="nav-link" href="shortcuts/">ショートカット一覧</a></li>
+ <li><a class="nav-link" href="troubleshooting/">トラブルシューティング・FAQ</a></li>
+ </ul>
+ </div>
       </nav>
     </aside>
 
     <main class="docs-main" id="docsMain">
       <article class="docs-article" id="docsArticle">
-        <div class="breadcrumb">
-          <a href="../../../../">TauLeap</a>
-          <span aria-hidden="true">/</span>
-          <a href="../../">TauSQL</a>
-          <span aria-hidden="true">/</span>
-          <span>ドキュメント</span>
-          <span class="version-pill">v0.9.6 · 更新 2026-12-02</span>
-        </div>
+ <div class="breadcrumb">
+ <a href="../../../../">TauLeap</a>
+ <span aria-hidden="true">/</span>
+ <a href="../../">TauSQL</a>
+ <span aria-hidden="true">/</span>
+ <span>ドキュメント</span>
+ <span class="version-pill">v0.9.9 · 更新 2026-12-04</span>
+ </div>
 
 <h1 class="docs-hero-title">TauSQL ドキュメント</h1>
         <p class="docs-lead">
-          TauSQL は <strong>DuckDB 2.0</strong> を内蔵した、ローカル完結型の SQL デスクトップアプリです。<br>
+          TauSQL は <strong>DuckDB 2.0</strong> を内蔵した、ローカル完結型の SQL デスクトップアプリです。<br><br>
           CSV・TSV・Parquet・JSON・Excel 形式を永続化された DuckDB に取り込めます。<br>
-          ローカル環境での高速な SQL 分析が可能です。<br>
-
           S3 / GCS からのファイル取得や、リモート Quack / DuckLake 連携にも対応。<br>
-          ローカル Quack サーバーとして起動し、Python / Jupyter / CLI / AI エージェントでの分析が可能。
+          オフラインのまま SQL 分析や簡易チャート、 <code>SUMMARIZE</code> の確認ができます。<br>
+          ローカル Quack サーバーとして起動すれば、 Python / Jupyter / CLI / AI エージェントからも接続可能。<br>
+          ステータスバーから <strong>DuckDB UI</strong> をブラウザ起動して分析もできます。
         </p>
 
         <div class="quick-cards">
@@ -221,7 +221,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>クイックスタート</h3>
-            <p>インストールから最初の取り込み、SQL 実行・書き出しまでの流れ。</p>
+            <p>インストールから最初の取り込み、 SQL 実行・書き出しまでの流れ。</p>
           </a>
           <a class="quick-card" href="data-import/#formats">
             <div class="quick-card-head">
@@ -231,7 +231,7 @@
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
             <h3>データインポート</h3>
-            <p>CSV・TSV・Parquet・JSON・Excel、URL・Finder / Dock・CLI 取り込み。</p>
+            <p>CSV・TSV・Parquet・JSON・Excel、 URL・Finder / Dock・CLI 取り込み。</p>
           </a>
           <a class="quick-card" href="sql-analysis/#sql-editor">
             <div class="quick-card-head">
@@ -240,8 +240,8 @@
               </span>
               <span class="quick-card-arrow" aria-hidden="true">→</span>
             </div>
-            <h3>SQL エディタ・グラフ・SUMMARIZE</h3>
-            <p>補完・整形・複数文タブ・フィルタ、SVG グラフ・EXPLAIN・SUMMARIZE。</p>
+            <h3>SQL エディタ・統計・グラフ</h3>
+            <p>補完・整形・複数文タブ・フィルタ、結果ツールの 表 / 統計（SUMMARIZE）/ グラフ 切替、EXPLAIN。</p>
           </a>
           <a class="quick-card" href="quack-cloud/#quack-local">
             <div class="quick-card-head">
@@ -272,7 +272,7 @@
           <div class="info-grid">
             <div class="info-card">
               <h4>ローカル完結＆永続化</h4>
-              <p>テーブル・SQL 履歴・設定は<code>main.duckdb</code> に保存。<br>再起動してもそのまま残ります。</p>
+              <p>テーブル・SQL 履歴・設定は <code>main.duckdb</code> に保存。<br>再起動してもそのまま残ります。</p>
             </div>
             <div class="info-card">
               <h4>アカウント不要・解析なし</h4>
@@ -441,13 +441,13 @@
           </figure>
         </section>
 
-        <nav class="docs-pager" aria-label="ページ移動">
-          <div class="pager-spacer" aria-hidden="true"></div>
-          <a class="pager-link is-next" href="getting-started/">
-            <span class="pager-dir">次のページ →</span>
-            <span class="pager-title">インストール・クイックスタート</span>
-          </a>
-        </nav>
+ <nav class="docs-pager" aria-label="ページ移動">
+ <div class="pager-spacer" aria-hidden="true"></div>
+ <a class="pager-link is-next" href="getting-started/">
+ <span class="pager-dir">次のページ →</span>
+ <span class="pager-title">インストール・クイックスタート</span>
+ </a>
+ </nav>
 
         <footer class="docs-footer">
           <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
@@ -478,7 +478,7 @@
     <div class="search-dialog">
       <div class="search-input-row">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: DuckDB UI, Excel, Quack, GRAPH, ショートカット）…" autocomplete="off" spellcheck="false">
+        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: DuckDB UI, Structure, 統計, Quack, ショートカット）…" autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <ul class="search-results" id="searchResults" role="listbox"></ul>

@@ -1,24 +1,23 @@
-<section class="doc-section" id="sql-history" data-keywords="sql 履歴 お気に入り 名前付け 保存クエリ 削除済みテーブル">
+<section class="doc-section" id="sql-history" data-keywords="sql 履歴 queryhistory お気に入り 名前付け 保存クエリ ドロワー query に反映">
           <h2>SQL 履歴・お気に入り・名前付け <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-history" aria-label="SQL 履歴・お気に入り・名前付けへのリンク">#</a></h2>
           <p>
-            実行した SQL はすべてローカルに<strong>件数無制限</strong> で記録されます。<br>
-            空白正規化で重複統合し、実行回数・最終実行日時も保持。<br>
-            実行ボタン左の <strong>SQL 履歴</strong> から開けます（<kbd>Esc</kbd> で閉じます）。
+            実行した SQL はすべてローカルに<strong>件数無制限</strong>で記録されます。空白正規化で重複統合し、実行回数・最終実行日時も保持。ローカル DB だけでなく外部アタッチ <code>.duckdb</code> や Quack のテーブルへのクエリ履歴も紐付けて参照できます。参照方法は 2 つあります：
           </p>
           <ul>
             <li>
-              <strong>テーブル別の絞り込み</strong>:<br>
-              現在のテーブルに関連する履歴や、<strong>他テーブルも表示</strong> に対応しています。<br>
-              参照テーブルがすべて削除された <strong>削除済みテーブルの履歴</strong> も参照できます。
+              <strong><code>QueryHistory</code> ビュー（タイトルバー）</strong>: 左サイドバーで選んだテーブルの履歴を一覧テーブルで表示します。履歴名や SQL でのリアルタイム絞り込み、名前の直接編集、お気に入り切替に対応しています。
             </li>
             <li>
-              <strong>お気に入り＆名前付け</strong>:<br>
-              よく使うクエリにお気に入りを付けて、<strong>お気に入りのみ</strong> で絞り込めます。<br>
-              <strong>名前を編集</strong> で分かりやすい名前（例: <em>月次集計</em>）も付けられます。
+              <strong>SQL 履歴オーバーレイ（<code>Query</code> ビュー）</strong>: 実行ボタン左の <strong>SQL 履歴</strong> から開きます（<kbd>Esc</kbd> で閉じます）。選択中テーブルの履歴に加え、<strong>お気に入りのみ</strong> や <strong>他テーブルも表示</strong> で絞り込めます。
             </li>
             <li>
-              <strong>ワンクリック再利用</strong>:<br>
-              <strong>SQL に反映</strong> でエディタへ戻すか、<strong>コピー</strong> でクリップボードに取得できます。
+              <strong>SQL プレビュードロワー</strong>: 履歴行の SQL をクリックすると右側から広いプレビュードロワーが開き、全文確認やワンクリック <strong>コピー</strong> が可能です（<kbd>Esc</kbd> で閉じます）。
+            </li>
+            <li>
+              <strong>お気に入り＆名前付け（削除保護）</strong>: よく使うクエリに <code>★</code> を付け、名前欄から分かりやすい名前（例: <em>月次集計</em>）を設定できます。お気に入り登録済みの履歴は誤削除を防ぐため削除が無効化されます。
+            </li>
+            <li>
+              <strong>ワンクリック再利用</strong>: <strong>Query に反映</strong> でエディタへ戻すか、<strong>コピー</strong> でクリップボードに取得できます。
             </li>
           </ul>
         </section>

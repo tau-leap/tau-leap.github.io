@@ -26,9 +26,9 @@ ASSETS_DIR = DOCS_DIR / "assets"
 
 SITE_ORIGIN = "https://tauleap.com"
 DOCS_BASE_URL = f"{SITE_ORIGIN}/product/tausql/docs"
-UPDATED_DATE = "2026-12-02"
-VERSION_EN = "v0.9.6 · Updated 2026-12-02"
-VERSION_JA = "v0.9.6 · 更新 2026-12-02"
+UPDATED_DATE = "2026-12-04"
+VERSION_EN = "v0.9.9 · Updated 2026-12-04"
+VERSION_JA = "v0.9.9 · 更新 2026-12-04"
 
 GROUPS = [
     {"id": "getting-started", "en": "Getting Started", "ja": "はじめに"},
@@ -48,14 +48,14 @@ PAGES: list[dict[str, Any]] = [
             "nav": "Overview",
             "title": "TauSQL Documentation — Local-First DuckDB SQL Desktop App",
             "h1": "TauSQL Documentation",
-            "description": "Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel into local DuckDB 2.0, SQL analysis, charts, SUMMARIZE tabs, local Quack server for Python/Jupyter/AI agents, built-in DuckDB UI, remote Quack / DuckLake, S3/GCS, and Core vs Pro.",
+            "description": "Official documentation for TauSQL: offline import of CSV, TSV, Parquet, JSON, and Excel into local DuckDB 2.0, Query/Structure/File/QueryHistory views, Table/Stats (SUMMARIZE)/Chart results, local Quack server for Python/Jupyter/AI agents, built-in DuckDB UI, remote Quack / DuckLake, S3/GCS, and Core vs Pro.",
             "lead": "",
         },
         "ja": {
             "nav": "概要",
             "title": "TauSQL ドキュメント — ローカル完結 DuckDB SQL デスクトップアプリ",
             "h1": "TauSQL ドキュメント",
-            "description": "TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excelのオフライン取り込み、DuckDB 2.0 による SQL 分析・簡易チャート・SUMMARIZE タブ、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。",
+            "description": "TauSQL 公式ドキュメント。CSV・TSV・Parquet・JSON・Excel のオフライン取り込み、Query / Structure / File / QueryHistory ビュー、表・統計（SUMMARIZE）・グラフ表示、ローカル Quack サーバー（Python / Jupyter / AI エージェント接続）、内蔵 DuckDB UI、S3/GCS、Core と Pro の違いを網羅解説します。",
             "lead": "",
         },
     },
@@ -124,8 +124,8 @@ PAGES: list[dict[str, Any]] = [
             "nav": "SQL Editor & Analysis",
             "title": "SQL Editor, .sql Files, History & EXPLAIN — TauSQL Documentation",
             "h1": "SQL Editor & Analysis",
-            "description": "Write and execute DuckDB SQL with schema autocomplete, multi-statement result tabs, SQL formatting, .sql file editing, unlimited history & favorites, EXPLAIN plans, and SUMMARIZE profiling.",
-            "lead": "Explore the DuckDB 2.0 SQL editor, formatter, .sql file workflows, searchable history & favorites, EXPLAIN plans, and SUMMARIZE column profiling.",
+            "description": "Write and execute DuckDB SQL with schema autocomplete, multi-statement result tabs, SQL formatting, .sql file editing, unlimited history & favorites, EXPLAIN plans, and Stats (SUMMARIZE) profiling.",
+            "lead": "Explore the DuckDB 2.0 SQL editor, formatter, .sql file workflows, searchable history & favorites, EXPLAIN plans, and Stats (SUMMARIZE) column profiling.",
         },
         "ja": {
             "nav": "SQL エディタ・分析",
@@ -162,15 +162,15 @@ PAGES: list[dict[str, Any]] = [
             "nav": "Tables & .duckdb Files",
             "title": "Table Management & External .duckdb Files — TauSQL Documentation",
             "h1": "Tables & External .duckdb Files",
-            "description": "Inspect schemas, rename, reorder, delete tables, change column types with ALTER COLUMN TYPE / TRY_CAST, and attach external .duckdb database files.",
-            "lead": "Manage tables and column types in your built-in database, or attach external .duckdb files created by Python, CLI, or other tools.",
+            "description": "Inspect DESCRIBE schemas (column_name, column_type, null, key, default, extra), rename and delete tables, browse File and QueryHistory views, change column types with ALTER COLUMN TYPE / TRY_CAST, and attach external .duckdb database files.",
+            "lead": "Inspect table structures, file import history, and SQL history across local and attached databases, change column types, or attach external .duckdb files.",
         },
         "ja": {
             "nav": "テーブル管理・外部 .duckdb",
             "title": "テーブル管理・型変更・外部 .duckdb ファイル — TauSQL ドキュメント",
             "h1": "テーブル管理・外部 .duckdb",
-            "description": "テーブルのスキーマ確認・リネーム・並び替え・削除・カラム型変更、および外部 .duckdb ファイルの接続と参照方法を解説します。",
-            "lead": "内蔵 DuckDB のテーブル管理やカラム型変更、外部ツールで作成した .duckdb ファイルの接続・横断クエリ方法を解説します。",
+            "description": "テーブルのスキーマ（column_name・column_type・null・key・default・extra）確認・リネーム・削除・カラム型変更、File（ファイル履歴）・QueryHistory（SQL履歴）ビュー、および外部 .duckdb ファイルの接続と参照方法を解説します。",
+            "lead": "内蔵・外部 DuckDB や Quack テーブルの構造・ファイル履歴・SQL履歴の確認、カラム型変更、外部 .duckdb ファイルの接続・横断クエリ方法を解説します。",
         },
     },
     {
@@ -277,7 +277,7 @@ UI_STRINGS = {
         "close_nav": "Close navigation",
         "search_aria": "Search documentation",
         "search_label": "Search documentation…",
-        "search_placeholder": "Search TauSQL docs (e.g. DuckDB UI, Excel, Quack, GRAPH, shortcuts)…",
+        "search_placeholder": "Search TauSQL docs (e.g. DuckDB UI, Structure, Stats, Quack, shortcuts)…",
         "product": "Product",
         "product_footer": "Product Page",
         "lang_aria": "Language switcher",
@@ -306,7 +306,7 @@ UI_STRINGS = {
         "close_nav": "ナビゲーションを閉じる",
         "search_aria": "ドキュメントを検索",
         "search_label": "ドキュメントを検索…",
-        "search_placeholder": "TauSQL ドキュメントを検索（例: DuckDB UI, Excel, Quack, GRAPH, ショートカット）…",
+        "search_placeholder": "TauSQL ドキュメントを検索（例: DuckDB UI, Structure, 統計, Quack, ショートカット）…",
         "product": "製品ページ",
         "product_footer": "製品ページ",
         "lang_aria": "言語切替",

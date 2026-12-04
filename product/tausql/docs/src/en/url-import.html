@@ -5,8 +5,7 @@
           </p>
           <ul>
             <li>
-              Supports CSV, TSV, Parquet, JSON/NDJSON, Excel, and gzipped variants (<code>.csv.gz</code>, <code>.tsv.gz</code>, <code>.json.gz</code>, etc.).<br>
-              For extensionless URLs, pick an explicit format override (CSV / TSV / Parquet / JSON).
+              Supports CSV, TSV, Parquet, JSON/NDJSON, Excel, and gzipped variants (<code>.csv.gz</code>, <code>.tsv.gz</code>, <code>.json.gz</code>, etc.). Format defaults to <strong>Auto-detect</strong> via vertically stacked radio buttons, or you can pick an explicit format override (CSV / TSV / Parquet / JSON / Excel for HTTP(S) URLs) when a URL has no extension.
             </li>
             <li>
               Streams via Rust's HTTP client into a sandboxed temp file (path-traversal protection, preserved compound extensions), then opens the standard <strong>Import Preview</strong> dialog.<br>

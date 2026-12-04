@@ -1,23 +1,20 @@
-<section class="doc-section" id="table-management" data-keywords="テーブル管理 リネーム 削除 並び替え スキーマ カラム型変更 alter column type try_cast ファイル履歴">
-          <h2>テーブル管理とカラム型変更 <a class="heading-anchor" href="#table-management" aria-label="テーブル管理とカラム型変更へのリンク">#</a></h2>
+<section class="doc-section" id="table-management" data-keywords="テーブル管理 structure file queryhistory リネーム 削除 スキーマ describe カラム型変更 alter column type try_cast ファイル履歴 アルファベット順">
+          <h2>テーブル構造・ファイル履歴・SQL履歴ビュー <a class="heading-anchor" href="#table-management" aria-label="テーブル構造・ファイル履歴・SQL履歴ビューへのリンク">#</a></h2>
           <p>
-            左サイドバーではデータソースごとの一覧表示や、テーブル名でのリアルタイム絞り込み、<strong>ドラッグ＆ドロップによる並び替え</strong> が行えます。<br>
-            各テーブルの管理アイコン（または <strong>テーブル</strong> ビュー）から以下を操作できます。
+            左サイドバーではデータソースごとの一覧表示（アルファベット順統一）とテーブル名でのリアルタイム絞り込みが行えます。ウィンドウ最上部のタイトルバーから <strong>Query</strong>・<strong>Structure</strong>・<strong>File</strong>・<strong>QueryHistory</strong>（表示言語に依存しない固定ラベル）を切り替えられます。<strong>Structure</strong>・<strong>File</strong>・<strong>QueryHistory</strong> を表示したまま左サイドバーでテーブルをクリックすると、画面を切り替えることなくそのテーブルの詳細へ切り替わります。
           </p>
           <ul>
             <li>
-              <strong>名前変更・削除・ファイル追加</strong> <span class="badge badge-core">Core</span>:<br>
-              テーブル名の変更（インポート履歴も自動追従）、削除、既存テーブルへのファイル追記が可能。
+              <strong><code>Structure</code> — カラム構造・名前変更・削除</strong> <span class="badge badge-core">Core</span>: ローカル・アタッチ <code>.duckdb</code>・Quack・DuckLake を含む選択中テーブルの情報を表示します。カラム名でのリアルタイム絞り込みに対応し、DuckDB <code>DESCRIBE</code> の全項目（<code>column_name</code>・<code>column_type</code>・<code>null</code>・<code>key</code>・<code>default</code>・<code>extra</code>）を確認できます。ローカルテーブルはテーブル名クリックで名前変更（インポート履歴も自動追従）ができ、ローカルおよびアタッチ <code>.duckdb</code> テーブルは <strong>削除</strong> にも対応しています。
             </li>
             <li>
-              <strong>カラム一覧・ファイル履歴・SQL 履歴</strong> <span class="badge badge-core">Core</span>:<br>
-              カラム名と型、取り込みファイルの履歴（形式・操作・サイズ・行数・日時）、参照した SQL 履歴を確認できます。
+              <strong>カラム型変更（<code>ALTER COLUMN TYPE</code>）</strong> <span class="badge badge-pro">Pro</span>: ローカルおよびアタッチ <code>.duckdb</code> の通常テーブル（ビューを除く）で、カラムの型を GUI から変更できます（<code>pro.alter_column_type</code>）。<strong>変換できない値は NULL にする（<code>TRY_CAST</code>）</strong>オプションと実行前確認に対応し、キャスト失敗や制約がある場合はデータを変更せず安全に中断します。
             </li>
             <li>
-              <strong>カラム型変更（<code>ALTER COLUMN TYPE</code>）</strong> <span class="badge badge-pro">Pro</span>:<br>
-              既存テーブルの列型を GUI から変更可能（<code>pro.alter_column_type</code>）。<br>
-              <strong>変換できない値は NULL にする（<code>TRY_CAST</code>）</strong>オプションと実行前確認に対応。<br>
-              キャスト失敗や制約がある場合は、データを変更せず安全に中断します。
+              <strong><code>File</code> — ファイル履歴ビュー</strong> <span class="badge badge-core">Core</span>: 選択中テーブルへの取り込みファイル履歴（ファイル名・形式・操作・サイズ・行数・日時）を専用画面で確認でき、ファイル名で絞り込めます。
+            </li>
+            <li>
+              <strong><code>QueryHistory</code> — SQL履歴ビュー</strong> <span class="badge badge-core">Core</span>: 選択中テーブルを参照した SQL 履歴を一覧テーブルで確認できます。履歴名・SQL での絞り込み、お気に入り登録、名前編集、右ドロワーでの SQL 全文表示、<strong>Query に反映</strong>、<strong>コピー</strong>、<strong>削除</strong> に対応しています。
             </li>
           </ul>
         </section>

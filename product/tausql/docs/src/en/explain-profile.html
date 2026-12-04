@@ -1,8 +1,7 @@
-<section class="doc-section" id="explain-profile" data-keywords="explain query plan summarize column profile tab statistics null distinct min max avg std q25 q50 q75 copy row tsv">
-          <h2>Query Plan (<code>EXPLAIN</code>) &amp; Column Profile (<code>SUMMARIZE</code>) <a class="heading-anchor" href="#explain-profile" aria-label="Link to Query Plan &amp; Column Profile">#</a></h2>
+<section class="doc-section" id="explain-profile" data-keywords="explain query plan stats summarize column profile statistics null distinct min max avg std q25 q50 q75 copy row tsv">
+          <h2>Query Plan (<code>EXPLAIN</code>) &amp; Column Stats (<code>SUMMARIZE</code>) <a class="heading-anchor" href="#explain-profile" aria-label="Link to Query Plan &amp; Column Stats">#</a></h2>
           <p>
-            When a query returns rows, three buttons appear in the bottom-right footer of the result panel:<br>
-            <strong><code>GRAPH</code></strong>, <strong><code>SUMMARIZE</code></strong>, and <strong><code>EXPLAIN</code></strong>.
+            When a query returns rows, the top toolbar of the result card gives you a <strong>Table / Stats / Chart</strong> view toggle on the left and <strong>EXPLAIN</strong>, <strong>Import results into another table</strong>, and <strong>Export to file</strong> on the right.
           </p>
           <div class="info-grid">
             <div class="info-card">
@@ -10,20 +9,16 @@
               <p>Opens the DuckDB execution plan dialog to inspect scans, filters, and joins, with a one-click <strong>Copy</strong> button.</p>
             </div>
             <div class="info-card">
-              <h4><code>SUMMARIZE</code> — Column Profile <span class="badge badge-pro">Pro</span></h4>
-              <p>Opens a <strong><code>SUMMARIZE</code> tab</strong> in the result area with per-column <strong>Type</strong>, <strong>Count</strong>, <strong>Null %</strong>, <strong>Distinct</strong>, <strong>min/max/avg/std</strong>, and quartiles.</p>
+              <h4><strong>Stats</strong> (<code>SUMMARIZE</code>) — Column Profile <span class="badge badge-pro">Pro</span></h4>
+              <p>Switches the current result pane to an embedded <code>SUMMARIZE</code> profile view with per-column <strong>Type</strong>, <strong>Count</strong>, <strong>Null %</strong>, <strong>Distinct</strong>, <strong>min/max/avg/std</strong>, and quartiles.</p>
             </div>
           </div>
           <ul>
             <li>
-              <strong>Tab workflow</strong>:<br>
-              Switch between result tabs and <code>SUMMARIZE</code> tabs without losing state, or close with <code>✕</code>.<br>
-              Multi-statement tabs are clearly labeled (e.g. <code>SUMMARIZE (Result 1)</code>), and re-running refreshes the existing tab.
+              <strong>Per-tab view state</strong>: Each result tab remembers whether it is displaying <strong>Table</strong>, <strong>Stats</strong>, or <strong>Chart</strong>, so you can compare queries and column profiles seamlessly without opening extra sub-tabs.
             </li>
             <li>
-              <strong>Row copy &amp; cancellation</strong>:<br>
-              Copy any column's stats row as TSV via its button or by selecting the row and pressing <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd>.<br>
-              Long profiles support <strong>Cancel</strong> and <strong>Retry</strong>.
+              <strong>Row copy &amp; cancellation</strong>: Copy any column's stats row as TSV via its button or by selecting the row and pressing <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd>. Long profiles support <strong>Cancel</strong> and <strong>Retry</strong>.
             </li>
           </ul>
           <div class="callout">

@@ -1,21 +1,23 @@
-<section class="doc-section" id="sql-history" data-keywords="sql history favorites saved queries naming deleted orphan tables">
+<section class="doc-section" id="sql-history" data-keywords="sql history queryhistory favorites saved queries naming drawer apply to query">
           <h2>SQL History &amp; Favorites <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#sql-history" aria-label="Link to SQL History &amp; Favorites">#</a></h2>
           <p>
-            Every executed query is saved locally in <strong>unlimited SQL history</strong> with deduplication, execution counts, and timestamps.<br>
-            Click <strong>SQL history</strong> next to Run (<kbd>Esc</kbd> closes):
+            Every executed query is saved locally in <strong>unlimited SQL history</strong> with deduplication, execution counts, and timestamps, automatically linked to referenced tables across local, attached <code>.duckdb</code>, and Quack databases. Browse history in two places:
           </p>
           <ul>
             <li>
-              <strong>Scope filters</strong>:<br>
-              View queries for the selected table, toggle <strong>Show other tables</strong>, or browse <strong>History for deleted tables</strong> (orphan history).
+              <strong><code>QueryHistory</code> view (top title bar)</strong>: Select any table in the left sidebar to inspect all recorded queries for that table in a full-page table, filter in real time by history name or SQL, edit names inline, or star favorites.
             </li>
             <li>
-              <strong>Named &amp; Favorite queries</strong>:<br>
-              Star queries to filter by <strong>Favorites only</strong>, and click <strong>Edit name</strong> to add a readable label (for example, <em>Monthly summary</em>).
+              <strong>SQL history overlay (<code>Query</code> view)</strong>: Click <strong>SQL history</strong> next to Run (<kbd>Esc</kbd> closes) to inspect queries for the selected table, filter by <strong>Favorites only</strong>, or toggle <strong>Show other tables</strong>.
             </li>
             <li>
-              <strong>One-click reuse</strong>:<br>
-              Click <strong>Apply to SQL</strong> to load into the editor or <strong>Copy</strong> to place it on your clipboard.
+              <strong>Full-SQL Preview Drawer</strong>: Click any SQL snippet to open a slide-over right drawer displaying the full SQL with one-click <strong>Copy</strong> (<kbd>Esc</kbd> closes).
+            </li>
+            <li>
+              <strong>Named, Favorite &amp; Protected queries</strong>: Star queries (<code>★</code>) and click the name field to add a readable label (for example, <em>Monthly summary</em>). Favorited queries cannot be deleted until unfavorited.
+            </li>
+            <li>
+              <strong>One-click reuse</strong>: Click <strong>Apply to Query</strong> to load the SQL into the editor or <strong>Copy</strong> to place it on your clipboard.
             </li>
           </ul>
         </section>

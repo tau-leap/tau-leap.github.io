@@ -45,7 +45,7 @@
     "headline": "ファイル形式・インポート",
     "description": "CSV・TSV・Parquet・JSON/NDJSON・オフライン Excel・.gz の取り込み、プレビュー・列型上書き・追記、大量マージ取り込みを解説します。",
     "inLanguage": "ja",
-    "dateModified": "2026-12-02",
+    "dateModified": "2026-12-04",
     "url": "https://tauleap.com/product/tausql/docs/ja/data-import/",
     "author": {
       "@type": "Organization",
@@ -126,8 +126,8 @@
       <div class="header-right">
         <a class="header-nav-link" href="../../../">製品ページ</a>
         <div class="lang-switch" role="navigation" aria-label="言語切替">
-          <a href="../../data-import/" hreflang="en" lang="en" data-lang-switch="en">EN</a>
-          <span class="is-current" aria-current="page">日本語</span>
+ <a href="../../data-import/" hreflang="en" lang="en" data-lang-switch="en">EN</a>
+ <span class="is-current" aria-current="page">日本語</span>
         </div>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="テーマを切り替え">
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -153,70 +153,70 @@
       </div>
 
       <nav>
-        <div class="nav-group">
-          <p class="nav-group-title">はじめに</p>
-          <ul class="nav-list">
-            <li><a class="nav-link" href="../">概要</a></li>
-            <li><a class="nav-link" href="../getting-started/">インストール・クイックスタート</a></li>
-          </ul>
-        </div>
+ <div class="nav-group">
+ <p class="nav-group-title">はじめに</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../">概要</a></li>
+ <li><a class="nav-link" href="../getting-started/">インストール・クイックスタート</a></li>
+ </ul>
+ </div>
 
-        <div class="nav-group">
-          <p class="nav-group-title">データインポート</p>
-          <ul class="nav-list">
-            <li><a class="nav-link is-active" href="./" aria-current="page">ファイル形式・インポート</a></li>
-            <li><a class="nav-link" href="../url-cli/">URL・CLI 取り込み</a></li>
-          </ul>
-        </div>
+ <div class="nav-group">
+ <p class="nav-group-title">データインポート</p>
+ <ul class="nav-list">
+ <li><a class="nav-link is-active" href="./" aria-current="page">ファイル形式・インポート</a></li>
+ <li><a class="nav-link" href="../url-cli/">URL・CLI 取り込み</a></li>
+ </ul>
+ </div>
 
-        <div class="nav-group">
-          <p class="nav-group-title">SQL・結果・書き出し</p>
-          <ul class="nav-list">
-            <li><a class="nav-link" href="../sql-analysis/">SQL エディタ・分析</a></li>
-            <li><a class="nav-link" href="../results-export/">結果閲覧・グラフ・書き出し</a></li>
-          </ul>
-        </div>
+ <div class="nav-group">
+ <p class="nav-group-title">SQL・結果・書き出し</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../sql-analysis/">SQL エディタ・分析</a></li>
+ <li><a class="nav-link" href="../results-export/">結果閲覧・グラフ・書き出し</a></li>
+ </ul>
+ </div>
 
-        <div class="nav-group">
-          <p class="nav-group-title">テーブル・外部接続</p>
-          <ul class="nav-list">
-            <li><a class="nav-link" href="../tables-duckdb/">テーブル管理・外部 .duckdb</a></li>
-            <li><a class="nav-link" href="../quack-cloud/">Quack・DuckDB UI・S3 / GCS</a></li>
-          </ul>
-        </div>
+ <div class="nav-group">
+ <p class="nav-group-title">テーブル・外部接続</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../tables-duckdb/">テーブル管理・外部 .duckdb</a></li>
+ <li><a class="nav-link" href="../quack-cloud/">Quack・DuckDB UI・S3 / GCS</a></li>
+ </ul>
+ </div>
 
-        <div class="nav-group">
-          <p class="nav-group-title">設計・料金・FAQ</p>
-          <ul class="nav-list">
-            <li><a class="nav-link" href="../architecture-privacy/">プライバシー・保存先・WAL</a></li>
-            <li><a class="nav-link" href="../plans-licensing/">Core と Pro・10日間試用</a></li>
-            <li><a class="nav-link" href="../shortcuts/">ショートカット一覧</a></li>
-            <li><a class="nav-link" href="../troubleshooting/">トラブルシューティング・FAQ</a></li>
-          </ul>
-        </div>
+ <div class="nav-group">
+ <p class="nav-group-title">設計・料金・FAQ</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../architecture-privacy/">プライバシー・保存先・WAL</a></li>
+ <li><a class="nav-link" href="../plans-licensing/">Core と Pro・10日間試用</a></li>
+ <li><a class="nav-link" href="../shortcuts/">ショートカット一覧</a></li>
+ <li><a class="nav-link" href="../troubleshooting/">トラブルシューティング・FAQ</a></li>
+ </ul>
+ </div>
       </nav>
     </aside>
 
     <main class="docs-main" id="docsMain">
       <article class="docs-article" id="docsArticle">
-        <div class="breadcrumb">
-          <a href="../../../../../">TauLeap</a>
-          <span aria-hidden="true">/</span>
-          <a href="../../../">TauSQL</a>
-          <span aria-hidden="true">/</span>
-          <a href="../">ドキュメント</a>
-          <span aria-hidden="true">/</span>
-          <span>ファイル形式・インポート</span>
-          <span class="version-pill">v0.9.6 · 更新 2026-12-02</span>
-        </div>
+ <div class="breadcrumb">
+ <a href="../../../../../">TauLeap</a>
+ <span aria-hidden="true">/</span>
+ <a href="../../../">TauSQL</a>
+ <span aria-hidden="true">/</span>
+ <a href="../">ドキュメント</a>
+ <span aria-hidden="true">/</span>
+ <span>ファイル形式・インポート</span>
+ <span class="version-pill">v0.9.9 · 更新 2026-12-04</span>
+ </div>
 
-        <h1 class="docs-hero-title">ファイル形式・インポート</h1>
-        <p class="docs-page-lead">CSV / TSV・Parquet・JSON・Excel の対応仕様、プレビューでの列型変更や追記、Pro の大量マージ取り込みを解説します。</p>
+ <h1 class="docs-hero-title">ファイル形式・インポート</h1>
+ <p class="docs-page-lead">CSV / TSV・Parquet・JSON・Excel の対応仕様、プレビューでの列型変更や追記、Pro の大量マージ取り込みを解説します。</p>
 
 <section class="doc-section" id="formats" data-keywords="csv tsv parquet pq json jsonl ndjson excel xlsx calamine shift_jis cp932 文字コード gz gzip finder dock ファイル関連付け インポート 対応形式">
           <h2>対応ファイル形式 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#formats" aria-label="対応ファイル形式へのリンク">#</a></h2>
           <p>
-            ドラッグ＆ドロップ、ファイル選択ダイアログ、Finder / Dock、CLI から取り込めます。<br>
+            ドラッグ＆ドロップ、ファイル選択ダイアログ、 Finder / Dock、CLI から取り込めます。<br>
             以下のローカル形式（gzip 圧縮を含む）に完全オフラインで対応しています。
           </p>
           <div class="table-wrap">
@@ -244,9 +244,9 @@
                 </tr>
                 <tr>
                   <td><strong>Excel</strong></td>
-                  <td>—</td>
-                  <td>ZIP 内蔵圧縮</td>
-                  <td>Rust（<code>calamine</code>）で完全オフライン読込。<br>DuckDB 拡張のダウンロードは不要です。<br><strong>先頭シート</strong>をプレビュー・ヘッダ切替・列型上書き付きで取り込みます。</td>
+                  <td><code>.xlsx</code>, <code>.xls</code></td>
+                  <td>ZIP 内蔵圧縮（<code>.xlsx</code>）/ OLE2（<code>.xls</code>）</td>
+                  <td>Rust（<code>calamine</code>）で完全オフライン読込。DuckDB 拡張のダウンロードは不要です。<strong>先頭シート</strong>をプレビュー・ヘッダ切替・列型上書き付きで取り込みます。<strong>Core（無料）</strong>で利用可能。</td>
                 </tr>
                 <tr>
                   <td><strong>Parquet</strong></td>
@@ -266,11 +266,11 @@
 
           <h3 id="shift-jis-auto">Shift_JIS（CP932）CSV / TSV の自動 UTF-8 変換 <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#shift-jis-auto" aria-label="Shift_JIS 自動 UTF-8 変換へのリンク">#</a></h3>
           <p>
-            業務システムや日本の Excel が出力した<strong>Shift_JIS（CP932）</strong> の CSV / TSV を、事前の文字コード変換なしで取り込めます。
+            業務システムや日本の Excel が出力した <strong>Shift_JIS（CP932）</strong> の CSV / TSV を、事前の文字コード変換なしで取り込めます。
           </p>
           <p>
             非圧縮の <code>.csv</code> / <code>.tsv</code> は、まず UTF-8（BOM 付き可）を検証します。<br>
-            UTF-8 でない場合は 64 KiB チャンク単位でShift_JIS 往復一致と制御文字を検査。<br>
+            UTF-8 でない場合は 64 KiB チャンク単位で Shift_JIS 往復一致と制御文字を検査。<br>
             安全な一時 UTF-8 ファイルへ自動変換して取り込みます（元ファイルは不変）。<br>
             GUI・Finder / Dock・CLI（<code>tausql import</code>）ですべて同じように動作します。
           </p>
@@ -278,7 +278,7 @@
           <h3 id="finder-dock-open">Finder / Dock ドロップ・OS ファイル関連付け <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#finder-dock-open" aria-label="Finder / Dock ドロップへのリンク">#</a></h3>
           <p>
             <code>.csv</code>・<code>.tsv</code>・<code>.parquet</code>・<code>.pq</code>・<code>.json</code>・<code>.jsonl</code>・<code>.ndjson</code>・Excel・<code>.duckdb</code>・<code>.sql</code> の OS ファイル関連付けに対応しています。<br>
-            ダブルクリック、「このアプリケーションで開く」、Dock へのドロップ、<code>open -a TauSQL &lt;file&gt;</code> で種別ごとに自動振り分けされます（起動中は既存ウィンドウを再利用）：
+            ダブルクリック、「このアプリケーションで開く」、 Dock へのドロップ、<code>open -a TauSQL &lt;file&gt;</code> で種別ごとに自動振り分けされます（起動中は既存ウィンドウを再利用）：
           </p>
           <ul>
             <li>
@@ -331,14 +331,14 @@
           <div class="callout">
             <div class="callout-title">型変換に関する注意</div>
             <p>
-              指定した型へ変換できない値が含まれる場合、インポートはエラーで失敗します。<br>
+              指定した型へ変換できない値が含まれる場合、インポートは安全に失敗します。<br>
               Parquet は本来のスキーマ型をそのまま使います。
             </p>
           </div>
 
           <h3 id="append-new-columns">既存テーブルへの追記と新規カラム追加 <a class="heading-anchor" href="#append-new-columns" aria-label="既存テーブルへの追記と新規カラム追加へのリンク">#</a></h3>
           <p>
-            モードを <strong>既存テーブルに追記</strong> に切り替えるか、テーブル管理の <strong>ファイル追加</strong> を使うと、既存テーブルへ追記できます。
+            インポートプレビューダイアログでモードを <strong>既存テーブルに追記</strong> に切り替えるか、CLI の <code>tausql import --append</code> を使うと、既存テーブルへ追記できます。
           </p>
           <p>
             既存テーブルにない列が含まれる場合、<strong>新規カラムの追加確認</strong>ダイアログを表示。<br>
@@ -351,7 +351,7 @@
           <h2>大量ファイル＆マージ取り込み <span class="badge badge-pro">Pro</span> <a class="heading-anchor" href="#bulk-merge" aria-label="大量ファイル＆マージ取り込みへのリンク">#</a></h2>
           <p>
             <strong>Core（無料）</strong>でも 11 件以上をプレビュー可能。<br>
-            確定時に選択しているファイルが<strong>10 ファイル以下</strong> なら無料で取り込めます。
+            確定時に選択しているファイルが <strong>10 ファイル以下</strong> なら無料で取り込めます。
           </p>
           <ul>
             <li>
@@ -360,23 +360,23 @@
             </li>
             <li>
               <strong>マージしてからインポート</strong>（<code>pro.merge_import</code>）:<br>
-              11 件以上がすべて同一形式の非圧縮 CSV（または非圧縮 TSV）で、ヘッダ有無が揃っている場合に選択可能。<br>
-              元ファイルを変えず内部で結合して1 回で取り込むため高速化します。<br>
+              11 件以上がすべて同一形式の非圧縮 CSV （または非圧縮 TSV）で、ヘッダ有無が揃っている場合に選択可能。<br>
+              元ファイルを変えず内部で結合して 1 回で取り込むため高速化します。<br>
               ヘッダあり時は 2 件目以降のヘッダ行を自動で除去します。
             </li>
           </ul>
         </section>
 
-        <nav class="docs-pager" aria-label="ページ移動">
-          <a class="pager-link is-prev" href="../getting-started/">
-            <span class="pager-dir">← 前のページ</span>
-            <span class="pager-title">インストール・クイックスタート</span>
-          </a>
-          <a class="pager-link is-next" href="../url-cli/">
-            <span class="pager-dir">次のページ →</span>
-            <span class="pager-title">URL・CLI 取り込み</span>
-          </a>
-        </nav>
+ <nav class="docs-pager" aria-label="ページ移動">
+ <a class="pager-link is-prev" href="../getting-started/">
+ <span class="pager-dir">← 前のページ</span>
+ <span class="pager-title">インストール・クイックスタート</span>
+ </a>
+ <a class="pager-link is-next" href="../url-cli/">
+ <span class="pager-dir">次のページ →</span>
+ <span class="pager-title">URL・CLI 取り込み</span>
+ </a>
+ </nav>
 
         <footer class="docs-footer">
           <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
@@ -407,7 +407,7 @@
     <div class="search-dialog">
       <div class="search-input-row">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: DuckDB UI, Excel, Quack, GRAPH, ショートカット）…" autocomplete="off" spellcheck="false">
+        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: DuckDB UI, Structure, 統計, Quack, ショートカット）…" autocomplete="off" spellcheck="false">
         <kbd>Esc</kbd>
       </div>
       <ul class="search-results" id="searchResults" role="listbox"></ul>

@@ -26,7 +26,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS",
   "processorRequirements": "Apple Silicon",
-  "softwareVersion": "0.9.7",
+  "softwareVersion": "0.9.9",
   "inLanguage": "ja",
   "url": "https://tauleap.com/product/tausql/",
   "downloadUrl": "https://github.com/tau-leap/tausql/releases/latest",
@@ -132,7 +132,7 @@ TauSQL は私たちの製品なので、その前提で読んでください。<
 TauSQL の現行配布版は macOS（Apple Silicon）のみです。<br>
 <a href="https://duckdb.org/docs/stable/clients/cli/overview" rel="noopener">DuckDB CLI</a>、<a href="https://duckdb.org/docs/stable/core_extensions/ui" rel="noopener">DuckDB UI</a>、<a href="https://www.tadviewer.com/" rel="noopener">Tad</a>、<a href="https://tableplus.com/" rel="noopener">TablePlus</a> はいずれも Windows・Linux・Intel Mac で動きます。</li>
 <li><strong>有料枠のない完全無料のオープンソースがいい人。</strong><br>
-TauSQL はソース非公開で、11ファイル以上のマージ取り込み、Parquet/JSON 書き出し、<code>SUMMARIZE</code> 列プロファイル、S3/GCS 直接クエリ、複数接続などは Pro 機能です。<br>
+TauSQL はソース非公開で、11ファイル以上のマージ取り込み、Parquet/JSON 書き出し、<code>統計</code>（<code>SUMMARIZE</code>）列プロファイル、S3/GCS 直接クエリ、複数接続などは Pro 機能です。<br>
 <strong>DuckDB CLI</strong> と <strong>Tad</strong> は MIT ライセンスで完全無料、<strong>DuckDB UI</strong> も無料で使えます。</li>
 <li><strong>ターミナルからスクリプトや自動化でファイルをそのまま集計したい人。</strong><br>
 <strong>DuckDB CLI</strong> はインポート作業なしで CSV・Parquet・JSON・S3 などを直接 SQL で叩け、シェルスクリプトや CI にもそのまま組み込めます。</li>
@@ -166,7 +166,7 @@ TauSQL は DuckDB 専用です。</li>
 <tr class="note"><td colspan="6">DuckDB CLI / UI は元ファイルをそのまま SQL で読めます。TauSQL は取り込みと履歴・テーブル管理を GUI にまとめた設計。Tad はノーコードのピボット中心、TablePlus は既存 DB への接続管理が中心です。</td></tr>
 <tr><th scope="row">4. 価格・ライセンス</th><td class="ts">ソース非公開。10日間全機能試用でき、その後も <strong>Core は永続無料</strong>。Pro は月額 $2.99・年額 $24.99・買い切り $49.99（2台まで）</td><td><strong>無料・オープンソース</strong>（MIT ライセンス、DuckDB Foundation）</td><td><strong>無料</strong>。C++ の <code>ui</code> 拡張は MIT。GitHub README によるとブラウザ側フロントエンドの大半は未公開</td><td><strong>無料・オープンソース</strong>（MIT ライセンス）</td><td>商用プロプライエタリ。<strong>無料版あり</strong>（期限なし、同時に2タブ・2ウィンドウ・2フィルタまで。Windows 無料版はフィルタ不可）。買い切り：Basic $99（1台）、Standard $129（通常 $198・2台）、Team $79/席（3席〜）。1年更新込み</td></tr>
 <tr class="note"><td colspan="6">DuckDB CLI・DuckDB UI・Tad は無料です。TablePlus は制限付きの無料版と iOS 込みの買い切りライセンス。TauSQL は Core が永続無料で、Pro も低価格帯から選べます。</td></tr>
-<tr><th scope="row">5. 特徴・公開状況</th><td class="ts">単独デスクトップアプリ（Tauri 2＋DuckDB 2.0 同梱）。デスクトップ UI は完全オフライン動作、アカウント・テレメトリなし。ローカル Quack サーバーや任意の内蔵 DuckDB UI 切り替えにも対応。v0.9.7（2026-12-01）</td><td>依存なしの単一バイナリ（Homebrew・<code>pip</code>・<code>uvx</code>・Docker でも導入可）。完全オフライン。v2.0.1 LTS（2026-11-20）</td><td>公式のコア拡張。クエリ実行はローカル完結だが、標準では画面アセットを <code>ui.duckdb.org</code> から取得（完全オフラインには <code>ui_remote_url</code> の変更が必要）。DuckDB 終了で UI も停止</td><td>Electron＋React＋SlickGrid。<code>tad file.csv</code> のように起動可。最新リリース v0.14.0（2024-06-21）。作者サイトでは趣味の継続開発プロジェクトと明記</td><td>チーム利用の実績が長いネイティブアプリ。パスワードは Keychain 保存、データ同期なし。対応 DB と更新頻度が非常に高い</td></tr>
+<tr><th scope="row">5. 特徴・公開状況</th><td class="ts">単独デスクトップアプリ（Tauri 2＋DuckDB 2.0 同梱）。デスクトップ UI は完全オフライン動作、アカウント・テレメトリなし。ローカル Quack サーバーや任意の内蔵 DuckDB UI 切り替えにも対応。v0.9.9（2026-12-04）</td><td>依存なしの単一バイナリ（Homebrew・<code>pip</code>・<code>uvx</code>・Docker でも導入可）。完全オフライン。v2.0.1 LTS（2026-11-20）</td><td>公式のコア拡張。クエリ実行はローカル完結だが、標準では画面アセットを <code>ui.duckdb.org</code> から取得（完全オフラインには <code>ui_remote_url</code> の変更が必要）。DuckDB 終了で UI も停止</td><td>Electron＋React＋SlickGrid。<code>tad file.csv</code> のように起動可。最新リリース v0.14.0（2024-06-21）。作者サイトでは趣味の継続開発プロジェクトと明記</td><td>チーム利用の実績が長いネイティブアプリ。パスワードは Keychain 保存、データ同期なし。対応 DB と更新頻度が非常に高い</td></tr>
 <tr class="note"><td colspan="6">TauSQL は 1.0 前の新しいアプリです。実績が長いのは DuckDB CLI と TablePlus。Tad のバイナリ更新は緩やかです。</td></tr>
 </tbody></table></div>
 
@@ -191,7 +191,7 @@ PostgreSQL・MySQL・SQLite・Redis・BigQuery・DuckDB を1つの成熟した�
 <li><strong>Apple Silicon の Mac</strong> で、ターミナル起動や別途の DuckDB インストールなしに、<strong>DuckDB 2.0 同梱の単独 GUI アプリ</strong>としてすぐ使いたいとき（必要に応じて Python・CLI・AI エージェント向けのローカル Quack サーバーや内蔵 DuckDB UI も利用できます）。</li>
 <li><strong>手元の CSV・TSV・Parquet・JSON・Excel をマウスで取り込み</strong>（プレビューや追記、複数ファイル対応）、ローカルの永続テーブルとして管理しながら、無制限の SQL 履歴で繰り返し分析したいとき。</li>
 <li>アカウント・ログイン・テレメトリだけでなく、外部からの画面アセット取得も含めて<strong>デスクトップ UI を完全にオフラインで完結</strong>させたいとき（任意の内蔵 DuckDB UI トグルのみ、起動時に <code>ui.duckdb.org</code> を参照します）。</li>
-<li>10日間の全機能試用のあとも<strong>Core を永続無料</strong>で使い続け、11ファイル以上のマージ取り込み・Parquet/JSON 書き出し・<code>SUMMARIZE</code> プロファイル・結果のテーブル保存・S3/GCS 接続・複数の外部 DuckDB / Quack 接続が必要になったときだけ Pro（月額 $2.99・年額 $24.99・買い切り $49.99、2台まで）を選びたいとき。</li>
+<li>10日間の全機能試用のあとも<strong>Core を永続無料</strong>で使い続け、11ファイル以上のマージ取り込み・Parquet/JSON 書き出し・<code>統計</code>（<code>SUMMARIZE</code>）プロファイル・結果の別テーブルへのインポート・S3/GCS 接続・複数の外部 DuckDB / Quack 接続が必要になったときだけ Pro（月額 $2.99・年額 $24.99・買い切り $49.99、2台まで）を選びたいとき。</li>
 </ul>
 <p><a class="cta" href="../../">TauSQL を10日間無料で試す</a> <span class="muted">macOS（Apple Silicon）・試用後も Core は永続無料 · <a href="../../docs/ja/">ドキュメントを見る</a></span></p>
 

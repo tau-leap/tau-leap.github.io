@@ -6,8 +6,7 @@
           </p>
           <ul>
             <li>
-              CSV / TSV / Parquet / JSON / NDJSON / Excelと、<code>.gz</code> 圧縮（<code>.csv.gz</code>・<code>.tsv.gz</code>・<code>.json.gz</code> 等）に対応。<br>
-              URL に拡張子がない場合は、形式（CSV / TSV / Parquet / JSON）を明示指定できます。
+              CSV / TSV / Parquet / JSON / NDJSON / Excel と <code>.gz</code> 圧縮（<code>.csv.gz</code>・<code>.tsv.gz</code>・<code>.json.gz</code> 等）に対応。形式選択は縦並びのラジオボタンで既定が <strong>自動判定</strong> となっており、拡張子がない URL でも明示的に形式（HTTP(S) URL では CSV / TSV / Parquet / JSON / Excel）を指定できます。
             </li>
             <li>
               Rust 側でチャンクストリーミングにより安全な一時ファイルへ取得します（パストラバーサル防止・複合拡張子を保持）。<br>

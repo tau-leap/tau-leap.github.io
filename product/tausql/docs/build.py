@@ -13,10 +13,12 @@ Zero external dependencies (Python 3 stdlib only).
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import pathlib
 import re
+from functools import cache
 from html.parser import HTMLParser
 from typing import Any
 
@@ -413,6 +415,13 @@ def find_h3_ids(section_html: str) -> list[str]:
     return re.findall(r'<h3\s+[^>]*id="([^"]+)"', section_html)
 
 
+@cache
+def asset_version(filename: str) -> str:
+    """Return a short content hash for cache-busting static doc assets."""
+    data = (ASSETS_DIR / filename).read_bytes()
+    return hashlib.sha256(data).hexdigest()[:10]
+
+
 def build_anchor_map(lang: str) -> dict[str, str]:
     """Map every section[id] and h3[id] to its owning page slug."""
     anchor_map: dict[str, str] = {}
@@ -719,7 +728,9 @@ def render_page(lang: str, page_index: int, anchor_map: dict[str, str]) -> str:
     )
 
     sidebar_html = render_sidebar(lang, slug)
-    search_index_js = f"{assets_prefix}docs-search-{lang}.js"
+    css_href = f"{assets_prefix}docs.css?v={asset_version('docs.css')}"
+    search_index_js = f"{assets_prefix}docs-search-{lang}.js?v={asset_version(f'docs-search-{lang}.js')}"
+    docs_js = f"{assets_prefix}docs.js?v={asset_version('docs.js')}"
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" data-theme="light" data-doc-page="{slug}" data-docs-root="{docs_root_attr}">
@@ -760,7 +771,7 @@ def render_page(lang: str, page_index: int, anchor_map: dict[str, str]) -> str:
       }} catch (e) {{}}
     }})();
   </script>
-  <link rel="stylesheet" href="{assets_prefix}docs.css">
+  <link rel="stylesheet" href="{css_href}">
   <script type="application/ld+json">
 {indent_block(tech_article_ld, 2)}
   </script>
@@ -874,7 +885,7 @@ def render_page(lang: str, page_index: int, anchor_map: dict[str, str]) -> str:
   </div>
 
   <script src="{search_index_js}" defer></script>
-  <script src="{assets_prefix}docs.js" defer></script>
+  <script src="{docs_js}" defer></script>
 </body>
 </html>
 """
@@ -904,6 +915,7 @@ def build_all() -> None:
             f"window.TAUSQL_DOCS_SEARCH = {json.dumps(search_entries, ensure_ascii=False)};\n"
         )
         (ASSETS_DIR / f"docs-search-{lang}.js").write_text(search_js, encoding="utf-8")
+        asset_version.cache_clear()
 
         base_dir = DOCS_DIR / "ja" if lang == "ja" else DOCS_DIR
         for i, page in enumerate(PAGES):

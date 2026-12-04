@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-doc-page="tutorial" data-docs-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taxi Data Analysis Tutorial — TauSQL Documentation</title>
+  <meta name="description" content="End-to-end TauSQL tutorial with downloadable NYC Yellow Taxi sample data (CSV, TSV, Parquet, JSON, Excel): import files, run &amp; re-run queries from QueryHistory, export results, copy remote Quack tables to local DuckDB, chart in DuckDB UI, and connect from Python, DuckDB CLI, Claude Code, and Codex.">
+  <link rel="canonical" href="https://tauleap.com/product/tausql/docs/tutorial/">
+  <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/tutorial/">
+  <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/tutorial/">
+  <link rel="alternate" hreflang="x-default" href="https://tauleap.com/product/tausql/docs/tutorial/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:url" content="https://tauleap.com/product/tausql/docs/tutorial/">
+  <meta property="og:title" content="Taxi Data Analysis Tutorial — TauSQL Documentation">
+  <meta property="og:description" content="End-to-end TauSQL tutorial with downloadable NYC Yellow Taxi sample data (CSV, TSV, Parquet, JSON, Excel): import files, run &amp; re-run queries from QueryHistory, export results, copy remote Quack tables to local DuckDB, chart in DuckDB UI, and connect from Python, DuckDB CLI, Claude Code, and Codex.">
+  <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Taxi Data Analysis Tutorial — TauSQL Documentation">
+  <meta name="twitter:description" content="End-to-end TauSQL tutorial with downloadable NYC Yellow Taxi sample data (CSV, TSV, Parquet, JSON, Excel): import files, run &amp; re-run queries from QueryHistory, export results, copy remote Quack tables to local DuckDB, chart in DuckDB UI, and connect from Python, DuckDB CLI, Claude Code, and Codex.">
+  <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tausql-docs-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/docs.css?v=1f8ae03458">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Taxi Data Analysis Tutorial",
+    "description": "End-to-end TauSQL tutorial with downloadable NYC Yellow Taxi sample data (CSV, TSV, Parquet, JSON, Excel): import files, run & re-run queries from QueryHistory, export results, copy remote Quack tables to local DuckDB, chart in DuckDB UI, and connect from Python, DuckDB CLI, Claude Code, and Codex.",
+    "inLanguage": "en",
+    "dateModified": "2026-12-04",
+    "url": "https://tauleap.com/product/tausql/docs/tutorial/",
+    "author": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "TauSQL",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows",
+      "url": "https://tauleap.com/product/tausql/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TauLeap",
+        "item": "https://tauleap.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TauSQL",
+        "item": "https://tauleap.com/product/tausql/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Documentation",
+        "item": "https://tauleap.com/product/tausql/docs/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Data Analysis Tutorial",
+        "item": "https://tauleap.com/product/tausql/docs/tutorial/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#docsMain">Skip to content</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="docsSidebar" aria-label="Open navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="24" height="24" alt="">
+          <span>TauSQL</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+      </div>
+
+      <div class="header-search-wrap">
+        <button type="button" class="search-trigger" id="searchTrigger" aria-label="Search documentation">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">Search documentation…</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <a class="header-nav-link" href="../../">Product</a>
+        <div class="lang-switch" role="navigation" aria-label="Language switcher">
+ <span class="is-current" aria-current="page">EN</span>
+ <a href="../ja/tutorial/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語</a>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="header-cta" href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation navigation">
+      <div class="sidebar-mobile-head">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../assets/icon.png" width="22" height="22" alt="">
+          <span>TauSQL Docs</span>
+        </a>
+        <button type="button" class="icon-btn" id="sidebarClose" aria-label="Close navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav>
+ <div class="nav-group">
+ <p class="nav-group-title">Getting Started</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../">Overview</a></li>
+ <li><a class="nav-link" href="../getting-started/">Install &amp; Quick Start</a></li>
+ <li><a class="nav-link is-active" href="./" aria-current="page">Data Analysis Tutorial</a></li>
+ </ul>
+ </div>
+
+ <div class="nav-group">
+ <p class="nav-group-title">Data Import</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../data-import/">File Import &amp; Formats</a></li>
+ <li><a class="nav-link" href="../url-cli/">URL &amp; CLI Import</a></li>
+ </ul>
+ </div>
+
+ <div class="nav-group">
+ <p class="nav-group-title">SQL &amp; Results</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../sql-analysis/">SQL Editor &amp; Analysis</a></li>
+ <li><a class="nav-link" href="../results-export/">Results, Charts &amp; Export</a></li>
+ </ul>
+ </div>
+
+ <div class="nav-group">
+ <p class="nav-group-title">Data Sources</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../tables-duckdb/">Tables &amp; .duckdb Files</a></li>
+ <li><a class="nav-link" href="../quack-cloud/">Quack, DuckDB UI &amp; Cloud</a></li>
+ </ul>
+ </div>
+
+ <div class="nav-group">
+ <p class="nav-group-title">Architecture &amp; Plans</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../architecture-privacy/">Privacy, Storage &amp; WAL</a></li>
+ <li><a class="nav-link" href="../plans-licensing/">Core vs Pro &amp; Trial</a></li>
+ <li><a class="nav-link" href="../shortcuts/">Keyboard Shortcuts</a></li>
+ <li><a class="nav-link" href="../troubleshooting/">Troubleshooting &amp; FAQ</a></li>
+ </ul>
+ </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="docsMain">
+      <article class="docs-article" id="docsArticle">
+ <div class="breadcrumb">
+ <a href="../../../../">TauLeap</a>
+ <span aria-hidden="true">/</span>
+ <a href="../../">TauSQL</a>
+ <span aria-hidden="true">/</span>
+ <a href="../">Documentation</a>
+ <span aria-hidden="true">/</span>
+ <span>Data Analysis Tutorial</span>
+ <span class="version-pill">v1.0.5 · Updated 2026-12-04</span>
+ </div>
+
+ <h1 class="docs-hero-title">Taxi Data Analysis Tutorial</h1>
+ <p class="docs-page-lead">Walk through a complete local-first analytics workflow using a lightweight 100-row NYC Yellow Taxi dataset across all five supported formats—from import and QueryHistory reuse to exports, remote Quack ingestion, DuckDB UI charts, Python/CLI scripts, and AI agents.</p>
+
+<section class="doc-section" id="tutorial-step1-import" data-keywords="tutorial sample data taxi csv tsv parquet json xlsx excel import drop file view structure view">
+          <h2>Step 1: Download Sample Data &amp; Import into TauSQL <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step1-import" aria-label="Link to Step 1: Download Sample Data &amp; Import into TauSQL">#</a></h2>
+          <p>
+            Start by downloading a lightweight 100-row <code>taxi_trips</code> sample dataset derived from the official <strong>NYC Yellow Taxi Trip Records</strong> (2025-01-15, 20 columns). Every file below contains the exact same 100 rows so you can try whichever format matches your workflow—all supported offline in <strong>Core (Free)</strong>.
+          </p>
+
+          <h3 id="tutorial-sample-files">Sample Files (All 5 Supported Formats) <a class="heading-anchor" href="#tutorial-sample-files" aria-label="Link to Sample Files">#</a></h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Format</th>
+                  <th>Sample File (Download)</th>
+                  <th>Size</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CSV</strong></td>
+                  <td><a href="samples/taxi_trips_sample.csv" download="taxi_trips_sample.csv">taxi_trips_sample.csv</a></td>
+                  <td>10.7 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>TSV</strong></td>
+                  <td><a href="samples/taxi_trips_sample.tsv" download="taxi_trips_sample.tsv">taxi_trips_sample.tsv</a></td>
+                  <td>10.7 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>Parquet</strong></td>
+                  <td><a href="samples/taxi_trips_sample.parquet" download="taxi_trips_sample.parquet">taxi_trips_sample.parquet</a></td>
+                  <td>7.2 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>JSON</strong></td>
+                  <td><a href="samples/taxi_trips_sample.json" download="taxi_trips_sample.json">taxi_trips_sample.json</a></td>
+                  <td>43.4 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>Excel</strong></td>
+                  <td><a href="samples/taxi_trips_sample.xlsx" download="taxi_trips_sample.xlsx">taxi_trips_sample.xlsx</a></td>
+                  <td>13.7 KB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">Want to benchmark with millions of rows?</div>
+            <p>
+              These 100-row files keep downloads instant while preserving the real 20-column NYC TLC schema (<code>VendorID</code>, <code>tpep_pickup_datetime</code>, <code>trip_distance</code>, <code>tip_amount</code>, <code>total_amount</code>, <code>cbd_congestion_fee</code>, and more). When you are ready to test full-scale datasets, download multi-million-row monthly Parquet files from the official <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" target="_blank" rel="noopener noreferrer">NYC TLC Trip Record Data</a> page (for example <code>yellow_tripdata_2025-01.parquet</code>, ~60 MB) and import them the exact same way—or load them via <a href="../url-cli/#url-import">Import from URL</a> or <a href="../url-cli/#cli-import"><code>tausql import</code></a>.
+            </p>
+          </div>
+
+          <h3 id="tutorial-import-steps">Import &amp; Inspect in File / Structure Views <a class="heading-anchor" href="#tutorial-import-steps" aria-label="Link to Import &amp; Inspect in File / Structure Views">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>Drop a sample file into TauSQL</h4>
+              <p>
+                Download any one of the sample files above (for example <code>taxi_trips_sample.parquet</code> or <code>taxi_trips_sample.csv</code>) and drag it onto the drop zone at the bottom of the left sidebar. You can also click the drop zone to browse, drop onto the Dock icon (macOS), double-click in Explorer/Finder, or run <code>tausql import ~/Downloads/taxi_trips_sample.parquet --table taxi_trips</code>.
+              </p>
+            </li>
+            <li>
+              <h4>Confirm preview and name the table <code>taxi_trips</code></h4>
+              <p>
+                In the <strong>Import Preview</strong> dialog, verify that the header row and all 20 columns are detected cleanly (<code>tpep_pickup_datetime</code> as <code>TIMESTAMP</code>, <code>trip_distance</code> and <code>total_amount</code> as <code>DOUBLE</code>). Set the table name to <code>taxi_trips</code>, select <strong>Create new table</strong>, and click <strong>Import</strong>. Using <code>taxi_trips</code> lets you copy and run every SQL snippet in Steps 2–7 as-is.
+              </p>
+            </li>
+            <li>
+              <h4>Verify import logs and schema in <code>File</code> and <code>Structure</code></h4>
+              <p>
+                Use the top title-bar switcher (<strong>Query / Structure / File / QueryHistory</strong>) to inspect what you just loaded. Click <strong>File</strong> to confirm the source filename, format, operation, file size, row count (100 rows), and timestamp. Click <strong>Structure</strong> to view the full <code>DESCRIBE</code> schema (<code>column_name</code>, <code>column_type</code>, <code>null</code>, <code>key</code>, <code>default</code>, <code>extra</code>), then switch back to <strong>Query</strong>.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+<section class="doc-section" id="tutorial-step2-query-history" data-keywords="tutorial query run sql table stats summarize chart bar line queryhistory favorites apply to query rerun">
+          <h2>Step 2: Run SQL Queries &amp; Re-run from QueryHistory <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step2-query-history" aria-label="Link to Step 2: Run SQL Queries &amp; Re-run from QueryHistory">#</a></h2>
+          <p>
+            In <strong>Query</strong> view, clicking <code>taxi_trips</code> in the left sidebar previews the table with <code>SELECT * FROM "taxi_trips" LIMIT 100;</code>. Next, run two analytical queries to inspect hourly demand and tipping behavior, explore results with <strong>Table / Stats / Chart</strong>, and reuse them from <strong>QueryHistory</strong>.
+          </p>
+
+          <h3 id="tutorial-run-sql">Run Analytical Queries &amp; Check Table / Stats / Chart <a class="heading-anchor" href="#tutorial-run-sql" aria-label="Link to Run Analytical Queries &amp; Check Table / Stats / Chart">#</a></h3>
+          <p>
+            Paste the hourly revenue query below into the SQL editor and press <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> (or click <strong>Run</strong>). If you paste multiple statements separated by <code>;</code>, TauSQL runs each statement and opens a separate result tab per query.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — hourly trip volume, distance, duration &amp; revenue</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- 1. Hourly demand, average trip duration (min), and total revenue</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(trip_distance), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_miles,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(<span class="tok-fn">epoch</span>(tpep_dropoff_datetime - tpep_pickup_datetime) / <span class="tok-num">60.0</span>), <span class="tok-num">1</span>) <span class="tok-kw">AS</span> avg_minutes,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+          <p>
+            Run a second query comparing credit card (<code>payment_type = 1</code>) and cash (<code>payment_type = 2</code>) trips so both queries are saved in your local history:
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — payment method &amp; tip rate comparison</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- 2. Compare trips, tips, and fares by payment method</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-kw">CASE</span> payment_type
+    <span class="tok-kw">WHEN</span> <span class="tok-num">1</span> <span class="tok-kw">THEN</span> <span class="tok-str">'Credit card'</span>
+    <span class="tok-kw">WHEN</span> <span class="tok-num">2</span> <span class="tok-kw">THEN</span> <span class="tok-str">'Cash'</span>
+    <span class="tok-kw">ELSE</span> <span class="tok-str">'Other'</span>
+  <span class="tok-kw">END</span> <span class="tok-kw">AS</span> payment_method,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(tip_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_tip,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(<span class="tok-kw">CASE WHEN</span> fare_amount &gt; <span class="tok-num">0</span> <span class="tok-kw">THEN</span> tip_amount / fare_amount * <span class="tok-num">100</span> <span class="tok-kw">ELSE</span> <span class="tok-num">0</span> <span class="tok-kw">END</span>), <span class="tok-num">1</span>) <span class="tok-kw">AS</span> avg_tip_pct,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_total
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> trips <span class="tok-kw">DESC</span>;</code></pre>
+          </div>
+          <p>
+            In the top-left of the result toolbar, switch between the three built-in result views:
+          </p>
+          <ul>
+            <li><strong>Table</strong>: Browse the virtualized result grid, click column headers to sort (<kbd>Shift</kbd>+Click for multi-column sort), or filter columns with DuckDB-backed <code>WHERE</code> conditions.</li>
+            <li><strong>Stats</strong>: Runs DuckDB <code>SUMMARIZE</code> to show each column's type, null percentage, approximate distinct count, min, max, average, standard deviation, and quartiles (<code>q25</code> / <code>q50</code> / <code>q75</code>).</li>
+            <li><strong>Chart</strong>: Visualize aggregated results immediately using native SVG <strong>Bar chart</strong> or <strong>Line chart</strong>. For the hourly query, pick <code>pickup_hour</code> on the X-axis and <code>total_revenue</code> on the Y-axis.</li>
+          </ul>
+
+          <h3 id="tutorial-rerun-history">Filter, Favorite &amp; Re-run from <code>QueryHistory</code> <a class="heading-anchor" href="#tutorial-rerun-history" aria-label="Link to Filter, Favorite &amp; Re-run from QueryHistory">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>Open <code>QueryHistory</code> in the top title bar</h4>
+              <p>
+                Switch the top title bar from <strong>Query</strong> to <strong>QueryHistory</strong> while <code>taxi_trips</code> is selected in the left sidebar. TauSQL automatically links every executed query to the tables it references and lists all recorded runs with execution counts and timestamps. (You can also open the quick <strong>SQL history</strong> overlay directly inside <strong>Query</strong> view.)
+              </p>
+            </li>
+            <li>
+              <h4>Filter, name, and star a query</h4>
+              <p>
+                Type <code>pickup_hour</code> into the filter box to narrow down the list in real time. Click the name field on the hourly query row to give it a clear label such as <em>Hourly Taxi Revenue</em>, then click the star icon (<code>★</code>) to favorite it (favorited queries are protected against accidental deletion).
+              </p>
+            </li>
+            <li>
+              <h4>Preview and re-run with <code>Apply to Query</code></h4>
+              <p>
+                Click the SQL snippet to open the slide-over preview drawer on the right and review the full statement. Click <strong>Apply to Query</strong> to load the SQL back into the editor, switch to <strong>Query</strong>, and press <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> to re-run it immediately.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+<section class="doc-section" id="tutorial-step3-export" data-keywords="tutorial export file csv tsv excel xlsx parquet json ndjson import results into another table materialize">
+          <h2>Step 3: Export Results to Files &amp; Tables <a class="heading-anchor" href="#tutorial-step3-export" aria-label="Link to Step 3: Export Results to Files &amp; Tables">#</a></h2>
+          <p>
+            Once you have your hourly summary or payment breakdown in the result grid, export it for sharing, spreadsheets, or downstream pipelines—or save it back into DuckDB as a reusable table.
+          </p>
+
+          <h3 id="tutorial-export-file">Export to CSV, TSV, Excel, Parquet, or JSON <a class="heading-anchor" href="#tutorial-export-file" aria-label="Link to Export to CSV, TSV, Excel, Parquet, or JSON">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>Click <code>Export to file</code> in the result toolbar</h4>
+              <p>
+                Select <strong>All rows</strong> (re-runs the query without display limits) or <strong>Selected rows</strong> (exports only rows highlighted in the grid). TauSQL remembers your last destination folder and format options and runs the export in the background.
+              </p>
+            </li>
+            <li>
+              <h4>Choose your output format</h4>
+              <p>
+                Pick <strong>CSV / TSV</strong> <span class="badge badge-core">Core</span> (UTF-8, UTF-8 with BOM, or Shift_JIS, custom delimiter and LF/CRLF line endings) or <strong>Excel (<code>.xlsx</code>)</strong> <span class="badge badge-core">Core</span> (written offline with bold headers and native date/time formatting). With <span class="badge badge-pro">Pro</span>, you can also export directly to <strong>Parquet (<code>.parquet</code>)</strong> or <strong>JSON / NDJSON</strong> (<code>.json</code>, <code>.ndjson</code>, <code>.jsonl</code>).
+              </p>
+            </li>
+          </ol>
+          <p>
+            Need a quick snippet in Slack or a pull request? Highlight rows in the grid and press <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> for TSV or <kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd> for a GitHub-flavored Markdown table. See <a href="../results-export/#export-file">Export to File</a> for full format specifications.
+          </p>
+
+          <h3 id="tutorial-save-table">Save Query Results as a New DuckDB Table <a class="heading-anchor" href="#tutorial-save-table" aria-label="Link to Save Query Results as a New DuckDB Table">#</a></h3>
+          <p>
+            To keep your aggregated table in <code>main.duckdb</code> for fast repeated queries or downstream tools:
+          </p>
+          <ul>
+            <li>
+              <strong>UI workflow (<span class="badge badge-pro">Pro</span>)</strong>: Click <strong>Import results into another table</strong> in the result toolbar, choose <strong>Create new table</strong> (for example <code>taxi_hourly_summary</code>) or <strong>Append to existing table</strong>, and confirm. See <a href="../results-export/#export-table">Import Results into Another Table</a>.
+            </li>
+            <li>
+              <strong>SQL workflow (<span class="badge badge-core">Core</span>)</strong>: Materialize the result directly in the SQL editor using <code>CREATE OR REPLACE TABLE</code>:
+            </li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — persist aggregated results as a local table</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-kw">CREATE OR REPLACE TABLE</span> taxi_hourly_summary <span class="tok-kw">AS</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(trip_distance), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_miles,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+        </section>
+
+<section class="doc-section" id="tutorial-step4-remote-quack" data-keywords="tutorial remote quack ducklake connect attach create table as select main.duckdb main_db copy local">
+          <h2>Step 4: Connect to a Remote Quack Server &amp; Copy into Local DuckDB <a class="heading-anchor" href="#tutorial-step4-remote-quack" aria-label="Link to Step 4: Connect to a Remote Quack Server &amp; Copy into Local DuckDB">#</a></h2>
+          <p>
+            When your team shares datasets over a remote DuckDB Quack server or DuckLake catalog, you can query remote tables directly from TauSQL and copy filtered subsets—or full tables—into your persistent local database (<code>main.duckdb</code>) for offline analysis.
+          </p>
+          <ol class="steps">
+            <li>
+              <h4>Add a Remote (Quack) connection</h4>
+              <p>
+                In the left sidebar, click <strong>+ Add</strong> under <strong>Remote (Quack)</strong> to open the <strong>Add Quack connection</strong> dialog (Core allows <strong>1</strong> connection; Pro supports <strong>multiple</strong>). Enter a display name (for example <code>team_warehouse</code>), the <code>quack:</code> server URI, and your auth token. Enable <code>DISABLE_SSL</code> only for non-TLS HTTP endpoints, or check <strong>DuckLake with Quack</strong> for multi-schema catalogs. Credentials are stored securely in your OS keychain (<code>com.tauleap.tausql</code>), never in plaintext DuckDB tables. See <a href="../quack-cloud/#quack-remote">Remote Quack &amp; DuckLake Connections</a> for details.
+              </p>
+            </li>
+            <li>
+              <h4>Query the remote table</h4>
+              <p>
+                Once connected, remote tables appear under <strong>Remote (Quack)</strong> in the sidebar. Click a remote table (for example <code>team_warehouse.taxi_trips</code>) to inspect its rows in <strong>Query</strong> view using its qualified name (<code>&lt;alias&gt;.main.&lt;table&gt;</code>, or <code>&lt;alias&gt;.&lt;schema&gt;.&lt;table&gt;</code> for DuckLake).
+              </p>
+            </li>
+            <li>
+              <h4>Ingest into your in-app DuckDB (<code>main.duckdb</code>)</h4>
+              <p>
+                Materialize remote data into your local database using either SQL or the result toolbar:
+              </p>
+              <p>
+                <strong>Option A — SQL (Core &amp; Pro)</strong>: TauSQL names the in-app <code>main.duckdb</code> catalog <code>main_db</code> so it never collides with the <code>main</code> schema. Qualifying the target as <code>main_db.main.&lt;table_name&gt;</code> guarantees the new table lands in your local database even while a remote connection is selected in the sidebar.
+              </p>
+            </li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — copy filtered remote Quack rows into local main.duckdb</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- Replace &lt;alias&gt; with your connection alias (e.g. team_warehouse)</span>
+<span class="tok-kw">CREATE OR REPLACE TABLE</span> main_db.main.taxi_trips_local <span class="tok-kw">AS</span>
+<span class="tok-kw">SELECT</span> *
+<span class="tok-kw">FROM</span> team_warehouse.main.taxi_trips
+<span class="tok-kw">WHERE</span> total_amount &gt;= <span class="tok-num">10.0</span>;</code></pre>
+          </div>
+          <p>
+            <strong>Option B — UI (<span class="badge badge-pro">Pro</span>)</strong>: Run any <code>SELECT</code> query against the remote Quack table, then click <strong>Import results into another table</strong> in the result toolbar and save the output as a new local table. Once copied into <code>main.duckdb</code>, the table stays available offline even if you disconnect or remove the remote Quack connection.
+          </p>
+        </section>
+
+<section class="doc-section" id="tutorial-step5-duckdb-ui" data-keywords="tutorial local quack duckdb ui browser notebook localhost 4213 chart graph interactive">
+          <h2>Step 5: Start Local Quack / DuckDB UI &amp; Chart in Your Browser <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step5-duckdb-ui" aria-label="Link to Step 5: Start Local Quack / DuckDB UI &amp; Chart in Your Browser">#</a></h2>
+          <p>
+            The persistent status bar at the bottom of the TauSQL window gives you one-click control over two complementary local servers: <strong>Quack</strong> (<code>quack:localhost</code> for Python, DuckDB CLI, and AI agents) and <strong>DuckDB UI</strong> (<code>http://localhost:4213</code> for interactive browser notebooks and charts). You can run either one independently or both side by side against the same open <code>main.duckdb</code> with zero file-lock conflicts.
+          </p>
+          <ol class="steps">
+            <li>
+              <h4>Start DuckDB UI from the status bar</h4>
+              <p>
+                Click <strong><code>DuckDB UI: Stopped</code></strong> in the bottom status bar and click <strong>Start</strong>. TauSQL loads the DuckDB <code>ui</code> extension, refreshes any attached <code>.duckdb</code> files, and turns the indicator green (<strong><code>DuckDB UI: Running</code></strong>) with a quick-launch <strong><code>localhost:4213 ↗</code></strong> button.
+              </p>
+            </li>
+            <li>
+              <h4>Open the browser notebook at <code>http://localhost:4213</code></h4>
+              <p>
+                Click <strong>Open in browser</strong> in the popover—or click <strong><code>localhost:4213 ↗</code></strong> directly—to launch DuckDB UI in your default browser. In the left database explorer, expand <code>main_db</code> to see <code>taxi_trips</code> and any tables you created in Steps 3–4.
+              </p>
+            </li>
+            <li>
+              <h4>Run notebook SQL and draw an interactive chart</h4>
+              <p>
+                Open a notebook cell, paste the query below to aggregate hourly revenue and tips, and run it. In the cell's result pane, switch to the <strong>Chart</strong> view, set the X-axis to <code>pickup_hour</code> and the Y-axis to <code>total_revenue</code> (or <code>avg_tip</code>), and explore bar or line charts interactively.
+              </p>
+            </li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — DuckDB UI notebook query for interactive charting</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(tip_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_tip,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> main_db.main.taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+          <p>
+            When you finish, click <strong><code>DuckDB UI: Running</code></strong> in TauSQL's status bar and click <strong>Stop</strong> (or simply quit TauSQL to stop the UI server automatically). See <a href="../quack-cloud/#duckdb-ui">DuckDB UI (Browser Notebook)</a> for network and privacy details.
+          </p>
+        </section>
+
+<section class="doc-section" id="tutorial-step6-python-cli" data-keywords="tutorial python jupyter duckdb cli quack localhost connect token secret attach taxi_trips">
+          <h2>Step 6: Connect &amp; Analyze from Python and DuckDB CLI <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step6-python-cli" aria-label="Link to Step 6: Connect &amp; Analyze from Python and DuckDB CLI">#</a></h2>
+          <p>
+            Expose your in-app DuckDB to Python scripts, Jupyter notebooks, and the terminal DuckDB CLI over <code>quack:localhost</code> while TauSQL stays open.
+          </p>
+
+          <h3 id="tutorial-start-local-quack">1. Start the Local Quack Server &amp; Copy Your Token <a class="heading-anchor" href="#tutorial-start-local-quack" aria-label="Link to Start the Local Quack Server">#</a></h3>
+          <p>
+            Click <strong><code>Quack: Stopped</code></strong> in TauSQL's bottom status bar to open the <strong>Local Quack server</strong> modal, then click <strong>Start</strong>. The status indicator turns green (<strong><code>Quack: Running</code></strong>), and the modal displays your auth token along with pre-filled <strong>Python</strong>, <strong>DuckDB CLI</strong>, and <strong>For AI</strong> connection tabs. Click <strong>Copy token</strong> and export it in your terminal:
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — export your session token (macOS / Linux / PowerShell)</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt"># macOS / Linux (bash / zsh)</span>
+<span class="tok-kw">export</span> TAUSQL_QUACK_TOKEN=<span class="tok-str">'&lt;TOKEN&gt;'</span>
+
+<span class="tok-cmt"># Windows PowerShell</span>
+<span class="tok-cmt"># $env:TAUSQL_QUACK_TOKEN = '&lt;TOKEN&gt;'</span></code></pre>
+          </div>
+
+          <h3 id="tutorial-python-script">2. Analyze <code>taxi_trips</code> from Python (or Jupyter) <a class="heading-anchor" href="#tutorial-python-script" aria-label="Link to Analyze taxi_trips from Python">#</a></h3>
+          <p>
+            With <code>duckdb</code> (v2.0+) installed in Python (<code>pip install duckdb</code>), connect directly to <code>tausql.main.taxi_trips</code>. In Jupyter, call <code>.df()</code> to turn any query result into a pandas DataFrame for plotting with matplotlib or plotly.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">python — query TauSQL over quack:localhost</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-kw">import</span> os
+<span class="tok-kw">import</span> duckdb
+
+token = os.environ[<span class="tok-str">"TAUSQL_QUACK_TOKEN"</span>]
+
+conn = duckdb.<span class="tok-fn">connect</span>()
+conn.<span class="tok-fn">execute</span>(
+    <span class="tok-str">f"CREATE SECRET tausql_quack (TYPE quack, TOKEN '{token}', SCOPE 'quack:localhost')"</span>
+)
+conn.<span class="tok-fn">execute</span>(<span class="tok-str">"ATTACH 'quack:localhost' AS tausql"</span>)
+
+<span class="tok-cmt"># Payment method &amp; tip summary directly from TauSQL's main.duckdb</span>
+summary = conn.<span class="tok-fn">sql</span>(<span class="tok-str">"""
+    SELECT
+        CASE payment_type WHEN 1 THEN 'Credit card' ELSE 'Cash' END AS payment,
+        count(*) AS trips,
+        round(avg(trip_distance), 2) AS avg_miles,
+        round(avg(tip_amount), 2) AS avg_tip,
+        round(sum(total_amount), 2) AS total_revenue
+    FROM tausql.main.taxi_trips
+    GROUP BY 1
+    ORDER BY trips DESC
+"""</span>)
+summary.<span class="tok-fn">show</span>()
+
+<span class="tok-cmt"># Convert to a pandas DataFrame in Jupyter if needed:</span>
+<span class="tok-cmt"># df = summary.df()</span></code></pre>
+          </div>
+
+          <h3 id="tutorial-duckdb-cli">3. Query from DuckDB CLI <a class="heading-anchor" href="#tutorial-duckdb-cli" aria-label="Link to Query from DuckDB CLI">#</a></h3>
+          <p>
+            Run one-liner commands or interactive SQL directly from DuckDB CLI (v2.0+). If you also attached an external <code>.duckdb</code> file in TauSQL (for example <code>sample.duckdb</code>), access its tables as <code>tausql.&lt;catalog_name&gt;.main.&lt;table_name&gt;</code>.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — DuckDB CLI one-liner against taxi_trips</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code>duckdb -markdown -c <span class="tok-str">"
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  SELECT
+    extract('hour' FROM tpep_pickup_datetime)::INT AS pickup_hour,
+    count(*) AS trips,
+    round(sum(total_amount), 2) AS total_revenue
+  FROM tausql.main.taxi_trips
+  GROUP BY 1
+  ORDER BY total_revenue DESC
+  LIMIT 5;
+"</span></code></pre>
+          </div>
+          <p>
+            See <a href="../quack-cloud/#quack-local">Local Quack Server</a> for token rotation and connection activity logs.
+          </p>
+        </section>
+
+<section class="doc-section" id="tutorial-step7-ai-agents" data-keywords="tutorial ai agent claude code codex quack localhost skill prompt taxi_trips analyze">
+          <h2>Step 7: Analyze with AI Agents (Claude Code / Codex) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step7-ai-agents" aria-label="Link to Step 7: Analyze with AI Agents">#</a></h2>
+          <p>
+            With the Local Quack server running and <code>$TAUSQL_QUACK_TOKEN</code> set in your shell, terminal-based AI coding agents like <strong>Claude Code</strong> and <strong>Codex</strong> can inspect schemas and run DuckDB queries locally—no MCP server setup or data upload required.
+          </p>
+
+          <h3 id="tutorial-ai-setup">Two Ways to Teach Your Agent <a class="heading-anchor" href="#tutorial-ai-setup" aria-label="Link to Two Ways to Teach Your Agent">#</a></h3>
+          <ul>
+            <li>
+              <strong>Option 1 — Built-in "For AI" Skill guide</strong>: Open the <strong>Local Quack server</strong> modal in TauSQL, switch to the <strong>For AI</strong> tab, and copy the ready-made prompt. It points your agent to the official <code>tausql-quack-connect</code> Agent Skill (<code>SKILL.md</code>) so the agent learns the <code>CREATE SECRET</code> / <code>ATTACH 'quack:localhost' AS tausql</code> pattern automatically.
+            </li>
+            <li>
+              <strong>Option 2 — Add rules to <code>CLAUDE.md</code> / <code>AGENTS.md</code></strong>: Paste the short template from <a href="../quack-cloud/#ai-agents-prompt-template">Prompt Template for CLAUDE.md &amp; AGENTS.md</a> into your project so your agent automatically inspects schemas first, formats output with <code>-markdown</code> / <code>-json</code>, uses aggregations or <code>LIMIT</code>, and keeps queries read-only unless you approve changes.
+            </li>
+          </ul>
+
+          <h3 id="tutorial-ai-prompt">Example Analysis Prompt for <code>taxi_trips</code> <a class="heading-anchor" href="#tutorial-ai-prompt" aria-label="Link to Example Analysis Prompt">#</a></h3>
+          <p>
+            Start your agent in the shell where <code>TAUSQL_QUACK_TOKEN</code> is exported and give it a concrete analytical goal:
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">text — practical prompt for Claude Code / Codex</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code>Connect to TauSQL via quack:localhost using $TAUSQL_QUACK_TOKEN and analyze the taxi_trips table:
+1. Inspect the schema first with DESCRIBE tausql.main.taxi_trips;
+2. Compare average tip amount, tip rate (% of fare), and average total_amount between Credit card (payment_type = 1) and Cash (payment_type = 2).
+3. Find the top 5 pickup hours by total revenue and by trip count, and summarize key findings in a Markdown table.
+Keep all queries read-only (SELECT / DESCRIBE / SUMMARIZE) and never print $TAUSQL_QUACK_TOKEN.</code></pre>
+          </div>
+          <p>
+            The agent runs <code>duckdb -markdown -c "..."</code> locally, inspects column types, executes the grouped aggregations against <code>tausql.main.taxi_trips</code>, and presents a concise Markdown summary.
+          </p>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">Security &amp; cleanup checklist</div>
+            <p>
+              <code>quack:localhost</code> binds strictly to localhost and never exposes your database over the network. Keep your token in an environment variable rather than committing it into <code>CLAUDE.md</code> or <code>AGENTS.md</code>, and click <strong>Rotate token</strong> or <strong>Stop</strong> in TauSQL's Local Quack modal when you finish your session.
+            </p>
+          </div>
+        </section>
+
+ <nav class="docs-pager" aria-label="Page navigation">
+ <a class="pager-link is-prev" href="../getting-started/">
+ <span class="pager-dir">← Previous</span>
+ <span class="pager-title">Install &amp; Quick Start</span>
+ </a>
+ <a class="pager-link is-next" href="../data-import/">
+ <span class="pager-dir">Next →</span>
+ <span class="pager-title">File Import &amp; Formats</span>
+ </a>
+ </nav>
+
+        <footer class="docs-footer">
+          <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
+          <div class="docs-footer-links">
+            <a href="../../">Product Page</a>
+            <a href="../ja/tutorial/" hreflang="ja" lang="ja" data-lang-switch="ja">日本語ドキュメント</a>
+            <a href="../../privacy-policy.html">Privacy Policy</a>
+            <a href="../../terms-of-service.html">Terms of Service</a>
+            <a href="mailto:support@tauleap.com">support@tauleap.com</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <p class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        On this page
+      </p>
+      <ul class="toc-list" id="tocList"></ul>
+      <a class="toc-top-btn" href="#top">↑ Back to top</a>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (⌘K / /) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="Search TauSQL docs (e.g. DuckDB UI, Structure, Stats, Quack, shortcuts)…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults" role="listbox"></ul>
+      <div class="search-footer">
+        <div class="search-hints">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+          <span><kbd>↵</kbd> jump</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+        <span>TauSQL Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/docs-search-en.js?v=91a20315e8" defer></script>
+  <script src="../assets/docs.js?v=8e64115c6a" defer></script>
+</body>
+</html>

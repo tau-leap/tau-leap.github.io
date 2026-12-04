@@ -2,8 +2,8 @@
 """Static multi-page documentation generator for TauSQL (EN & JA).
 
 Reads section HTML partials from product/tausql/docs/src/{en,ja}/ and outputs:
-  - 12 English HTML pages at product/tausql/docs/[<slug>/]index.html
-  - 12 Japanese HTML pages at product/tausql/docs/ja/[<slug>/]index.html
+  - 13 English HTML pages at product/tausql/docs/[<slug>/]index.html
+  - 13 Japanese HTML pages at product/tausql/docs/ja/[<slug>/]index.html
   - Cross-page search indexes + legacy hash anchor maps at:
       product/tausql/docs/assets/docs-search-en.js
       product/tausql/docs/assets/docs-search-ja.js
@@ -78,6 +78,33 @@ PAGES: list[dict[str, Any]] = [
             "h1": "インストール・クイックスタート・設定",
             "description": "TauSQL の対応 OS、macOS・Windows でのインストールとアプリ内アップデート、初回 1 分のクイックスタート、言語・テーマ・表示上限の設定方法を解説します。",
             "lead": "対応 OS（macOS / Windows）の確認からインストール、最初のデータ取り込み・SQL 実行までの流れと、言語・外観・表示行数の設定をまとめています。",
+        },
+    },
+    {
+        "slug": "tutorial",
+        "group": "getting-started",
+        "sections": [
+            "tutorial-step1-import",
+            "tutorial-step2-query-history",
+            "tutorial-step3-export",
+            "tutorial-step4-remote-quack",
+            "tutorial-step5-duckdb-ui",
+            "tutorial-step6-python-cli",
+            "tutorial-step7-ai-agents",
+        ],
+        "en": {
+            "nav": "Data Analysis Tutorial",
+            "title": "Taxi Data Analysis Tutorial — TauSQL Documentation",
+            "h1": "Taxi Data Analysis Tutorial",
+            "description": "End-to-end TauSQL tutorial with downloadable NYC Yellow Taxi sample data (CSV, TSV, Parquet, JSON, Excel): import files, run & re-run queries from QueryHistory, export results, copy remote Quack tables to local DuckDB, chart in DuckDB UI, and connect from Python, DuckDB CLI, Claude Code, and Codex.",
+            "lead": "Walk through a complete local-first analytics workflow using a lightweight 100-row NYC Yellow Taxi dataset across all five supported formats—from import and QueryHistory reuse to exports, remote Quack ingestion, DuckDB UI charts, Python/CLI scripts, and AI agents.",
+        },
+        "ja": {
+            "nav": "データ分析チュートリアル",
+            "title": "Taxi データで学ぶ実践チュートリアル — TauSQL ドキュメント",
+            "h1": "Taxi データで学ぶ実践チュートリアル",
+            "description": "ダウンロード可能な NYC Yellow Taxi サンプルデータ（CSV / TSV / Parquet / JSON / Excel）を使った TauSQL 実践チュートリアル。取り込み、SQL 実行と QueryHistory からの再実行、エクスポート、リモート Quack 取り込み、DuckDB UI での分析・グラフ描画、Python / DuckDB CLI・AI エージェント接続まで解説します。",
+            "lead": "軽量な 100 行の NYC Yellow Taxi サンプルデータ（全 5 フォーマット対応）を題材に、データの取り込みから SQL 分析・履歴再利用、ファイル書き出し、リモート Quack 取り込み、DuckDB UI での可視化、Python / DuckDB CLI、AI エージェント連携までを一気通貫で体験できます。",
         },
     },
     {

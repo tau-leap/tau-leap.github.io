@@ -1,0 +1,42 @@
+<section class="doc-section" id="tutorial-step7-ai-agents" data-keywords="tutorial ai agent claude code codex quack localhost skill prompt taxi_trips analyze">
+          <h2>Step 7: Analyze with AI Agents (Claude Code / Codex) <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step7-ai-agents" aria-label="Link to Step 7: Analyze with AI Agents">#</a></h2>
+          <p>
+            With the Local Quack server running and <code>$TAUSQL_QUACK_TOKEN</code> set in your shell, terminal-based AI coding agents like <strong>Claude Code</strong> and <strong>Codex</strong> can inspect schemas and run DuckDB queries locally—no MCP server setup or data upload required.
+          </p>
+
+          <h3 id="tutorial-ai-setup">Two Ways to Teach Your Agent <a class="heading-anchor" href="#tutorial-ai-setup" aria-label="Link to Two Ways to Teach Your Agent">#</a></h3>
+          <ul>
+            <li>
+              <strong>Option 1 — Built-in "For AI" Skill guide</strong>: Open the <strong>Local Quack server</strong> modal in TauSQL, switch to the <strong>For AI</strong> tab, and copy the ready-made prompt. It points your agent to the official <code>tausql-quack-connect</code> Agent Skill (<code>SKILL.md</code>) so the agent learns the <code>CREATE SECRET</code> / <code>ATTACH 'quack:localhost' AS tausql</code> pattern automatically.
+            </li>
+            <li>
+              <strong>Option 2 — Add rules to <code>CLAUDE.md</code> / <code>AGENTS.md</code></strong>: Paste the short template from <a href="#ai-agents-prompt-template">Prompt Template for CLAUDE.md &amp; AGENTS.md</a> into your project so your agent automatically inspects schemas first, formats output with <code>-markdown</code> / <code>-json</code>, uses aggregations or <code>LIMIT</code>, and keeps queries read-only unless you approve changes.
+            </li>
+          </ul>
+
+          <h3 id="tutorial-ai-prompt">Example Analysis Prompt for <code>taxi_trips</code> <a class="heading-anchor" href="#tutorial-ai-prompt" aria-label="Link to Example Analysis Prompt">#</a></h3>
+          <p>
+            Start your agent in the shell where <code>TAUSQL_QUACK_TOKEN</code> is exported and give it a concrete analytical goal:
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">text — practical prompt for Claude Code / Codex</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code>Connect to TauSQL via quack:localhost using $TAUSQL_QUACK_TOKEN and analyze the taxi_trips table:
+1. Inspect the schema first with DESCRIBE tausql.main.taxi_trips;
+2. Compare average tip amount, tip rate (% of fare), and average total_amount between Credit card (payment_type = 1) and Cash (payment_type = 2).
+3. Find the top 5 pickup hours by total revenue and by trip count, and summarize key findings in a Markdown table.
+Keep all queries read-only (SELECT / DESCRIBE / SUMMARIZE) and never print $TAUSQL_QUACK_TOKEN.</code></pre>
+          </div>
+          <p>
+            The agent runs <code>duckdb -markdown -c "..."</code> locally, inspects column types, executes the grouped aggregations against <code>tausql.main.taxi_trips</code>, and presents a concise Markdown summary.
+          </p>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">Security &amp; cleanup checklist</div>
+            <p>
+              <code>quack:localhost</code> binds strictly to localhost and never exposes your database over the network. Keep your token in an environment variable rather than committing it into <code>CLAUDE.md</code> or <code>AGENTS.md</code>, and click <strong>Rotate token</strong> or <strong>Stop</strong> in TauSQL's Local Quack modal when you finish your session.
+            </p>
+          </div>
+        </section>

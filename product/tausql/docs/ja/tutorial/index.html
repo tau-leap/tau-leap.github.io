@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" data-doc-page="tutorial" data-docs-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taxi データで学ぶ実践チュートリアル — TauSQL ドキュメント</title>
+  <meta name="description" content="ダウンロード可能な NYC Yellow Taxi サンプルデータ（CSV / TSV / Parquet / JSON / Excel）を使った TauSQL 実践チュートリアル。取り込み、SQL 実行と QueryHistory からの再実行、エクスポート、リモート Quack 取り込み、DuckDB UI での分析・グラフ描画、Python / DuckDB CLI・AI エージェント接続まで解説します。">
+  <link rel="canonical" href="https://tauleap.com/product/tausql/docs/ja/tutorial/">
+  <link rel="alternate" hreflang="en" href="https://tauleap.com/product/tausql/docs/tutorial/">
+  <link rel="alternate" hreflang="ja" href="https://tauleap.com/product/tausql/docs/ja/tutorial/">
+  <link rel="alternate" hreflang="x-default" href="https://tauleap.com/product/tausql/docs/tutorial/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://tauleap.com/product/tausql/docs/ja/tutorial/">
+  <meta property="og:title" content="Taxi データで学ぶ実践チュートリアル — TauSQL ドキュメント">
+  <meta property="og:description" content="ダウンロード可能な NYC Yellow Taxi サンプルデータ（CSV / TSV / Parquet / JSON / Excel）を使った TauSQL 実践チュートリアル。取り込み、SQL 実行と QueryHistory からの再実行、エクスポート、リモート Quack 取り込み、DuckDB UI での分析・グラフ描画、Python / DuckDB CLI・AI エージェント接続まで解説します。">
+  <meta property="og:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Taxi データで学ぶ実践チュートリアル — TauSQL ドキュメント">
+  <meta name="twitter:description" content="ダウンロード可能な NYC Yellow Taxi サンプルデータ（CSV / TSV / Parquet / JSON / Excel）を使った TauSQL 実践チュートリアル。取り込み、SQL 実行と QueryHistory からの再実行、エクスポート、リモート Quack 取り込み、DuckDB UI での分析・グラフ描画、Python / DuckDB CLI・AI エージェント接続まで解説します。">
+  <meta name="twitter:image" content="https://tauleap.com/product/tausql/assets/hero.png">
+  <link rel="icon" href="../../../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../../assets/icon.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tausql-docs-theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/docs.css?v=1f8ae03458">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Taxi データで学ぶ実践チュートリアル",
+    "description": "ダウンロード可能な NYC Yellow Taxi サンプルデータ（CSV / TSV / Parquet / JSON / Excel）を使った TauSQL 実践チュートリアル。取り込み、SQL 実行と QueryHistory からの再実行、エクスポート、リモート Quack 取り込み、DuckDB UI での分析・グラフ描画、Python / DuckDB CLI・AI エージェント接続まで解説します。",
+    "inLanguage": "ja",
+    "dateModified": "2026-12-04",
+    "url": "https://tauleap.com/product/tausql/docs/ja/tutorial/",
+    "author": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TauLeap",
+      "url": "https://tauleap.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "TauSQL",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Windows",
+      "url": "https://tauleap.com/product/tausql/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TauLeap",
+        "item": "https://tauleap.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "TauSQL",
+        "item": "https://tauleap.com/product/tausql/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ドキュメント",
+        "item": "https://tauleap.com/product/tausql/docs/ja/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "データ分析チュートリアル",
+        "item": "https://tauleap.com/product/tausql/docs/ja/tutorial/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#docsMain">本文へ移動</a>
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false" aria-controls="docsSidebar" aria-label="ナビゲーションを開く">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../../assets/icon.png" width="24" height="24" alt="">
+          <span>TauSQL</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+      </div>
+
+      <div class="header-search-wrap">
+        <button type="button" class="search-trigger" id="searchTrigger" aria-label="ドキュメントを検索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">ドキュメントを検索…</span>
+          <span class="search-kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <a class="header-nav-link" href="../../../">製品ページ</a>
+        <div class="lang-switch" role="navigation" aria-label="言語切替">
+ <a href="../../tutorial/" hreflang="en" lang="en" data-lang-switch="en">EN</a>
+ <span class="is-current" aria-current="page">日本語</span>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="テーマを切り替え">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="header-cta" href="https://github.com/tau-leap/tausql/releases/latest" target="_blank" rel="noopener noreferrer">ダウンロード</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docsSidebar" aria-label="ドキュメントナビゲーション">
+      <div class="sidebar-mobile-head">
+        <a class="brand-link" href="../">
+          <img class="brand-icon" src="../../../assets/icon.png" width="22" height="22" alt="">
+          <span>TauSQL Docs</span>
+        </a>
+        <button type="button" class="icon-btn" id="sidebarClose" aria-label="ナビゲーションを閉じる">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav>
+ <div class="nav-group">
+ <p class="nav-group-title">はじめに</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../">概要</a></li>
+ <li><a class="nav-link" href="../getting-started/">インストール・クイックスタート</a></li>
+ <li><a class="nav-link is-active" href="./" aria-current="page">データ分析チュートリアル</a></li>
+ </ul>
+ </div>
+
+ <div class="nav-group">
+ <p class="nav-group-title">データインポート</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../data-import/">ファイル形式・インポート</a></li>
+ <li><a class="nav-link" href="../url-cli/">URL・CLI 取り込み</a></li>
+ </ul>
+ </div>
+
+ <div class="nav-group">
+ <p class="nav-group-title">SQL・結果・書き出し</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../sql-analysis/">SQL エディタ・分析</a></li>
+ <li><a class="nav-link" href="../results-export/">結果閲覧・グラフ・書き出し</a></li>
+ </ul>
+ </div>
+
+ <div class="nav-group">
+ <p class="nav-group-title">テーブル・外部接続</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../tables-duckdb/">テーブル管理・外部 .duckdb</a></li>
+ <li><a class="nav-link" href="../quack-cloud/">Quack・DuckDB UI・S3 / GCS</a></li>
+ </ul>
+ </div>
+
+ <div class="nav-group">
+ <p class="nav-group-title">設計・料金・FAQ</p>
+ <ul class="nav-list">
+ <li><a class="nav-link" href="../architecture-privacy/">プライバシー・保存先・WAL</a></li>
+ <li><a class="nav-link" href="../plans-licensing/">Core と Pro・10日間試用</a></li>
+ <li><a class="nav-link" href="../shortcuts/">ショートカット一覧</a></li>
+ <li><a class="nav-link" href="../troubleshooting/">トラブルシューティング・FAQ</a></li>
+ </ul>
+ </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="docsMain">
+      <article class="docs-article" id="docsArticle">
+ <div class="breadcrumb">
+ <a href="../../../../../">TauLeap</a>
+ <span aria-hidden="true">/</span>
+ <a href="../../../">TauSQL</a>
+ <span aria-hidden="true">/</span>
+ <a href="../">ドキュメント</a>
+ <span aria-hidden="true">/</span>
+ <span>データ分析チュートリアル</span>
+ <span class="version-pill">v1.0.5 · 更新 2026-12-04</span>
+ </div>
+
+ <h1 class="docs-hero-title">Taxi データで学ぶ実践チュートリアル</h1>
+ <p class="docs-page-lead">軽量な 100 行の NYC Yellow Taxi サンプルデータ（全 5 フォーマット対応）を題材に、データの取り込みから SQL 分析・履歴再利用、ファイル書き出し、リモート Quack 取り込み、DuckDB UI での可視化、Python / DuckDB CLI、AI エージェント連携までを一気通貫で体験できます。</p>
+
+<section class="doc-section" id="tutorial-step1-import" data-keywords="チュートリアル サンプルデータ taxi csv tsv parquet json xlsx excel インポート 取り込み ドロップ file ビュー structure ビュー">
+          <h2>Step 1: サンプルデータをダウンロード＆TauSQL へ取り込む <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step1-import" aria-label="Step 1: サンプルデータをダウンロード＆TauSQL へ取り込むへのリンク">#</a></h2>
+          <p>
+            まずは公式の <strong>NYC Yellow Taxi Trip Records</strong>（2025年1月15日分・全 20 列）をベースにした軽量な 100 行サンプル <code>taxi_trips</code> をダウンロードしましょう。以下の 5 ファイルはすべて完全に同一の 100 行データで、TauSQL の <strong>Core（無料）</strong> でそのままオフライン取り込みできます。
+          </p>
+
+          <h3 id="tutorial-sample-files">対応 5 フォーマットのサンプルデータ一覧 <a class="heading-anchor" href="#tutorial-sample-files" aria-label="対応 5 フォーマットのサンプルデータ一覧へのリンク">#</a></h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>形式</th>
+                  <th>サンプルファイル</th>
+                  <th>サイズ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CSV</strong></td>
+                  <td><a href="../../tutorial/samples/taxi_trips_sample.csv" download="taxi_trips_sample.csv">taxi_trips_sample.csv</a></td>
+                  <td>10.7 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>TSV</strong></td>
+                  <td><a href="../../tutorial/samples/taxi_trips_sample.tsv" download="taxi_trips_sample.tsv">taxi_trips_sample.tsv</a></td>
+                  <td>10.7 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>Parquet</strong></td>
+                  <td><a href="../../tutorial/samples/taxi_trips_sample.parquet" download="taxi_trips_sample.parquet">taxi_trips_sample.parquet</a></td>
+                  <td>7.2 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>JSON</strong></td>
+                  <td><a href="../../tutorial/samples/taxi_trips_sample.json" download="taxi_trips_sample.json">taxi_trips_sample.json</a></td>
+                  <td>43.4 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>Excel</strong></td>
+                  <td><a href="../../tutorial/samples/taxi_trips_sample.xlsx" download="taxi_trips_sample.xlsx">taxi_trips_sample.xlsx</a></td>
+                  <td>13.7 KB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">数百万行の本番サイズデータで試したい場合</div>
+            <p>
+              本チュートリアルのサンプルはすぐ試せるよう 100 行に抑えつつ、実際の NYC TLC スキーマ 20 列（<code>VendorID</code>、<code>tpep_pickup_datetime</code>、<code>trip_distance</code>、<code>tip_amount</code>、<code>total_amount</code>、<code>cbd_congestion_fee</code> 等）をそのまま再現しています。数百万行規模のフルデータセットで検証したい場合は、公式の <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" target="_blank" rel="noopener noreferrer">NYC TLC Trip Record Data</a> から月次 Parquet ファイル（例: <code>yellow_tripdata_2025-01.parquet</code>、約 60 MB）をダウンロードし、同じ手順または <a href="../url-cli/#url-import">URL から取り込む</a>・<a href="../url-cli/#cli-import"><code>tausql import</code></a> で取り込めます。
+            </p>
+          </div>
+
+          <h3 id="tutorial-import-steps">TauSQL への取り込みと File / Structure での確認 <a class="heading-anchor" href="#tutorial-import-steps" aria-label="TauSQL への取り込みと File / Structure での確認へのリンク">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>サンプルファイルを TauSQL へドロップする</h4>
+              <p>
+                上の表からお好みの形式（例: <code>taxi_trips_sample.parquet</code> や <code>taxi_trips_sample.csv</code>）を 1 つダウンロードし、TauSQL 左サイドバー下部のドロップ領域へドラッグ＆ドロップします。クリックしてファイル選択、Dock（macOS）へのドロップ、Finder / エクスプローラーでのダブルクリック、あるいはターミナルから <code>tausql import ~/Downloads/taxi_trips_sample.parquet --table taxi_trips</code> でも取り込めます。
+              </p>
+            </li>
+            <li>
+              <h4>プレビューを確認し、テーブル名 <code>taxi_trips</code> で作成する</h4>
+              <p>
+                <strong>インポート内容の確認</strong>ダイアログが開いたら、ヘッダ行と 20 列の型（<code>tpep_pickup_datetime</code> が <code>TIMESTAMP</code>、<code>trip_distance</code> や <code>total_amount</code> が <code>DOUBLE</code> など）を確認します。テーブル名を <code>taxi_trips</code>、モードを <strong>新規作成</strong> にして <strong>インポート</strong> をクリックしてください。以降の Step 2〜7 の SQL をそのままコピペで動かせます。
+              </p>
+            </li>
+            <li>
+              <h4>タイトルバーの <code>File</code> と <code>Structure</code> で確認する</h4>
+              <p>
+                ウィンドウ最上部のタイトルバー（<strong>Query / Structure / File / QueryHistory</strong>）を切り替えて取り込み結果を確認します。<strong>File</strong> ビューでは取り込んだファイル名・形式・操作・サイズ・行数（100 行）・日時を、<strong>Structure</strong> ビューでは DuckDB の <code>DESCRIBE</code> スキーマ（<code>column_name</code>・<code>column_type</code>・<code>null</code>・<code>key</code>・<code>default</code>・<code>extra</code>）を確認できます。確認後、<strong>Query</strong> に戻ります。
+              </p>
+            </li>
+          </ol>
+        </section>
+
+<section class="doc-section" id="tutorial-step2-query-history" data-keywords="チュートリアル sql クエリ 実行 表 統計 グラフ summarize チャート queryhistory 履歴 お気に入り query に反映 再実行">
+          <h2>Step 2: SQL クエリを実行＆履歴（QueryHistory）から再実行する <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step2-query-history" aria-label="Step 2: SQL クエリを実行＆履歴（QueryHistory）から再実行するへのリンク">#</a></h2>
+          <p>
+            <strong>Query</strong> ビューで左サイドバーの <code>taxi_trips</code> をクリックすると、<code>SELECT * FROM "taxi_trips" LIMIT 100;</code> が自動入力・実行されます。続いて実用的な集計クエリを実行し、<strong>表 / 統計 / グラフ</strong>の切り替えと <strong>QueryHistory</strong> からの再実行を試しましょう。
+          </p>
+
+          <h3 id="tutorial-run-sql">集計クエリを実行し「表 / 統計 / グラフ」を切り替える <a class="heading-anchor" href="#tutorial-run-sql" aria-label="集計クエリを実行し「表 / 統計 / グラフ」を切り替えるへのリンク">#</a></h3>
+          <p>
+            以下の時間帯別集計クエリを SQL エディタに貼り付け、<kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd>（または <strong>実行</strong> ボタン）で実行します。セミコロン（<code>;</code>）で複数文を区切って実行すると、文ごとに結果タブが分かれます。
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — 時間帯別の乗車数・平均距離・平均所要時間・合計売上</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- 1. 時間帯別の需要・平均所要時間（分）・合計売上</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(trip_distance), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_miles,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(<span class="tok-fn">epoch</span>(tpep_dropoff_datetime - tpep_pickup_datetime) / <span class="tok-num">60.0</span>), <span class="tok-num">1</span>) <span class="tok-kw">AS</span> avg_minutes,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+          <p>
+            履歴比較用に、クレジットカード（<code>payment_type = 1</code>）と現金（<code>payment_type = 2</code>）のチップ率を比較する 2 つ目のクエリも実行しておきます。
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — 支払い方法別の乗車数・チップ額・チップ率比較</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- 2. 支払い方法別の件数・平均チップ・チップ率・平均合計額</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-kw">CASE</span> payment_type
+    <span class="tok-kw">WHEN</span> <span class="tok-num">1</span> <span class="tok-kw">THEN</span> <span class="tok-str">'Credit card'</span>
+    <span class="tok-kw">WHEN</span> <span class="tok-num">2</span> <span class="tok-kw">THEN</span> <span class="tok-str">'Cash'</span>
+    <span class="tok-kw">ELSE</span> <span class="tok-str">'Other'</span>
+  <span class="tok-kw">END</span> <span class="tok-kw">AS</span> payment_method,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(tip_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_tip,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(<span class="tok-kw">CASE WHEN</span> fare_amount &gt; <span class="tok-num">0</span> <span class="tok-kw">THEN</span> tip_amount / fare_amount * <span class="tok-num">100</span> <span class="tok-kw">ELSE</span> <span class="tok-num">0</span> <span class="tok-kw">END</span>), <span class="tok-num">1</span>) <span class="tok-kw">AS</span> avg_tip_pct,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_total
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> trips <span class="tok-kw">DESC</span>;</code></pre>
+          </div>
+          <p>
+            結果ツールバー左上のスイッチャーで 3 つの表示モードを切り替えられます：
+          </p>
+          <ul>
+            <li><strong>表</strong>: 仮想スクロール対応の結果グリッドで閲覧。列ヘッダをクリックしてソート（<kbd>Shift</kbd>+クリックで複数列ソート）や DuckDB 側 <code>WHERE</code> フィルタを適用できます。</li>
+            <li><strong>統計</strong>: DuckDB の <code>SUMMARIZE</code> を実行し、全列の型・null 率・概算 distinct 数・最小/最大・平均・標準偏差・四分位（<code>q25</code> / <code>q50</code> / <code>q75</code>）を一覧できます。</li>
+            <li><strong>グラフ</strong>: SVG ベースの <strong>棒グラフ</strong>・<strong>折れ線グラフ</strong>を即描画します。時間帯別クエリでは X 軸に <code>pickup_hour</code>、Y 軸に <code>total_revenue</code> を選んで推移を確認できます。</li>
+          </ul>
+
+          <h3 id="tutorial-rerun-history"><code>QueryHistory</code> で絞り込み・お気に入り・再実行する <a class="heading-anchor" href="#tutorial-rerun-history" aria-label="QueryHistory で絞り込み・お気に入り・再実行するへのリンク">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>タイトルバーから <code>QueryHistory</code> を開く</h4>
+              <p>
+                左サイドバーで <code>taxi_trips</code> を選んだ状態で、最上部のタイトルバーを <strong>QueryHistory</strong> に切り替えます。実行したクエリはテーブル単位で自動紐付けされ、実行回数・最終実行日時とともに一覧表示されます（<strong>Query</strong> ビュー右上の <strong>SQL 履歴</strong> オーバーレイからも参照可能）。
+              </p>
+            </li>
+            <li>
+              <h4>リアルタイム検索・名前付け・お気に入り登録</h4>
+              <p>
+                検索欄に <code>pickup_hour</code> と入力して対象クエリを絞り込みます。行の名前欄をクリックして <em>時間帯別 Taxi 売上</em> のように分かりやすい名前を付け、<code>★</code> をクリックしてお気に入り登録しておきます（お気に入り登録した履歴は誤削除から保護されます）。
+              </p>
+            </li>
+            <li>
+              <h4>プレビュー確認から <code>Query に反映</code> で再実行</h4>
+              <p>
+                履歴行の SQL をクリックすると右側にプレビュードロワーが開き、全文を確認できます。<strong>Query に反映</strong> をクリックしてエディタに戻し、<kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> を押せば即座に再実行できます。
+              </p>
+            </li>
+          </ol>
+        </section>
+
+<section class="doc-section" id="tutorial-step3-export" data-keywords="チュートリアル エクスポート ファイル書き出し csv tsv excel xlsx parquet json ndjson 結果を別テーブルにインポート">
+          <h2>Step 3: 分析結果をファイル・別テーブルへエクスポートする <a class="heading-anchor" href="#tutorial-step3-export" aria-label="Step 3: 分析結果をファイル・別テーブルへエクスポートするへのリンク">#</a></h2>
+          <p>
+            集計した時間帯別サマリーや支払い方法別データは、レポート共有用のファイルへ書き出したり、後続の分析用に DuckDB テーブルとして永続化できます。
+          </p>
+
+          <h3 id="tutorial-export-file">CSV / TSV / Excel / Parquet / JSON へのエクスポート <a class="heading-anchor" href="#tutorial-export-file" aria-label="CSV / TSV / Excel / Parquet / JSON へのエクスポートへのリンク">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>結果ツールバーの <code>ファイルにエクスポート</code> をクリック</h4>
+              <p>
+                出力対象として <strong>全件</strong>（表示上限にかかわらず SQL を再実行して全行出力）または <strong>選択した行</strong> を選べます。保存先や設定は記憶され、書き出しはバックグラウンドで進行します。
+              </p>
+            </li>
+            <li>
+              <h4>用途に合わせてフォーマットを選択</h4>
+              <p>
+                <strong>CSV / TSV</strong> <span class="badge badge-core">Core</span> では文字コード（UTF-8 / UTF-8 BOM 付き / 日本の Excel 向け Shift_JIS）、区切り文字、改行コード（LF / CRLF）を指定可能。<strong>Excel（<code>.xlsx</code>）</strong> <span class="badge badge-core">Core</span> は Rust 製ライブラリで完全オフライン生成（太字ヘッダ・日付時刻のネイティブ書式付き）。さらに <span class="badge badge-pro">Pro</span> では列指向の <strong>Parquet（<code>.parquet</code>）</strong> や <strong>JSON / NDJSON</strong>（<code>.json</code> / <code>.ndjson</code> / <code>.jsonl</code>）にも直接出力できます。
+              </p>
+            </li>
+          </ol>
+          <p>
+            チャットやドキュメントへすぐ貼りたい場合は、結果行を選んで <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> で TSV コピー、<kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd> で Markdown 表コピーも使えます。詳しい仕様は <a href="../results-export/#export-file">ファイルへエクスポート</a> を参照してください。
+          </p>
+
+          <h3 id="tutorial-save-table">クエリ結果を別テーブルとして DuckDB に保存する <a class="heading-anchor" href="#tutorial-save-table" aria-label="クエリ結果を別テーブルとして DuckDB に保存するへのリンク">#</a></h3>
+          <p>
+            集計結果を <code>main.duckdb</code> 内の別テーブルとして残しておけば、後のステップ（DuckDB UI や Python）からもそのまま参照できます：
+          </p>
+          <ul>
+            <li>
+              <strong>UI 操作（<span class="badge badge-pro">Pro</span>）</strong>: 結果ツールバーの <strong>結果を別テーブルにインポート</strong> をクリックし、<strong>新規テーブルを作成</strong>（例: <code>taxi_hourly_summary</code>）または <strong>既存テーブルに追記</strong> を選んで保存します（詳細は <a href="../results-export/#export-table">結果を別テーブルにインポート</a>）。
+            </li>
+            <li>
+              <strong>SQL 操作（<span class="badge badge-core">Core</span>）</strong>: SQL エディタで <code>CREATE OR REPLACE TABLE</code> を実行して直接テーブル化することもできます：
+            </li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — 集計結果をローカルテーブルとして永続化</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-kw">CREATE OR REPLACE TABLE</span> taxi_hourly_summary <span class="tok-kw">AS</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(trip_distance), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_miles,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+        </section>
+
+<section class="doc-section" id="tutorial-step4-remote-quack" data-keywords="チュートリアル リモート quack ducklake 接続 取り込み main.duckdb main_db create table as select">
+          <h2>Step 4: リモート Quack サーバーにつなぎ、アプリ内 DuckDB に取り込む <a class="heading-anchor" href="#tutorial-step4-remote-quack" aria-label="Step 4: リモート Quack サーバーにつなぎ、アプリ内 DuckDB に取り込むへのリンク">#</a></h2>
+          <p>
+            チームで共有しているリモート Quack サーバーや DuckLake カタログに接続し、必要なデータだけをローカルのアプリ内 DuckDB（<code>main.duckdb</code>）へ取り込んでオフライン分析する流れです。
+          </p>
+          <ol class="steps">
+            <li>
+              <h4>サイドバーから「リモート (Quack)」接続を追加する</h4>
+              <p>
+                左サイドバーの <strong>リモート (Quack) → + 追加</strong> をクリックして <strong>Quack 接続を追加</strong> ダイアログを開きます（Core は <strong>1 つ</strong>、Pro は <strong>複数</strong> の接続を管理可能）。表示名（例: <code>team_warehouse</code>）、<code>quack:</code> で始まる URI、認証トークンを入力します。非 TLS の開発用 HTTP サーバーへ接続する場合のみ <code>DISABLE_SSL</code> を有効にし、複数スキーマを持つ場合は <strong>DuckLake with Quack</strong> にチェックを入れます。トークンは OS キーチェーン（<code>com.tauleap.tausql</code>）に暗号化保存されます（詳細は <a href="../quack-cloud/#quack-remote">リモート Quack / DuckLake 接続</a>）。
+              </p>
+            </li>
+            <li>
+              <h4>リモートテーブルを参照・クエリする</h4>
+              <p>
+                接続が完了するとサイドバーの <strong>リモート (Quack)</strong> 配下にテーブル一覧が表示されます。リモートテーブル（例: <code>team_warehouse.taxi_trips</code>）をクリックし、修飾名（<code>&lt;alias&gt;.main.&lt;table&gt;</code>、DuckLake 時は <code>&lt;alias&gt;.&lt;schema&gt;.&lt;table&gt;</code>）でクエリを実行できます。
+              </p>
+            </li>
+            <li>
+              <h4>アプリ内 DuckDB（<code>main.duckdb</code>）へ永続取り込みする</h4>
+              <p>
+                リモートデータをローカル DB に保存するには、SQL または結果ツールバーの 2 通りが使えます。
+              </p>
+              <p>
+                <strong>方法 A — SQL で取り込む（Core / Pro 共通）</strong>: TauSQL 内蔵の <code>main.duckdb</code> は内部カタログ名が <code>main_db</code> として開かれています。保存先を <code>main_db.main.&lt;table_name&gt;</code> と明示すれば、サイドバーでリモート接続を選択した状態のままでも確実にローカル DB へテーブルを作成できます。
+              </p>
+            </li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — リモート Quack の一部を抽出してアプリ内 DuckDB へ保存</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- &lt;alias&gt; は接続時のエイリアス（例: team_warehouse）に置き換えてください</span>
+<span class="tok-kw">CREATE OR REPLACE TABLE</span> main_db.main.taxi_trips_local <span class="tok-kw">AS</span>
+<span class="tok-kw">SELECT</span> *
+<span class="tok-kw">FROM</span> team_warehouse.main.taxi_trips
+<span class="tok-kw">WHERE</span> total_amount &gt;= <span class="tok-num">10.0</span>;</code></pre>
+          </div>
+          <p>
+            <strong>方法 B — UI から取り込む（<span class="badge badge-pro">Pro</span>）</strong>: リモートテーブルに対する <code>SELECT</code> クエリを実行した後、結果ツールバーの <strong>結果を別テーブルにインポート</strong> をクリックしてローカルテーブルとして新規作成します。一度 <code>main.duckdb</code> に取り込んだデータは、リモート接続を切断・削除した後も手元に残り、オフラインのまま高速に分析できます。
+          </p>
+        </section>
+
+<section class="doc-section" id="tutorial-step5-duckdb-ui" data-keywords="チュートリアル ローカル quack duckdb ui ブラウザ ノートブック localhost 4213 グラフ 可視化">
+          <h2>Step 5: Local Quack / DuckDB UI を起動し、ブラウザで対話分析＆グラフを出す <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step5-duckdb-ui" aria-label="Step 5: Local Quack / DuckDB UI を起動し、ブラウザで対話分析＆グラフを出すへのリンク">#</a></h2>
+          <p>
+            ウィンドウ最下部の常設ステータスバーから、2 つのローカルサーバー機能をワンクリックで切り替えられます。外部スクリプトや AI 向けの <strong>Quack</strong>（<code>quack:localhost</code>）と、ブラウザ上でノートブック分析・グラフ描画ができる <strong>DuckDB UI</strong>（<code>http://localhost:4213</code>）は、それぞれ独立して起動でき、同時に稼働させてもファイルロック競合は起きません。
+          </p>
+          <ol class="steps">
+            <li>
+              <h4>ステータスバーから DuckDB UI を起動する</h4>
+              <p>
+                画面下部の <strong><code>DuckDB UI: 停止中</code></strong> をクリックし、<strong>起動</strong> を押します。DuckDB の <code>ui</code> 拡張とアタッチ済み <code>.duckdb</code> ファイルが自動で読み込まれ、インジケーターが緑ドット（<strong><code>DuckDB UI: 起動中</code></strong>）に変わり、右側に <strong><code>localhost:4213 ↗</code></strong> ボタンが現れます。
+              </p>
+            </li>
+            <li>
+              <h4>ブラウザで <code>http://localhost:4213</code> を開く</h4>
+              <p>
+                ポップオーバーの <strong>ブラウザで開く</strong>、またはステータスバーの <strong><code>localhost:4213 ↗</code></strong> をクリックすると既定のブラウザで DuckDB UI が開きます。左のデータベースツリーで <code>main_db</code> を展開すると、Step 1〜4 で用意した <code>taxi_trips</code> などのテーブルがそのまま表示されます。
+              </p>
+            </li>
+            <li>
+              <h4>Notebook セルで SQL を実行し、グラフを描画する</h4>
+              <p>
+                ノートブックの SQL セルに下のクエリを貼り付けて実行し、結果領域の <strong>Chart</strong> タブに切り替えます。X 軸に <code>pickup_hour</code>、Y 軸に <code>total_revenue</code>（または <code>avg_tip</code>）を選択すると、ブラウザ上でインタラクティブな棒グラフ／折れ線グラフを探索できます。
+              </p>
+            </li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — DuckDB UI ノートブックでグラフを出すための集計クエリ</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(tip_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_tip,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> main_db.main.taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+          <p>
+            分析が終わったらステータスバーの <strong><code>DuckDB UI: 起動中</code></strong> から <strong>停止</strong> を押します（TauSQL 終了時にも自動停止します）。ネットワーク要件や仕組みの詳細は <a href="../quack-cloud/#duckdb-ui">DuckDB UI（ブラウザノートブック）</a> をご覧ください。
+          </p>
+        </section>
+
+<section class="doc-section" id="tutorial-step6-python-cli" data-keywords="チュートリアル python jupyter duckdb cli quack localhost 接続 トークン secret attach taxi_trips">
+          <h2>Step 6: Python / DuckDB CLI から <code>quack:localhost</code> につないで分析する <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step6-python-cli" aria-label="Step 6: Python / DuckDB CLI から quack:localhost につないで分析するへのリンク">#</a></h2>
+          <p>
+            TauSQL を開いたままローカル Quack サーバーを起動すると、Python スクリプト・Jupyter Notebook・DuckDB CLI から同じ <code>main.duckdb</code> へロック競合なしで直接クエリできます。
+          </p>
+
+          <h3 id="tutorial-start-local-quack">1. ローカル Quack サーバーを起動してトークンを取得する <a class="heading-anchor" href="#tutorial-start-local-quack" aria-label="1. ローカル Quack サーバーを起動してトークンを取得するへのリンク">#</a></h3>
+          <p>
+            画面下部ステータスバーの <strong><code>Quack: 停止中</code></strong> をクリックして <strong>ローカル Quack サーバー</strong> モーダルを開き、<strong>開始</strong> をクリックします。状態が緑ドット（<strong><code>Quack: 起動中</code></strong>）になり、認証トークンと <strong>Python</strong>・<strong>DuckDB CLI</strong>・<strong>AI向け</strong> の接続コードが表示されます。<strong>トークンをコピー</strong> を押して、ターミナルの環境変数へセットしておきます：
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — セッショントークンを環境変数にセット</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt"># macOS / Linux (bash / zsh)</span>
+<span class="tok-kw">export</span> TAUSQL_QUACK_TOKEN=<span class="tok-str">'&lt;TOKEN&gt;'</span>
+
+<span class="tok-cmt"># Windows PowerShell の場合</span>
+<span class="tok-cmt"># $env:TAUSQL_QUACK_TOKEN = '&lt;TOKEN&gt;'</span></code></pre>
+          </div>
+
+          <h3 id="tutorial-python-script">2. Python（Jupyter / スクリプト）から <code>taxi_trips</code> を分析する <a class="heading-anchor" href="#tutorial-python-script" aria-label="2. Python（Jupyter / スクリプト）から taxi_trips を分析するへのリンク">#</a></h3>
+          <p>
+            Python 環境に <code>duckdb</code>（v2.0 以降、<code>pip install duckdb</code>）が入っていれば、そのまま <code>tausql.main.taxi_trips</code> を集計できます。Jupyter Notebook では <code>.df()</code> で pandas DataFrame に変換し、matplotlib や plotly でそのまま可視化できます。
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">python — quack:localhost 経由で TauSQL の Taxi データを集計</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-kw">import</span> os
+<span class="tok-kw">import</span> duckdb
+
+token = os.environ[<span class="tok-str">"TAUSQL_QUACK_TOKEN"</span>]
+
+conn = duckdb.<span class="tok-fn">connect</span>()
+conn.<span class="tok-fn">execute</span>(
+    <span class="tok-str">f"CREATE SECRET tausql_quack (TYPE quack, TOKEN '{token}', SCOPE 'quack:localhost')"</span>
+)
+conn.<span class="tok-fn">execute</span>(<span class="tok-str">"ATTACH 'quack:localhost' AS tausql"</span>)
+
+<span class="tok-cmt"># TauSQL 内の main.duckdb にある taxi_trips をロック競合なしで集計</span>
+summary = conn.<span class="tok-fn">sql</span>(<span class="tok-str">"""
+    SELECT
+        CASE payment_type WHEN 1 THEN 'Credit card' ELSE 'Cash' END AS payment,
+        count(*) AS trips,
+        round(avg(trip_distance), 2) AS avg_miles,
+        round(avg(tip_amount), 2) AS avg_tip,
+        round(sum(total_amount), 2) AS total_revenue
+    FROM tausql.main.taxi_trips
+    GROUP BY 1
+    ORDER BY trips DESC
+"""</span>)
+summary.<span class="tok-fn">show</span>()
+
+<span class="tok-cmt"># Jupyter で pandas DataFrame に変換する場合:</span>
+<span class="tok-cmt"># df = summary.df()</span></code></pre>
+          </div>
+
+          <h3 id="tutorial-duckdb-cli">3. DuckDB CLI からクエリする <a class="heading-anchor" href="#tutorial-duckdb-cli" aria-label="3. DuckDB CLI からクエリするへのリンク">#</a></h3>
+          <p>
+            DuckDB CLI（v2.0 以降）からもワンライナーや対話シェルで同じように接続できます。外部の <code>.duckdb</code> ファイルを TauSQL にアタッチしている場合（例: <code>sample.duckdb</code>）は、<code>tausql.&lt;catalog_name&gt;.main.&lt;table_name&gt;</code> の形式で参照できます。
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">bash — DuckDB CLI で売上上位の時間帯トップ 5 を取得</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code>duckdb -markdown -c <span class="tok-str">"
+  CREATE SECRET tausql_quack (TYPE quack, TOKEN '$TAUSQL_QUACK_TOKEN', SCOPE 'quack:localhost');
+  ATTACH 'quack:localhost' AS tausql;
+  SELECT
+    extract('hour' FROM tpep_pickup_datetime)::INT AS pickup_hour,
+    count(*) AS trips,
+    round(sum(total_amount), 2) AS total_revenue
+  FROM tausql.main.taxi_trips
+  GROUP BY 1
+  ORDER BY total_revenue DESC
+  LIMIT 5;
+"</span></code></pre>
+          </div>
+          <p>
+            トークン再発行や接続ログの確認方法は <a href="../quack-cloud/#quack-local">ローカル Quack サーバー</a> を参照してください。
+          </p>
+        </section>
+
+<section class="doc-section" id="tutorial-step7-ai-agents" data-keywords="チュートリアル ai エージェント claude code codex quack localhost skill プロンプト taxi_trips 分析">
+          <h2>Step 7: AI エージェント（Claude Code / Codex）から <code>quack:localhost</code> につないで分析させる <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step7-ai-agents" aria-label="Step 7: AI エージェント（Claude Code / Codex）から quack:localhost につないで分析させるへのリンク">#</a></h2>
+          <p>
+            ローカル Quack サーバーを起動してシェルに <code>$TAUSQL_QUACK_TOKEN</code> をセットしておけば、<strong>Claude Code</strong> や <strong>Codex</strong> などのターミナル型 AI エージェントからローカル DB を直接分析させられます。MCP サーバーの追加構築やクラウドへのデータ送信は一切不要です。
+          </p>
+
+          <h3 id="tutorial-ai-setup">AI エージェントに接続方法を伝える 2 つのやり方 <a class="heading-anchor" href="#tutorial-ai-setup" aria-label="AI エージェントに接続方法を伝える 2 つのやり方へのリンク">#</a></h3>
+          <ul>
+            <li>
+              <strong>方法 1 — TauSQL モーダル内蔵の「AI向け」ガイドを使う</strong>: <strong>ローカル Quack サーバー</strong> モーダルの <strong>AI向け</strong> タブに表示される案内をそのままエージェントに貼り付けると、公式の <code>tausql-quack-connect</code> Agent Skill（<code>SKILL.md</code>）を読み込んで <code>CREATE SECRET</code> / <code>ATTACH 'quack:localhost' AS tausql</code> の手順を自動で習得します。
+            </li>
+            <li>
+              <strong>方法 2 — <code>CLAUDE.md</code> / <code>AGENTS.md</code> にルールを置く</strong>: <a href="../quack-cloud/#ai-agents-prompt-template">CLAUDE.md / AGENTS.md 用プロンプトテンプレート</a> をプロジェクトに貼っておくと、「スキーマ先行確認・<code>-markdown</code> / <code>-json</code> 出力・集計や <code>LIMIT</code>・既定は読み取り専用」のルールに従って安全に分析してくれます。
+            </li>
+          </ul>
+
+          <h3 id="tutorial-ai-prompt"><code>taxi_trips</code> を分析させる実践プロンプト例 <a class="heading-anchor" href="#tutorial-ai-prompt" aria-label="taxi_trips を分析させる実践プロンプト例へのリンク">#</a></h3>
+          <p>
+            <code>TAUSQL_QUACK_TOKEN</code> をエクスポートしたターミナルで Claude Code または Codex を起動し、次のように指示します：
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">text — Claude Code / Codex への実践プロンプト</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code>環境変数 $TAUSQL_QUACK_TOKEN を使って quack:localhost 上の TauSQL に接続し、taxi_trips テーブルを分析してください。
+1. まず DESCRIBE tausql.main.taxi_trips; でカラム構成を確認する
+2. クレジットカード（payment_type = 1）と現金（payment_type = 2）で平均チップ額・チップ率（運賃に対する割合）・平均合計金額を比較する
+3. 総売上トップ 5 と乗車数トップ 5 の時間帯（pickup_hour）を抽出し、Markdown の表とインサイトをまとめる
+※ SQL は読み取り専用（SELECT / DESCRIBE / SUMMARIZE）のみとし、$TAUSQL_QUACK_TOKEN の値は表示しないこと。</code></pre>
+          </div>
+          <p>
+            エージェントは内部で <code>duckdb -markdown -c "..."</code> を実行し、<code>tausql.main.taxi_trips</code> のスキーマ確認から集計 SQL の実行・Markdown レポート作成までをローカル完結で行います。
+          </p>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">安全に運用するためのチェックリスト</div>
+            <p>
+              <code>quack:localhost</code> は localhost のみに待ち受けを固定しており、外部ネットワークには公開されません。トークンは <code>CLAUDE.md</code> / <code>AGENTS.md</code> に直書きせず環境変数で渡し、分析が終わったら TauSQL のローカル Quack モーダルで <strong>トークン再発行</strong> または <strong>停止</strong> を押してセッションを閉じてください。
+            </p>
+          </div>
+        </section>
+
+ <nav class="docs-pager" aria-label="ページ移動">
+ <a class="pager-link is-prev" href="../getting-started/">
+ <span class="pager-dir">← 前のページ</span>
+ <span class="pager-title">インストール・クイックスタート</span>
+ </a>
+ <a class="pager-link is-next" href="../data-import/">
+ <span class="pager-dir">次のページ →</span>
+ <span class="pager-title">ファイル形式・インポート</span>
+ </a>
+ </nav>
+
+        <footer class="docs-footer">
+          <div>© 2026 TauLeap · DuckDB is a trademark of DuckDB Foundation.</div>
+          <div class="docs-footer-links">
+            <a href="../../../">製品ページ</a>
+            <a href="../../tutorial/" hreflang="en" lang="en" data-lang-switch="en">English Docs</a>
+            <a href="../../../privacy-policy.html">プライバシーポリシー</a>
+            <a href="../../../terms-of-service.html">利用規約</a>
+            <a href="mailto:support@tauleap.com">support@tauleap.com</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <aside class="docs-toc" aria-label="このページの内容">
+      <p class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        このページの内容
+      </p>
+      <ul class="toc-list" id="tocList"></ul>
+      <a class="toc-top-btn" href="#top">↑ ページの先頭へ</a>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (⌘K / /) -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="ドキュメントを検索" hidden>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="searchInput" placeholder="TauSQL ドキュメントを検索（例: DuckDB UI, Structure, 統計, Quack, ショートカット）…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search-results" id="searchResults" role="listbox"></ul>
+      <div class="search-footer">
+        <div class="search-hints">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> 移動</span>
+          <span><kbd>↵</kbd> 決定</span>
+          <span><kbd>Esc</kbd> 閉じる</span>
+        </div>
+        <span>TauSQL Docs</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/docs-search-ja.js?v=c181b18a20" defer></script>
+  <script src="../../assets/docs.js?v=8e64115c6a" defer></script>
+</body>
+</html>

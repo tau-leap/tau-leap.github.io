@@ -1,0 +1,43 @@
+<section class="doc-section" id="tutorial-step4-remote-quack" data-keywords="チュートリアル リモート quack ducklake 接続 取り込み main.duckdb main_db create table as select">
+          <h2>Step 4: リモート Quack サーバーにつなぎ、アプリ内 DuckDB に取り込む <a class="heading-anchor" href="#tutorial-step4-remote-quack" aria-label="Step 4: リモート Quack サーバーにつなぎ、アプリ内 DuckDB に取り込むへのリンク">#</a></h2>
+          <p>
+            チームで共有しているリモート Quack サーバーや DuckLake カタログに接続し、必要なデータだけをローカルのアプリ内 DuckDB（<code>main.duckdb</code>）へ取り込んでオフライン分析する流れです。
+          </p>
+          <ol class="steps">
+            <li>
+              <h4>サイドバーから「リモート (Quack)」接続を追加する</h4>
+              <p>
+                左サイドバーの <strong>リモート (Quack) → + 追加</strong> をクリックして <strong>Quack 接続を追加</strong> ダイアログを開きます（Core は <strong>1 つ</strong>、Pro は <strong>複数</strong> の接続を管理可能）。表示名（例: <code>team_warehouse</code>）、<code>quack:</code> で始まる URI、認証トークンを入力します。非 TLS の開発用 HTTP サーバーへ接続する場合のみ <code>DISABLE_SSL</code> を有効にし、複数スキーマを持つ場合は <strong>DuckLake with Quack</strong> にチェックを入れます。トークンは OS キーチェーン（<code>com.tauleap.tausql</code>）に暗号化保存されます（詳細は <a href="#quack-remote">リモート Quack / DuckLake 接続</a>）。
+              </p>
+            </li>
+            <li>
+              <h4>リモートテーブルを参照・クエリする</h4>
+              <p>
+                接続が完了するとサイドバーの <strong>リモート (Quack)</strong> 配下にテーブル一覧が表示されます。リモートテーブル（例: <code>team_warehouse.taxi_trips</code>）をクリックし、修飾名（<code>&lt;alias&gt;.main.&lt;table&gt;</code>、DuckLake 時は <code>&lt;alias&gt;.&lt;schema&gt;.&lt;table&gt;</code>）でクエリを実行できます。
+              </p>
+            </li>
+            <li>
+              <h4>アプリ内 DuckDB（<code>main.duckdb</code>）へ永続取り込みする</h4>
+              <p>
+                リモートデータをローカル DB に保存するには、SQL または結果ツールバーの 2 通りが使えます。
+              </p>
+              <p>
+                <strong>方法 A — SQL で取り込む（Core / Pro 共通）</strong>: TauSQL 内蔵の <code>main.duckdb</code> は内部カタログ名が <code>main_db</code> として開かれています。保存先を <code>main_db.main.&lt;table_name&gt;</code> と明示すれば、サイドバーでリモート接続を選択した状態のままでも確実にローカル DB へテーブルを作成できます。
+              </p>
+            </li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — リモート Quack の一部を抽出してアプリ内 DuckDB へ保存</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- &lt;alias&gt; は接続時のエイリアス（例: team_warehouse）に置き換えてください</span>
+<span class="tok-kw">CREATE OR REPLACE TABLE</span> main_db.main.taxi_trips_local <span class="tok-kw">AS</span>
+<span class="tok-kw">SELECT</span> *
+<span class="tok-kw">FROM</span> team_warehouse.main.taxi_trips
+<span class="tok-kw">WHERE</span> total_amount &gt;= <span class="tok-num">10.0</span>;</code></pre>
+          </div>
+          <p>
+            <strong>方法 B — UI から取り込む（<span class="badge badge-pro">Pro</span>）</strong>: リモートテーブルに対する <code>SELECT</code> クエリを実行した後、結果ツールバーの <strong>結果を別テーブルにインポート</strong> をクリックしてローカルテーブルとして新規作成します。一度 <code>main.duckdb</code> に取り込んだデータは、リモート接続を切断・削除した後も手元に残り、オフラインのまま高速に分析できます。
+          </p>
+        </section>

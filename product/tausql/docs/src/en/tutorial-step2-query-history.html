@@ -1,0 +1,80 @@
+<section class="doc-section" id="tutorial-step2-query-history" data-keywords="tutorial query run sql table stats summarize chart bar line queryhistory favorites apply to query rerun">
+          <h2>Step 2: Run SQL Queries &amp; Re-run from QueryHistory <span class="badge badge-core">Core</span> <a class="heading-anchor" href="#tutorial-step2-query-history" aria-label="Link to Step 2: Run SQL Queries &amp; Re-run from QueryHistory">#</a></h2>
+          <p>
+            In <strong>Query</strong> view, clicking <code>taxi_trips</code> in the left sidebar previews the table with <code>SELECT * FROM "taxi_trips" LIMIT 100;</code>. Next, run two analytical queries to inspect hourly demand and tipping behavior, explore results with <strong>Table / Stats / Chart</strong>, and reuse them from <strong>QueryHistory</strong>.
+          </p>
+
+          <h3 id="tutorial-run-sql">Run Analytical Queries &amp; Check Table / Stats / Chart <a class="heading-anchor" href="#tutorial-run-sql" aria-label="Link to Run Analytical Queries &amp; Check Table / Stats / Chart">#</a></h3>
+          <p>
+            Paste the hourly revenue query below into the SQL editor and press <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> (or click <strong>Run</strong>). If you paste multiple statements separated by <code>;</code>, TauSQL runs each statement and opens a separate result tab per query.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — hourly trip volume, distance, duration &amp; revenue</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- 1. Hourly demand, average trip duration (min), and total revenue</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(trip_distance), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_miles,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(<span class="tok-fn">epoch</span>(tpep_dropoff_datetime - tpep_pickup_datetime) / <span class="tok-num">60.0</span>), <span class="tok-num">1</span>) <span class="tok-kw">AS</span> avg_minutes,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+          <p>
+            Run a second query comparing credit card (<code>payment_type = 1</code>) and cash (<code>payment_type = 2</code>) trips so both queries are saved in your local history:
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — payment method &amp; tip rate comparison</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-cmt">-- 2. Compare trips, tips, and fares by payment method</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-kw">CASE</span> payment_type
+    <span class="tok-kw">WHEN</span> <span class="tok-num">1</span> <span class="tok-kw">THEN</span> <span class="tok-str">'Credit card'</span>
+    <span class="tok-kw">WHEN</span> <span class="tok-num">2</span> <span class="tok-kw">THEN</span> <span class="tok-str">'Cash'</span>
+    <span class="tok-kw">ELSE</span> <span class="tok-str">'Other'</span>
+  <span class="tok-kw">END</span> <span class="tok-kw">AS</span> payment_method,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(tip_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_tip,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(<span class="tok-kw">CASE WHEN</span> fare_amount &gt; <span class="tok-num">0</span> <span class="tok-kw">THEN</span> tip_amount / fare_amount * <span class="tok-num">100</span> <span class="tok-kw">ELSE</span> <span class="tok-num">0</span> <span class="tok-kw">END</span>), <span class="tok-num">1</span>) <span class="tok-kw">AS</span> avg_tip_pct,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_total
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> trips <span class="tok-kw">DESC</span>;</code></pre>
+          </div>
+          <p>
+            In the top-left of the result toolbar, switch between the three built-in result views:
+          </p>
+          <ul>
+            <li><strong>Table</strong>: Browse the virtualized result grid, click column headers to sort (<kbd>Shift</kbd>+Click for multi-column sort), or filter columns with DuckDB-backed <code>WHERE</code> conditions.</li>
+            <li><strong>Stats</strong>: Runs DuckDB <code>SUMMARIZE</code> to show each column's type, null percentage, approximate distinct count, min, max, average, standard deviation, and quartiles (<code>q25</code> / <code>q50</code> / <code>q75</code>).</li>
+            <li><strong>Chart</strong>: Visualize aggregated results immediately using native SVG <strong>Bar chart</strong> or <strong>Line chart</strong>. For the hourly query, pick <code>pickup_hour</code> on the X-axis and <code>total_revenue</code> on the Y-axis.</li>
+          </ul>
+
+          <h3 id="tutorial-rerun-history">Filter, Favorite &amp; Re-run from <code>QueryHistory</code> <a class="heading-anchor" href="#tutorial-rerun-history" aria-label="Link to Filter, Favorite &amp; Re-run from QueryHistory">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>Open <code>QueryHistory</code> in the top title bar</h4>
+              <p>
+                Switch the top title bar from <strong>Query</strong> to <strong>QueryHistory</strong> while <code>taxi_trips</code> is selected in the left sidebar. TauSQL automatically links every executed query to the tables it references and lists all recorded runs with execution counts and timestamps. (You can also open the quick <strong>SQL history</strong> overlay directly inside <strong>Query</strong> view.)
+              </p>
+            </li>
+            <li>
+              <h4>Filter, name, and star a query</h4>
+              <p>
+                Type <code>pickup_hour</code> into the filter box to narrow down the list in real time. Click the name field on the hourly query row to give it a clear label such as <em>Hourly Taxi Revenue</em>, then click the star icon (<code>★</code>) to favorite it (favorited queries are protected against accidental deletion).
+              </p>
+            </li>
+            <li>
+              <h4>Preview and re-run with <code>Apply to Query</code></h4>
+              <p>
+                Click the SQL snippet to open the slide-over preview drawer on the right and review the full statement. Click <strong>Apply to Query</strong> to load the SQL back into the editor, switch to <strong>Query</strong>, and press <kbd>⌘R</kbd> / <kbd>Ctrl+R</kbd> to re-run it immediately.
+              </p>
+            </li>
+          </ol>
+        </section>

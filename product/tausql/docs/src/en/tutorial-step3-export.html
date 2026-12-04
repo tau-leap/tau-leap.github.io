@@ -1,0 +1,53 @@
+<section class="doc-section" id="tutorial-step3-export" data-keywords="tutorial export file csv tsv excel xlsx parquet json ndjson import results into another table materialize">
+          <h2>Step 3: Export Results to Files &amp; Tables <a class="heading-anchor" href="#tutorial-step3-export" aria-label="Link to Step 3: Export Results to Files &amp; Tables">#</a></h2>
+          <p>
+            Once you have your hourly summary or payment breakdown in the result grid, export it for sharing, spreadsheets, or downstream pipelines—or save it back into DuckDB as a reusable table.
+          </p>
+
+          <h3 id="tutorial-export-file">Export to CSV, TSV, Excel, Parquet, or JSON <a class="heading-anchor" href="#tutorial-export-file" aria-label="Link to Export to CSV, TSV, Excel, Parquet, or JSON">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>Click <code>Export to file</code> in the result toolbar</h4>
+              <p>
+                Select <strong>All rows</strong> (re-runs the query without display limits) or <strong>Selected rows</strong> (exports only rows highlighted in the grid). TauSQL remembers your last destination folder and format options and runs the export in the background.
+              </p>
+            </li>
+            <li>
+              <h4>Choose your output format</h4>
+              <p>
+                Pick <strong>CSV / TSV</strong> <span class="badge badge-core">Core</span> (UTF-8, UTF-8 with BOM, or Shift_JIS, custom delimiter and LF/CRLF line endings) or <strong>Excel (<code>.xlsx</code>)</strong> <span class="badge badge-core">Core</span> (written offline with bold headers and native date/time formatting). With <span class="badge badge-pro">Pro</span>, you can also export directly to <strong>Parquet (<code>.parquet</code>)</strong> or <strong>JSON / NDJSON</strong> (<code>.json</code>, <code>.ndjson</code>, <code>.jsonl</code>).
+              </p>
+            </li>
+          </ol>
+          <p>
+            Need a quick snippet in Slack or a pull request? Highlight rows in the grid and press <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> for TSV or <kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd> for a GitHub-flavored Markdown table. See <a href="#export-file">Export to File</a> for full format specifications.
+          </p>
+
+          <h3 id="tutorial-save-table">Save Query Results as a New DuckDB Table <a class="heading-anchor" href="#tutorial-save-table" aria-label="Link to Save Query Results as a New DuckDB Table">#</a></h3>
+          <p>
+            To keep your aggregated table in <code>main.duckdb</code> for fast repeated queries or downstream tools:
+          </p>
+          <ul>
+            <li>
+              <strong>UI workflow (<span class="badge badge-pro">Pro</span>)</strong>: Click <strong>Import results into another table</strong> in the result toolbar, choose <strong>Create new table</strong> (for example <code>taxi_hourly_summary</code>) or <strong>Append to existing table</strong>, and confirm. See <a href="#export-table">Import Results into Another Table</a>.
+            </li>
+            <li>
+              <strong>SQL workflow (<span class="badge badge-core">Core</span>)</strong>: Materialize the result directly in the SQL editor using <code>CREATE OR REPLACE TABLE</code>:
+            </li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — persist aggregated results as a local table</span>
+              <button type="button" class="copy-btn"><span class="copy-label">Copy</span></button>
+            </div>
+            <pre><code><span class="tok-kw">CREATE OR REPLACE TABLE</span> taxi_hourly_summary <span class="tok-kw">AS</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(trip_distance), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_miles,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+        </section>

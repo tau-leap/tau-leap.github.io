@@ -1,0 +1,53 @@
+<section class="doc-section" id="tutorial-step3-export" data-keywords="チュートリアル エクスポート ファイル書き出し csv tsv excel xlsx parquet json ndjson 結果を別テーブルにインポート">
+          <h2>Step 3: 分析結果をファイル・別テーブルへエクスポートする <a class="heading-anchor" href="#tutorial-step3-export" aria-label="Step 3: 分析結果をファイル・別テーブルへエクスポートするへのリンク">#</a></h2>
+          <p>
+            集計した時間帯別サマリーや支払い方法別データは、レポート共有用のファイルへ書き出したり、後続の分析用に DuckDB テーブルとして永続化できます。
+          </p>
+
+          <h3 id="tutorial-export-file">CSV / TSV / Excel / Parquet / JSON へのエクスポート <a class="heading-anchor" href="#tutorial-export-file" aria-label="CSV / TSV / Excel / Parquet / JSON へのエクスポートへのリンク">#</a></h3>
+          <ol class="steps">
+            <li>
+              <h4>結果ツールバーの <code>ファイルにエクスポート</code> をクリック</h4>
+              <p>
+                出力対象として <strong>全件</strong>（表示上限にかかわらず SQL を再実行して全行出力）または <strong>選択した行</strong> を選べます。保存先や設定は記憶され、書き出しはバックグラウンドで進行します。
+              </p>
+            </li>
+            <li>
+              <h4>用途に合わせてフォーマットを選択</h4>
+              <p>
+                <strong>CSV / TSV</strong> <span class="badge badge-core">Core</span> では文字コード（UTF-8 / UTF-8 BOM 付き / 日本の Excel 向け Shift_JIS）、区切り文字、改行コード（LF / CRLF）を指定可能。<strong>Excel（<code>.xlsx</code>）</strong> <span class="badge badge-core">Core</span> は Rust 製ライブラリで完全オフライン生成（太字ヘッダ・日付時刻のネイティブ書式付き）。さらに <span class="badge badge-pro">Pro</span> では列指向の <strong>Parquet（<code>.parquet</code>）</strong> や <strong>JSON / NDJSON</strong>（<code>.json</code> / <code>.ndjson</code> / <code>.jsonl</code>）にも直接出力できます。
+              </p>
+            </li>
+          </ol>
+          <p>
+            チャットやドキュメントへすぐ貼りたい場合は、結果行を選んで <kbd>⌘C</kbd> / <kbd>Ctrl+C</kbd> で TSV コピー、<kbd>⌘⇧C</kbd> / <kbd>Ctrl+Shift+C</kbd> で Markdown 表コピーも使えます。詳しい仕様は <a href="#export-file">ファイルへエクスポート</a> を参照してください。
+          </p>
+
+          <h3 id="tutorial-save-table">クエリ結果を別テーブルとして DuckDB に保存する <a class="heading-anchor" href="#tutorial-save-table" aria-label="クエリ結果を別テーブルとして DuckDB に保存するへのリンク">#</a></h3>
+          <p>
+            集計結果を <code>main.duckdb</code> 内の別テーブルとして残しておけば、後のステップ（DuckDB UI や Python）からもそのまま参照できます：
+          </p>
+          <ul>
+            <li>
+              <strong>UI 操作（<span class="badge badge-pro">Pro</span>）</strong>: 結果ツールバーの <strong>結果を別テーブルにインポート</strong> をクリックし、<strong>新規テーブルを作成</strong>（例: <code>taxi_hourly_summary</code>）または <strong>既存テーブルに追記</strong> を選んで保存します（詳細は <a href="#export-table">結果を別テーブルにインポート</a>）。
+            </li>
+            <li>
+              <strong>SQL 操作（<span class="badge badge-core">Core</span>）</strong>: SQL エディタで <code>CREATE OR REPLACE TABLE</code> を実行して直接テーブル化することもできます：
+            </li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">sql — 集計結果をローカルテーブルとして永続化</span>
+              <button type="button" class="copy-btn"><span class="copy-label">コピー</span></button>
+            </div>
+            <pre><code><span class="tok-kw">CREATE OR REPLACE TABLE</span> taxi_hourly_summary <span class="tok-kw">AS</span>
+<span class="tok-kw">SELECT</span>
+  <span class="tok-fn">extract</span>(<span class="tok-str">'hour'</span> <span class="tok-kw">FROM</span> tpep_pickup_datetime)::<span class="tok-kw">INT</span> <span class="tok-kw">AS</span> pickup_hour,
+  <span class="tok-fn">count</span>(*) <span class="tok-kw">AS</span> trips,
+  <span class="tok-fn">round</span>(<span class="tok-fn">avg</span>(trip_distance), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> avg_miles,
+  <span class="tok-fn">round</span>(<span class="tok-fn">sum</span>(total_amount), <span class="tok-num">2</span>) <span class="tok-kw">AS</span> total_revenue
+<span class="tok-kw">FROM</span> taxi_trips
+<span class="tok-kw">GROUP BY</span> <span class="tok-num">1</span>
+<span class="tok-kw">ORDER BY</span> <span class="tok-num">1</span>;</code></pre>
+          </div>
+        </section>

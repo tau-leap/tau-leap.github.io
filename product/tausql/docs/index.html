@@ -262,7 +262,7 @@
           </p>
         </div>
 
-<section class="doc-section" id="overview" data-keywords="duckdb tauri overview architecture diagram local offline analytics quack server duckdb ui localhost 4213 browser notebook python jupyter cli s3 gcs export">
+<section class="doc-section" id="overview" data-keywords="duckdb tauri overview architecture diagram local offline analytics quack server duckdb ui localhost 4213 browser notebook python jupyter cli ai agents claude code codex sql s3 gcs export">
           <h2>Overview <a class="heading-anchor" href="#overview" aria-label="Link to Overview">#</a></h2>
           <p>
             TauSQL embeds <strong>DuckDB 2.0</strong> directly inside a native desktop app built with Tauri 2, Rust, React, and TypeScript.<br>
@@ -292,13 +292,13 @@
             Everything runs inside your <strong>Local PC</strong> by default, ingesting local files or S3 / GCS sources into in-process DuckDB 2.0, optionally querying a <a href="quack-cloud/#quack-remote">remote Quack server</a>, and exporting results to files, table copy, or SVG charts end to end.
           </p>
           <p>
-            You can share local tables with Python / Jupyter, DuckDB CLI, and AI agents via the <a href="quack-cloud/#quack-local">local Quack server</a> (<code>quack:localhost</code>)—or simply start the built-in <a href="quack-cloud/#duckdb-ui">DuckDB UI</a> (<code>http://localhost:4213</code>) from the status bar to run interactive SQL notebooks, charts, and data exploration directly in your browser (a Jupyter-style notebook experience with zero extra setup).
+            Via the <a href="quack-cloud/#quack-local">local Quack server</a> (<code>quack:localhost</code>), not only Python / Jupyter and DuckDB CLI but also <a href="quack-cloud/#quack-ai-agents">AI agents such as Claude Code and Codex</a> can connect directly to inspect schemas, share tables, and run SQL operations—or simply start the built-in <a href="quack-cloud/#duckdb-ui">DuckDB UI</a> (<code>http://localhost:4213</code>) from the status bar to run interactive SQL notebooks, charts, and data exploration directly in your browser (a Jupyter-style notebook experience with zero extra setup).
           </p>
           <figure class="arch-diagram-card">
             <div class="arch-diagram-canvas">
-              <svg class="arch-diagram-svg" viewBox="0 0 902 546" role="img" aria-labelledby="archDiagramTitleEn archDiagramDescEn" xmlns="http://www.w3.org/2000/svg">
+              <svg class="arch-diagram-svg" viewBox="0 0 980 546" role="img" aria-labelledby="archDiagramTitleEn archDiagramDescEn" xmlns="http://www.w3.org/2000/svg">
                 <title id="archDiagramTitleEn">TauSQL Architecture Diagram</title>
-                <desc id="archDiagramDescEn">Data sources including Local Files (CSV, TSV, Parquet, JSON, Excel) and S3/GCS (HTTP(S) URL) flow into TauSQL inside Local PC. TauSQL runs SQL Query against in-process DuckDB, which exposes two local paths: built-in DuckDB UI (ui extension on http://localhost:4213) for a zero-setup, Jupyter-style interactive notebook and charts in your browser, and a localhost Quack Server (quack:localhost) for bidirectional connections from Python/Jupyter, DuckDB CLI, and AI agents. A remote Quack Server connects bidirectionally from above, and TauSQL exports results to CSV, TSV, Parquet, JSON, Excel, table copy, and SVG charts.</desc>
+                <desc id="archDiagramDescEn">Data sources including Local Files (CSV, TSV, Parquet, JSON, Excel) and S3/GCS (HTTP(S) URL) flow into TauSQL inside Local PC. TauSQL runs SQL Query against in-process DuckDB, which exposes two local paths: built-in DuckDB UI (ui extension on http://localhost:4213) for a zero-setup, Jupyter-style interactive notebook and charts in your browser, and a localhost Quack Server (quack:localhost) for bidirectional connections from Python/Jupyter, DuckDB CLI, and AI agents (Claude Code / Codex) to inspect schemas and execute SQL operations. A remote Quack Server connects bidirectionally from above, and TauSQL exports results to CSV, TSV, Parquet, JSON, Excel, table copy, and SVG charts.</desc>
                 <defs>
                   <marker id="arch-head-flow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                     <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" class="arch-head-flow"/>
@@ -319,136 +319,142 @@
 
                 <!-- TOP: Remote Quack Server -->
                 <g>
-                  <rect x="347" y="14" width="216" height="58" rx="11" class="arch-card-quack-remote"/>
-                  <g transform="translate(398, 27)">
+                  <rect x="385" y="14" width="216" height="58" rx="11" class="arch-card-quack-remote"/>
+                  <g transform="translate(436, 27)">
                     <path d="M4.5 11.5h8.2a2.8 2.8 0 0 0 .4-5.57A4.2 4.2 0 0 0 5 5.1 3.2 3.2 0 0 0 4.5 11.5Z" class="arch-icon-remote"/>
                   </g>
-                  <text x="419" y="40" class="arch-label-title-remote">Quack Server</text>
-                  <text x="455" y="59" text-anchor="middle" class="arch-label-sub">Remote · DuckLake</text>
+                  <text x="457" y="40" class="arch-label-title-remote">Quack Server</text>
+                  <text x="493" y="59" text-anchor="middle" class="arch-label-sub">Remote · DuckLake</text>
                 </g>
 
                 <!-- LEFT: Data Sources -->
                 <g>
-                  <rect x="16" y="130" width="164" height="238" rx="12" class="arch-group-box"/>
+                  <rect x="16" y="130" width="156" height="238" rx="12" class="arch-group-box"/>
                   <text x="28" y="150" class="arch-label-kicker">DATA SOURCES</text>
 
                   <!-- Local Files -->
-                  <rect x="25" y="164" width="146" height="90" rx="9" class="arch-card"/>
-                  <text x="98" y="190" text-anchor="middle" class="arch-label-title">Local Files</text>
-                  <text x="98" y="210" text-anchor="middle" class="arch-label-sub">CSV · TSV · Parquet</text>
-                  <text x="98" y="226" text-anchor="middle" class="arch-label-sub">JSON · Excel</text>
-                  <text x="98" y="243" text-anchor="middle" class="arch-label-mono">Shift_JIS · .gz</text>
+                  <rect x="24" y="164" width="140" height="90" rx="9" class="arch-card"/>
+                  <text x="94" y="190" text-anchor="middle" class="arch-label-title">Local Files</text>
+                  <text x="94" y="210" text-anchor="middle" class="arch-label-sub">CSV · TSV · Parquet</text>
+                  <text x="94" y="226" text-anchor="middle" class="arch-label-sub">JSON · Excel</text>
+                  <text x="94" y="243" text-anchor="middle" class="arch-label-mono">Shift_JIS · .gz</text>
 
                   <!-- S3 / GCS -->
-                  <rect x="25" y="266" width="146" height="86" rx="9" class="arch-card"/>
-                  <text x="98" y="294" text-anchor="middle" class="arch-label-title">S3 / GCS</text>
-                  <text x="98" y="314" text-anchor="middle" class="arch-label-mono">s3:// · gs://</text>
-                  <text x="98" y="333" text-anchor="middle" class="arch-label-sub">HTTP(S) URL</text>
+                  <rect x="24" y="266" width="140" height="86" rx="9" class="arch-card"/>
+                  <text x="94" y="294" text-anchor="middle" class="arch-label-title">S3 / GCS</text>
+                  <text x="94" y="314" text-anchor="middle" class="arch-label-mono">s3:// · gs://</text>
+                  <text x="94" y="333" text-anchor="middle" class="arch-label-sub">HTTP(S) URL</text>
                 </g>
 
                 <!-- CENTER: Local PC Outer Boundary -->
                 <g>
-                  <rect x="212" y="106" width="490" height="422" rx="16" class="arch-local-box"/>
-                  <g transform="translate(228, 118)">
+                  <rect x="202" y="106" width="582" height="422" rx="16" class="arch-local-box"/>
+                  <g transform="translate(218, 118)">
                     <rect x="1" y="2" width="14" height="9.5" rx="1.5" class="arch-icon-muted"/>
                     <line x1="0" y1="14" x2="16" y2="14" class="arch-icon-muted"/>
                   </g>
-                  <text x="250" y="131" class="arch-label-container">Local PC</text>
-                  <rect x="606" y="116" width="80" height="20" rx="10" class="arch-badge-bg"/>
-                  <text x="646" y="129.5" text-anchor="middle" class="arch-badge-text">Local-First</text>
+                  <text x="240" y="131" class="arch-label-container">Local PC</text>
+                  <rect x="688" y="116" width="80" height="20" rx="10" class="arch-badge-bg"/>
+                  <text x="728" y="129.5" text-anchor="middle" class="arch-badge-text">Local-First</text>
 
                   <!-- TauSQL Application Box -->
-                  <rect x="230" y="148" width="454" height="220" rx="13" class="arch-app-box" filter="url(#arch-shadow)"/>
-                  <text x="248" y="174" class="arch-label-app">TauSQL</text>
-                  <rect x="582" y="159" width="86" height="20" rx="10" class="arch-badge-bg"/>
-                  <text x="625" y="172.5" text-anchor="middle" class="arch-badge-text">Desktop App</text>
+                  <rect x="218" y="148" width="550" height="220" rx="13" class="arch-app-box" filter="url(#arch-shadow)"/>
+                  <text x="236" y="174" class="arch-label-app">TauSQL</text>
+                  <rect x="666" y="159" width="86" height="20" rx="10" class="arch-badge-bg"/>
+                  <text x="709" y="172.5" text-anchor="middle" class="arch-badge-text">Desktop App</text>
 
                   <!-- SQL Query Box -->
-                  <rect x="246" y="194" width="104" height="74" rx="9" class="arch-card-query"/>
-                  <text x="298" y="226" text-anchor="middle" class="arch-label-title">SQL Query</text>
-                  <text x="298" y="245" text-anchor="middle" class="arch-label-sub">Editor · SQL</text>
+                  <rect x="234" y="194" width="104" height="74" rx="9" class="arch-card-query"/>
+                  <text x="286" y="226" text-anchor="middle" class="arch-label-title">SQL Query</text>
+                  <text x="286" y="245" text-anchor="middle" class="arch-label-sub">Editor · SQL</text>
 
                   <!-- SQL Query <-> DuckDB Bidirectional Arrow -->
-                  <line x1="355" y1="231" x2="383" y2="231" class="arch-arrow-accent" marker-start="url(#arch-head-accent)" marker-end="url(#arch-head-accent)"/>
+                  <line x1="343" y1="231" x2="371" y2="231" class="arch-arrow-accent" marker-start="url(#arch-head-accent)" marker-end="url(#arch-head-accent)"/>
 
                   <!-- Integrated DuckDB + DuckDB UI + Local Quack Server Module -->
-                  <path d="M 398 194 H 656 Q 666 194 666 204 V 270 H 388 V 204 Q 388 194 398 194 Z" class="arch-card-duckdb"/>
-                  <text x="527" y="225" text-anchor="middle" class="arch-label-title-duck">DuckDB</text>
-                  <text x="527" y="245" text-anchor="middle" class="arch-label-sub">In-Process · main.duckdb</text>
+                  <path d="M 386 194 H 742 Q 752 194 752 204 V 270 H 376 V 204 Q 376 194 386 194 Z" class="arch-card-duckdb"/>
+                  <text x="564" y="225" text-anchor="middle" class="arch-label-title-duck">DuckDB</text>
+                  <text x="564" y="245" text-anchor="middle" class="arch-label-sub">In-Process · main.duckdb</text>
 
-                  <path d="M 388 270 H 516 V 352 H 398 Q 388 352 388 342 Z" class="arch-card-duckdb-ui"/>
-                  <circle cx="412" cy="300" r="4" class="arch-dot-ui"/>
-                  <text x="422" y="305" class="arch-label-title-ui">DuckDB UI</text>
-                  <text x="452" y="326" text-anchor="middle" class="arch-label-sub">ui ext · :4213</text>
+                  <path d="M 376 270 H 504 V 352 H 386 Q 376 352 376 342 Z" class="arch-card-duckdb-ui"/>
+                  <circle cx="400" cy="300" r="4" class="arch-dot-ui"/>
+                  <text x="410" y="305" class="arch-label-title-ui">DuckDB UI</text>
+                  <text x="440" y="326" text-anchor="middle" class="arch-label-sub">ui ext · :4213</text>
 
-                  <path d="M 516 270 H 666 V 342 Q 666 352 656 352 H 516 Z" class="arch-card-quack-local"/>
-                  <circle cx="543" cy="300" r="4" class="arch-dot-live"/>
-                  <text x="553" y="305" class="arch-label-title-local">Quack Server</text>
-                  <text x="591" y="326" text-anchor="middle" class="arch-label-sub">Local · quack:localhost</text>
+                  <path d="M 504 270 H 752 V 342 Q 752 352 742 352 H 504 Z" class="arch-card-quack-local"/>
+                  <circle cx="580" cy="300" r="4" class="arch-dot-live"/>
+                  <text x="590" y="305" class="arch-label-title-local">Quack Server</text>
+                  <text x="628" y="326" text-anchor="middle" class="arch-label-sub">Local · quack:localhost</text>
 
                   <!-- Local Clients inside Local PC -->
-                  <rect x="230" y="434" width="184" height="76" rx="9" class="arch-card-browser"/>
-                  <text x="322" y="457" text-anchor="middle" class="arch-label-title">Browser (DuckDB UI)</text>
-                  <text x="322" y="476" text-anchor="middle" class="arch-label-sub">Interactive Notebook · Charts</text>
-                  <text x="322" y="494" text-anchor="middle" class="arch-label-mono">Zero setup (Jupyter-style)</text>
+                  <rect x="218" y="434" width="172" height="76" rx="9" class="arch-card-browser"/>
+                  <text x="304" y="457" text-anchor="middle" class="arch-label-title">Browser (DuckDB UI)</text>
+                  <text x="304" y="476" text-anchor="middle" class="arch-label-sub">Interactive Notebook · Charts</text>
+                  <text x="304" y="494" text-anchor="middle" class="arch-label-mono">Zero setup (Jupyter-style)</text>
 
-                  <rect x="426" y="434" width="144" height="76" rx="9" class="arch-card-client"/>
-                  <text x="498" y="463" text-anchor="middle" class="arch-label-title">Python / Jupyter</text>
-                  <text x="498" y="483" text-anchor="middle" class="arch-label-sub">duckdb Python API</text>
+                  <rect x="400" y="434" width="128" height="76" rx="9" class="arch-card-client"/>
+                  <text x="464" y="463" text-anchor="middle" class="arch-label-title">Python / Jupyter</text>
+                  <text x="464" y="483" text-anchor="middle" class="arch-label-sub">duckdb Python API</text>
 
-                  <rect x="582" y="434" width="102" height="76" rx="9" class="arch-card-client"/>
-                  <text x="633" y="463" text-anchor="middle" class="arch-label-title">CLI</text>
-                  <text x="633" y="483" text-anchor="middle" class="arch-label-sub">DuckDB CLI</text>
+                  <rect x="538" y="434" width="84" height="76" rx="9" class="arch-card-client"/>
+                  <text x="580" y="463" text-anchor="middle" class="arch-label-title">CLI</text>
+                  <text x="580" y="483" text-anchor="middle" class="arch-label-sub">DuckDB CLI</text>
+
+                  <rect x="632" y="434" width="136" height="76" rx="9" class="arch-card-client"/>
+                  <text x="700" y="457" text-anchor="middle" class="arch-label-title">AI Agents</text>
+                  <text x="700" y="476" text-anchor="middle" class="arch-label-sub">Claude Code / Codex</text>
+                  <text x="700" y="494" text-anchor="middle" class="arch-label-mono">Query · SQL Ops</text>
 
                   <!-- Local Protocol Labels -->
-                  <text x="440" y="387" text-anchor="end" class="arch-label-mono">http://localhost:4213</text>
-                  <text x="565" y="418" text-anchor="middle" class="arch-label-mono">quack:localhost</text>
+                  <text x="428" y="387" text-anchor="end" class="arch-label-mono">http://localhost:4213</text>
+                  <text x="640" y="416" text-anchor="middle" class="arch-label-mono">quack:localhost</text>
                 </g>
 
                 <!-- RIGHT: Export -->
                 <g>
-                  <rect x="732" y="148" width="154" height="220" rx="12" class="arch-card-export"/>
-                  <text x="746" y="170" class="arch-label-kicker">EXPORT</text>
+                  <rect x="812" y="148" width="152" height="220" rx="12" class="arch-card-export"/>
+                  <text x="826" y="170" class="arch-label-kicker">EXPORT</text>
 
-                  <rect x="743" y="184" width="132" height="54" rx="8" class="arch-pill"/>
-                  <text x="809" y="207" text-anchor="middle" class="arch-label-pill-title">CSV · TSV · Excel</text>
-                  <text x="809" y="225" text-anchor="middle" class="arch-label-sub">Parquet · JSON</text>
+                  <rect x="822" y="184" width="132" height="54" rx="8" class="arch-pill"/>
+                  <text x="888" y="207" text-anchor="middle" class="arch-label-pill-title">CSV · TSV · Excel</text>
+                  <text x="888" y="225" text-anchor="middle" class="arch-label-sub">Parquet · JSON</text>
 
-                  <rect x="743" y="248" width="132" height="48" rx="8" class="arch-pill"/>
-                  <text x="809" y="269" text-anchor="middle" class="arch-label-pill-title">Copy Table</text>
-                  <text x="809" y="286" text-anchor="middle" class="arch-label-sub">TSV · Markdown</text>
+                  <rect x="822" y="248" width="132" height="48" rx="8" class="arch-pill"/>
+                  <text x="888" y="269" text-anchor="middle" class="arch-label-pill-title">Copy Table</text>
+                  <text x="888" y="286" text-anchor="middle" class="arch-label-sub">TSV · Markdown</text>
 
-                  <rect x="743" y="306" width="132" height="48" rx="8" class="arch-pill"/>
-                  <text x="809" y="327" text-anchor="middle" class="arch-label-pill-title">Charts</text>
-                  <text x="809" y="344" text-anchor="middle" class="arch-label-sub">Bar · Line (SVG)</text>
+                  <rect x="822" y="306" width="132" height="48" rx="8" class="arch-pill"/>
+                  <text x="888" y="327" text-anchor="middle" class="arch-label-pill-title">Charts</text>
+                  <text x="888" y="344" text-anchor="middle" class="arch-label-sub">Bar · Line (SVG)</text>
                 </g>
 
                 <!-- CONNECTORS (drawn on top for crisp boundary crossing) -->
                 <g>
                   <!-- Remote Quack Server <-> TauSQL -->
-                  <line x1="455" y1="76" x2="455" y2="144" class="arch-arrow-remote" marker-start="url(#arch-head-remote)" marker-end="url(#arch-head-remote)"/>
-                  <text x="465" y="94" class="arch-label-mono">quack:</text>
+                  <line x1="493" y1="76" x2="493" y2="144" class="arch-arrow-remote" marker-start="url(#arch-head-remote)" marker-end="url(#arch-head-remote)"/>
+                  <text x="503" y="94" class="arch-label-mono">quack:</text>
 
                   <!-- Data Sources -> TauSQL -->
-                  <line x1="183" y1="209" x2="225" y2="209" class="arch-arrow-flow" marker-end="url(#arch-head-flow)"/>
-                  <line x1="183" y1="309" x2="225" y2="309" class="arch-arrow-flow" marker-end="url(#arch-head-flow)"/>
+                  <line x1="175" y1="209" x2="213" y2="209" class="arch-arrow-flow" marker-end="url(#arch-head-flow)"/>
+                  <line x1="175" y1="309" x2="213" y2="309" class="arch-arrow-flow" marker-end="url(#arch-head-flow)"/>
 
                   <!-- DuckDB UI <-> Browser -->
-                  <path d="M 452 357 V 390 Q 452 398 444 398 H 330 Q 322 398 322 406 V 429" class="arch-arrow-accent" marker-start="url(#arch-head-accent)" marker-end="url(#arch-head-accent)"/>
+                  <path d="M 440 357 V 390 Q 440 398 432 398 H 312 Q 304 398 304 406 V 429" class="arch-arrow-accent" marker-start="url(#arch-head-accent)" marker-end="url(#arch-head-accent)"/>
 
-                  <!-- Python/Jupyter & CLI <-> Local Quack Server -->
-                  <path d="M 556 357 V 390 Q 556 398 548 398 H 506 Q 498 398 498 406 V 429" class="arch-arrow-local" marker-start="url(#arch-head-local)" marker-end="url(#arch-head-local)"/>
-                  <line x1="633" y1="357" x2="633" y2="429" class="arch-arrow-local" marker-start="url(#arch-head-local)" marker-end="url(#arch-head-local)"/>
+                  <!-- Python/Jupyter, CLI & AI Agents <-> Local Quack Server -->
+                  <path d="M 538 357 V 390 Q 538 398 530 398 H 472 Q 464 398 464 406 V 429" class="arch-arrow-local" marker-start="url(#arch-head-local)" marker-end="url(#arch-head-local)"/>
+                  <line x1="580" y1="357" x2="580" y2="429" class="arch-arrow-local" marker-start="url(#arch-head-local)" marker-end="url(#arch-head-local)"/>
+                  <line x1="700" y1="357" x2="700" y2="429" class="arch-arrow-local" marker-start="url(#arch-head-local)" marker-end="url(#arch-head-local)"/>
 
                   <!-- TauSQL -> Export (3 arrows) -->
-                  <line x1="687" y1="211" x2="727" y2="211" class="arch-arrow-flow" marker-end="url(#arch-head-flow)"/>
-                  <line x1="687" y1="272" x2="727" y2="272" class="arch-arrow-flow" marker-end="url(#arch-head-flow)"/>
-                  <line x1="687" y1="330" x2="727" y2="330" class="arch-arrow-flow" marker-end="url(#arch-head-flow)"/>
+                  <line x1="771" y1="211" x2="807" y2="211" class="arch-arrow-flow" marker-end="url(#arch-head-flow)"/>
+                  <line x1="771" y1="272" x2="807" y2="272" class="arch-arrow-flow" marker-end="url(#arch-head-flow)"/>
+                  <line x1="771" y1="330" x2="807" y2="330" class="arch-arrow-flow" marker-end="url(#arch-head-flow)"/>
                 </g>
               </svg>
             </div>
             <figcaption class="arch-diagram-caption">
-              TauSQL runs DuckDB 2.0 in-process on your Local PC, supporting local file and S3/GCS ingestion, remote Quack / DuckLake queries, and end-to-end export. Connect Python / Jupyter, DuckDB CLI, and AI agents via <code>quack:localhost</code>, or launch <a href="quack-cloud/#duckdb-ui">DuckDB UI</a> (<code>http://localhost:4213</code>) from the status bar for a zero-setup, Jupyter-style interactive notebook right in your browser.
+              TauSQL runs DuckDB 2.0 in-process on your Local PC, supporting local file and S3/GCS ingestion, remote Quack / DuckLake queries, and end-to-end export. Connect Python / Jupyter, DuckDB CLI, and <a href="quack-cloud/#quack-ai-agents">AI agents (Claude Code / Codex)</a> directly via <code>quack:localhost</code> to inspect schemas and run SQL operations, or launch <a href="quack-cloud/#duckdb-ui">DuckDB UI</a> (<code>http://localhost:4213</code>) from the status bar for a zero-setup, Jupyter-style interactive notebook right in your browser.
             </figcaption>
           </figure>
         </section>

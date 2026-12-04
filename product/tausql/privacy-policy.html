@@ -71,7 +71,7 @@
     <ul>
       <li><strong>Checkout, licence activation and validation.</strong> As described above, purchase flows and licence checks go through Polar over HTTPS.</li>
       <li><strong>Update checks.</strong> If you check for updates from the application, TauSQL contacts GitHub Releases (or related update metadata hosted there). As with any network request, the servers involved may log your IP address and application version. Your database contents are not included.</li>
-      <li><strong>Remote data connections you configure.</strong> If you connect TauSQL to a remote endpoint such as a Quack or DuckLake service, the queries you run and the data involved are sent to and received from that endpoint. That service is operated by whoever you chose to connect to, and their own terms and privacy policy apply. Credentials and access tokens for these connections are stored in your operating system keychain, not in plain text and not on our servers.</li>
+      <li><strong>Remote data connections you configure.</strong> If you connect TauSQL to a remote endpoint such as a Quack or DuckLake service, the queries you run and the data involved are sent to and received from that endpoint. That service is operated by whoever you chose to connect to, and their own terms and privacy policy apply. Credentials and access tokens for these connections are stored in your OS credential store (macOS Keychain or Windows Credential Manager), not in plain text and not on our servers.</li>
       <li><strong>DuckDB extensions.</strong> TauSQL may load DuckDB extensions. If an extension is not already present locally, DuckDB may download it from the official DuckDB extension repository. This request goes to DuckDB's infrastructure and contains no personal information from your database.</li>
     </ul>
     <p>Aside from the above, TauSQL does not send your tables, queries, file names or file contents anywhere.</p>
@@ -91,7 +91,7 @@
     <p>This page is published on GitHub Pages, operated by GitHub, Inc. GitHub may log standard request information such as IP address for security and operational purposes. Web fonts on this page are served by Google Fonts. Checkout links on the product page take you to Polar; that checkout experience is operated by Polar, not by this website. We run no analytics, no cookies and no tracking pixels on this site.</p>
 
     <h2>9. Security</h2>
-    <p>Because your analysis data stays on your own machine, its security depends primarily on the security of that machine. We recommend using full-disk encryption and keeping your operating system up to date. Licence keys, the device identifier and access tokens for remote connections are handed to your operating system keychain rather than stored by the application in plain text. Communication with Polar uses encrypted HTTPS connections.</p>
+    <p>Because your analysis data stays on your own machine, its security depends primarily on the security of that machine. We recommend using full-disk encryption and keeping your operating system up to date. Licence keys, the device identifier and access tokens for remote connections are handed to your OS credential store (macOS Keychain or Windows Credential Manager) rather than stored by the application in plain text. Communication with Polar uses encrypted HTTPS connections.</p>
 
     <h2>10. Children</h2>
     <p>TauSQL is a general-purpose developer and analyst tool and is not directed at children. We do not knowingly collect information from children.</p>
@@ -138,7 +138,7 @@
     <ul>
       <li><strong>決済、ライセンスの有効化・検証</strong> — 上記のとおり、購入フローおよびライセンス確認は HTTPS 経由で Polar と通信します。</li>
       <li><strong>アップデート確認</strong> — アプリから更新を確認する場合、TauSQL は GitHub Releases（またはそこにホストされた更新用メタデータ）へアクセスします。一般的なネットワーク通信と同様に、関係するサーバーが IP アドレスやアプリのバージョンを記録する場合があります。データベースの内容は含まれません。</li>
-      <li><strong>お客様が設定したリモート接続</strong> — Quack や DuckLake などのリモートエンドポイントに接続した場合、実行したクエリと対象データがそのエンドポイントとの間で送受信されます。当該サービスはお客様が接続先として選んだ事業者が運営しており、その事業者の利用規約・プライバシーポリシーが適用されます。接続用の認証情報やアクセストークンは、平文ではなく OS のキーチェーンに保存され、当社のサーバーには保存されません。</li>
+      <li><strong>お客様が設定したリモート接続</strong> — Quack や DuckLake などのリモートエンドポイントに接続した場合、実行したクエリと対象データがそのエンドポイントとの間で送受信されます。当該サービスはお客様が接続先として選んだ事業者が運営しており、その事業者の利用規約・プライバシーポリシーが適用されます。接続用の認証情報やアクセストークンは、平文ではなく OS の認証情報ストア（macOS キーチェーンまたは Windows 資格情報マネージャー）に保存され、当社のサーバーには保存されません。</li>
       <li><strong>DuckDB 拡張</strong> — TauSQL は DuckDB の拡張を読み込むことがあります。拡張がローカルに存在しない場合、DuckDB が公式の拡張リポジトリからダウンロードすることがあります。この通信は DuckDB 側のインフラに対して行われ、お客様のデータベース内の個人情報は含まれません。</li>
     </ul>
     <p>上記以外に、TauSQL がテーブル・クエリ・ファイル名・ファイル内容を外部へ送信することはありません。</p>
@@ -158,7 +158,7 @@
     <p>本ページは GitHub, Inc. が運営する GitHub Pages 上で公開されています。GitHub は、セキュリティおよび運用上の目的で IP アドレスなど標準的なリクエスト情報を記録する場合があります。本ページのウェブフォントは Google Fonts から配信されます。製品ページの購入リンクは Polar のチェックアウトへ遷移し、その決済画面は Polar が運営します。本サイトでは解析ツール、Cookie、トラッキングピクセルのいずれも使用していません。</p>
 
     <h2>9. セキュリティ</h2>
-    <p>分析データはお客様の端末内に保持されるため、その安全性は主に端末自体の安全性に依存します。ディスク全体の暗号化と、OS を最新の状態に保つことを推奨します。ライセンスキー、デバイス識別子、リモート接続用のアクセストークンは、アプリ内に平文で保存されるのではなく OS のキーチェーンに委ねられます。Polar との通信は、暗号化された HTTPS 接続を使用します。</p>
+    <p>分析データはお客様の端末内に保持されるため、その安全性は主に端末自体の安全性に依存します。ディスク全体の暗号化と、OS を最新の状態に保つことを推奨します。ライセンスキー、デバイス識別子、リモート接続用のアクセストークンは、アプリ内に平文で保存されるのではなく OS の認証情報ストア（macOS キーチェーンまたは Windows 資格情報マネージャー）に委ねられます。Polar との通信は、暗号化された HTTPS 接続を使用します。</p>
 
     <h2>10. 子どもの利用について</h2>
     <p>TauSQL は開発者・アナリスト向けの汎用ツールであり、子どもを対象としたものではありません。当社が子どもから情報を意図的に収集することはありません。</p>

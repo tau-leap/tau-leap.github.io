@@ -23,7 +23,7 @@
             <li>
               <h4>安全な資格情報管理</h4>
               <p>
-                トークンは DuckDB 内に平文保存せず、 OS キーチェーンに安全に保存します（macOS Keychain / Windows 資格情報マネージャー、サービス名 <code>com.tauleap.tausql</code>）。<br>
+                トークンは DuckDB 内に平文保存せず、 OS の認証情報ストア（macOS Keychain / Windows 資格情報マネージャー、サービス名 <code>com.tauleap.tausql</code>）に安全に保存します。<br>
                 接続時は <code>CREATE SECRET</code> 経由で渡します。<br>
                 <strong>トークンを入れ直す</strong> で URI を保ったまま更新でき、接続を削除してもサーバー側のデータは消えません。
               </p>

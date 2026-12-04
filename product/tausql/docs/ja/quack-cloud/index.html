@@ -291,7 +291,7 @@ conn.<span class="tok-fn">sql</span>(<span class="tok-str">"SELECT * FROM tausql
             </li>
             <li>
               <strong>トークンを環境変数にセット</strong>:<br>
-              エージェント起動前に <code>TAUSQL_QUACK_TOKEN</code> 等のシェル環境変数へトークンを設定しておくと、プロジェクトファイルへ直書きせず安全に使えます。
+              エージェント起動前に <code>TAUSQL_QUACK_TOKEN</code> 等のシェル環境変数へトークンを設定しておくと（bash/zsh なら <code>export TAUSQL_QUACK_TOKEN='&lt;TOKEN&gt;'</code>、Windows PowerShell なら <code>$env:TAUSQL_QUACK_TOKEN = '&lt;TOKEN&gt;'</code>）、プロジェクトファイルへ直書きせず安全に使えます。
             </li>
           </ul>
 
@@ -478,7 +478,7 @@ duckdb -markdown -c "
             <li>
               <h4>安全な資格情報管理</h4>
               <p>
-                トークンは DuckDB 内に平文保存せず、 OS キーチェーンに安全に保存します（macOS Keychain / Windows 資格情報マネージャー、サービス名 <code>com.tauleap.tausql</code>）。<br>
+                トークンは DuckDB 内に平文保存せず、 OS の認証情報ストア（macOS Keychain / Windows 資格情報マネージャー、サービス名 <code>com.tauleap.tausql</code>）に安全に保存します。<br>
                 接続時は <code>CREATE SECRET</code> 経由で渡します。<br>
                 <strong>トークンを入れ直す</strong> で URI を保ったまま更新でき、接続を削除してもサーバー側のデータは消えません。
               </p>
@@ -512,7 +512,7 @@ duckdb -markdown -c "
             </li>
             <li>
               <strong>セキュリティ</strong>:<br>
-              秘密鍵・シークレットは OS キーチェーンのみに保存（非秘密メタのみ <code>cloud_storage.json</code> へ保存）。<br>
+              秘密鍵・シークレットは OS の認証情報ストア（macOS Keychain / Windows 資格情報マネージャー）のみに保存（非秘密メタのみ <code>cloud_storage.json</code> へ保存）。<br>
               エラーメッセージからもシークレット値をマスクします。
             </li>
             <li>

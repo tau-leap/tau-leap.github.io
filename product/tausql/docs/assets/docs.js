@@ -349,6 +349,11 @@
     const article = document.getElementById("docsArticle");
     if (!modal || !trigger || !input || !list || !article) return;
 
+    const searchKbd = trigger.querySelector(".search-kbd");
+    if (searchKbd && !/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+      searchKbd.textContent = "Ctrl+K";
+    }
+
     const index =
       Array.isArray(window.TAUSQL_DOCS_SEARCH) && window.TAUSQL_DOCS_SEARCH.length > 0
         ? window.TAUSQL_DOCS_SEARCH
